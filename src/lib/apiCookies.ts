@@ -12,16 +12,18 @@ export const cookiesForApi = (header: string | null) =>
     .filter((pair) => PREFIX.test(pair))
     .join("; ");
 
-/** Reads one Set-Cookie line of the API. Scripts can never read the cookie, whatever the line says. */
+/** Reads one Set-Cookie line of the API, or null for a cookie that is not ours. Scripts can never read it, whatever the line says. */
 export function readSetCookie(line: string) {
   const [pair = "", ...attributes] = line.split(";").map((part) => part.trim());
   const cut = pair.indexOf("=");
+  if (!PREFIX.test(pair.slice(0, cut))) return null;
   const maxAge = attributes.map((attribute) => /^max-age=(-?\d+)$/i.exec(attribute)?.[1]).find(Boolean);
   return {
     name: pair.slice(0, cut),
     value: decodeURIComponent(pair.slice(cut + 1)),
     maxAge: maxAge === undefined ? undefined : Number(maxAge),
-    secure: attributes.some((attribute) => /^secure$/i.test(attribute)),
+    // A live site has https, so there the login never travels without it
+    secure: process.env.NODE_ENV === "production" || attributes.some((attribute) => /^secure$/i.test(attribute)),
     httpOnly: true,
     sameSite: "lax" as const,
     path: "/",

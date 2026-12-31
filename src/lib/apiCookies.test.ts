@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { cookiesForApi, isSessionCookie, lastAddress, readSetCookie } from "./apiCookies";
 
 describe("cookiesForApi", () => {
@@ -18,6 +18,17 @@ describe("readSetCookie", () => {
 
   it("removes a cookie the API removes", () => {
     expect(readSetCookie("tipun.session_token=; Max-Age=0; Path=/")).toMatchObject({ value: "", maxAge: 0 });
+  });
+
+  it("takes no cookie that is not the API's own", () => {
+    expect(readSetCookie("theme=dark; Path=/")).toBeNull();
+    expect(readSetCookie("broken")).toBeNull();
+  });
+
+  it("asks for https on a live site, also when the line forgot to", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    expect(readSetCookie("tipun.x=1")).toMatchObject({ secure: true });
+    vi.unstubAllEnvs();
   });
 
   it("hides the cookie from scripts even when the line forgot to", () => {
