@@ -1,0 +1,41 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+## Commands
+
+```bash
+pnpm dev          # http://localhost:3000
+pnpm lint         # also bans console calls and importing zod directly
+pnpm typecheck    # tsc --noEmit, tests included
+pnpm test         # vitest, pure logic only
+pnpm build
+```
+
+CI runs `lint -> format:check -> typecheck -> test -> build`.
+
+## Project rules
+
+- **Two languages, one set of pages.** Pages live in `src/app/[lang]`. Bangla is served at the plain address, English under `/en` (`src/proxy.ts`). Build links with `localHref(lang, "/pricing")`, never by hand.
+- **No visible text in components.** Text lives in `src/copy/*.ts` through `defineCopy({ bn, en })`. Server Components read it with `getCopy()`; Client Components get their part as a prop.
+- **Numbers and money go through `src/lib/format.ts`**, so Bangla pages show Bangla digits. Prices come only from `src/data/rates.ts`.
+- **White, black and greys only.** Use the tokens in `globals.css` (`bg-ink`, `text-muted`). Shared pieces (`btn`, `card`, `field`, `tbl`) are in `src/styles/tipun-base.css`.
+- `app/` holds only pages, layouts, `error.tsx`, `not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
+- **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
+- Import zod from `@/lib/zod`. Never `console.*`.
+- This repo is public. No password, API key, `.env` file or customer data in a commit.
+- A flex item that holds a table or a code sample needs `min-w-0`, or the whole page scrolls sideways on a phone.
