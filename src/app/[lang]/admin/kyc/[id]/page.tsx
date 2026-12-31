@@ -4,11 +4,11 @@ import { getAdminWords } from "@/components/modules/Admin/adminWords";
 import { CheckChip } from "@/components/modules/Admin/CheckChip";
 import { DecideCard } from "@/components/modules/Admin/DecideCard";
 import { PaperList } from "@/components/modules/Admin/PaperList";
+import { paperNames } from "@/components/modules/Admin/paperNames";
 import { SameNid } from "@/components/modules/Admin/SameNid";
 import { ShowNid } from "@/components/modules/Admin/ShowNid";
 import { Facts } from "@/components/shared/Facts";
 import { adminCopy } from "@/copy/admin";
-import { kycCopy } from "@/copy/kyc";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
 import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
@@ -65,7 +65,7 @@ export default async function CheckPage({ params }: PageProps<"/[lang]/admin/kyc
           ]}
         />
       </section>
-      <PaperList lang={lang} t={t.kyc} names={kycCopy[lang].files} checkId={id} files={check.files} />
+      <PaperList lang={lang} t={t.kyc} names={paperNames(lang)} checkId={id} files={check.files} />
       {status === "WAITING" && submittedAt && <DecideCard {...words} id={id} submittedAt={submittedAt} />}
       {decided && (
         <section className="card stack gap-1 md:p-7">
