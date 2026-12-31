@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { SoundPlayer } from "./SoundPlayer";
 
 interface ListenButtonProps {
@@ -15,7 +16,8 @@ interface ListenButtonProps {
 /** Loads a recording only once someone wants to hear it. */
 export function ListenButton({ src, label, about, failedText }: ListenButtonProps) {
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
-  const [sound, setSound] = useState<Blob | null>(null);
+  // Otherwise it would play again by itself when someone comes back to the page
+  const [sound, setSound] = useUntilLeave<Blob | null>(null);
 
   const listen = async () => {
     if (state === "loading") return;
