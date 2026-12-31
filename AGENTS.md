@@ -47,7 +47,9 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.
-- A new API key or webhook secret lives only in the state of the component that shows it. Never in a URL, a cookie, storage or a log.
+- A new API key, webhook secret, app secret or backup code lives only in the state of the component that shows it, through `useUntilLeave`, because Next.js keeps a page that was left. Never in a URL, a cookie, storage or a log.
+- Changes to login, spending or sending go through `PasswordForm`, which asks for the password again. Stopping all sending is the exception: it has to work in a second.
+- The QR code for the authenticator app is drawn on our server (`lib/qrCode`). Never send a secret to an outside QR service.
 - `/docs` says exactly what the API does. When `/v1` changes, change `src/copy/docs.ts` and `src/data/codeSamples.ts` with it.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
