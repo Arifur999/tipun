@@ -71,6 +71,10 @@ export const contactsCopy = defineCopy({
     since: "কবে থেকে",
     allow: "আবার চালু করুন",
     allowSure: "হ্যাঁ, তিনি রাজি",
+    byThemself: "নিজে বন্ধ করেছেন",
+    used: "শেষ ব্যবহার",
+    never: "এখনো না",
+    send: "SMS পাঠান",
   },
   en: {
     title: "Contact lists",
@@ -141,6 +145,10 @@ export const contactsCopy = defineCopy({
     since: "Since",
     allow: "Allow again",
     allowSure: "Yes, they agreed",
+    byThemself: "They stopped it",
+    used: "Last used",
+    never: "Not yet",
+    send: "Send SMS",
   },
 });
 

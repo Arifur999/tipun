@@ -2,6 +2,8 @@ export interface NumberList {
   id: string;
   name: string;
   people: number;
+  /** When the last campaign with it started, or will start */
+  usedAt: string | null;
   createdAt: string;
 }
 
@@ -21,5 +23,7 @@ export interface Person {
 export interface StoppedNumber {
   id: string;
   phone: string;
+  /** They pressed "stop" on the page behind a link, so only they can undo it */
+  byThemself: boolean;
   createdAt: string;
 }
