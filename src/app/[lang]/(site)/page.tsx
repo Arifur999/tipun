@@ -8,6 +8,7 @@ import { Overview } from "@/components/modules/Home/Overview";
 import { Questions } from "@/components/modules/Home/Questions";
 import { Rates } from "@/components/modules/Home/Rates";
 import { Safety } from "@/components/modules/Home/Safety";
+import { Start } from "@/components/modules/Home/Start";
 import { Uses } from "@/components/modules/Home/Uses";
 import { getLang } from "@/lib/copy";
 import { pageAddresses } from "@/lib/site";
@@ -28,6 +29,7 @@ export default function HomePage() {
       <Rates />
       <Safety />
       <Questions />
+      <Start />
     </>
   );
 }
