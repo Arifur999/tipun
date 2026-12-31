@@ -128,7 +128,7 @@ export const homeCopy = defineCopy<HomeCopy>({
       steps: [
         { when: "সকাল ১০টা", title: "৫০০ জনকে SMS গেল", note: "লিংকে চাপলেই অর্ডার কনফার্ম", percent: 100 },
         { when: "দুপুর ১২টা", title: "২১০ জন কনফার্ম করেছেন", note: "তাঁদের আর ফোন করা হবে না", percent: 42 },
-        { when: "তারপর", title: "বাকি ২৯০ জনকে কল", note: "১ চাপলে কনফার্ম, ২ চাপলে বাতিল, ৩ চাপলে আপনার ফোন চান", percent: 58 },
+        { when: "তারপর", title: "বাকি ২৯০ জনকে কল", note: "১ চাপলে কনফার্ম, ২ চাপলে বাতিল, ৩ চাপলে আপনাকে ফোন করতে বলছেন", percent: 58 },
         {
           when: "দিন শেষে",
           title: `৩৭৮ জন কনফার্ম, খরচ ${sampleCost("bn")}`,
@@ -154,7 +154,7 @@ export const homeCopy = defineCopy<HomeCopy>({
     area: {
       title: "নম্বর নেই? শুধু",
       titleHand: "এলাকার নাম বলুন",
-      text: "ধরুন সোনাইমুড়ীতে নতুন দোকান খুলেছেন, কিন্তু সেখানকার কারো নম্বর নেই। এলাকা আর লেখা দিন। কতজনের কাছে যাবে আর মোট কত লাগবে, আগে জানাব। রাজি হলে তবেই টাকা কাটবে।",
+      text: "ধরুন সোনাইমুড়ীতে নতুন দোকান খুলেছেন, কিন্তু সেখানকার কারও নম্বর নেই। এলাকা আর লেখা দিন। কতজনের কাছে যাবে আর মোট কত লাগবে, আগে জানাব। রাজি হলে তবেই টাকা কাটবে।",
       honest: "এলাকার সবার কাছে যাবে, এমন কথা দেওয়া যায় না। যতজনের কাছে সত্যি যাবে, দাম শুধু ততজনের।",
       button: "এলাকা ধরে পাঠাতে চাই",
       sample: {
@@ -207,8 +207,8 @@ export const homeCopy = defineCopy<HomeCopy>({
           answer: "যাবে। ট্রেড লাইসেন্স আর অনুমতিপত্র যাচাইয়ের পর নামটা অনুমোদন হলে নম্বরের বদলে আপনার নাম দেখাবে।",
         },
         {
-          ask: "কারো নম্বর নেই, শুধু এলাকা জানি। পাঠানো যাবে?",
-          answer: "যাবে। জেলা, উপজেলা আর লেখা দিন। কতজনের কাছে যাবে আর কত লাগবে, আগে জানাব। রাজি হলে তবেই টাকা কাটবে। কারো নম্বর আপনাকে দেওয়া হবে না।",
+          ask: "কারও নম্বর নেই, শুধু এলাকা জানি। পাঠানো যাবে?",
+          answer: "যাবে। জেলা, উপজেলা আর লেখা দিন। কতজনের কাছে যাবে আর কত লাগবে, আগে জানাব। রাজি হলে তবেই টাকা কাটবে। কারও নম্বর আপনাকে দেওয়া হবে না।",
         },
         { ask: "কেউ কল না ধরলে টাকা কাটে?", answer: `না। ধরলে ${callRate("bn")} কাটে। একটা কল সর্বোচ্চ ১ মিনিট চলে।` },
         {
@@ -216,7 +216,7 @@ export const homeCopy = defineCopy<HomeCopy>({
           answer: "যাতে আমাদের লাইন দিয়ে কেউ প্রতারণার SMS পাঠাতে না পারে। রিচার্জের আগে একবার যাচাই হয়, কাগজ এনক্রিপ্ট করা থাকে।",
         },
         { ask: "রাতেও কি SMS বা কল যাবে?", answer: "ক্যাম্পেইনের SMS আর কল যায় সকাল ৯টা থেকে রাত ৯টা। OTP সব সময় যায়।" },
-        { ask: "API key চুরি হলে কী হবে?", answer: "এক চাপে key বন্ধ করবেন। key অন্য সার্ভার থেকে চলে না, আর দিনের সীমার বেশি খরচও হয় না।" },
+        { ask: "API key চুরি হলে কী হবে?", answer: "সাথে সাথে key বন্ধ করতে পারবেন। key অন্য সার্ভার থেকে চলে না, আর দিনের সীমার বেশি খরচও হয় না।" },
       ],
     },
     start: {
@@ -374,7 +374,7 @@ export const homeCopy = defineCopy<HomeCopy>({
         { ask: "Does anything go out at night?", answer: "The SMS and calls of a campaign go out from 9 AM to 9 PM. OTP goes out any time." },
         {
           ask: "What if my API key is stolen?",
-          answer: "You turn the key off with one press. A key does not work from another server, and it cannot spend more than the daily limit.",
+          answer: "You turn the key off right away. A key does not work from another server, and it cannot spend more than the daily limit.",
         },
       ],
     },

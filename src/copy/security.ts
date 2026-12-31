@@ -121,8 +121,8 @@ export const securityCopy = defineCopy({
       outAllSure: "হ্যাঁ, বাকি সব",
       odd: "কোনোটা চেনেন না? সেটা লগ আউট করে সাথে সাথে পাসওয়ার্ড বদলান।",
       remembered: "অন্য {count}টা ব্রাউজার মনে রাখা আছে, সেখানে লগইনে কোড লাগে না।",
-      forget: "সেগুলো ভুলে যান",
-      forgetSure: "হ্যাঁ, ভুলে যান",
+      forget: "মনে রাখা বন্ধ করুন",
+      forgetSure: "হ্যাঁ, বন্ধ করুন",
     },
     activity: {
       title: "সাম্প্রতিক কাজ",

@@ -49,6 +49,7 @@ export const kycCopy = defineCopy({
     },
     count: "{all}টার মধ্যে {done}টা যোগ হয়েছে।",
     left: "এখনো বাকি: {names}",
+    onItsWay: "একটা ছবি এখনো আসছে। যোগ হলে আবার চাপুন।",
     submit: "যাচাইয়ের জন্য জমা দিন",
     sentBack: "যা ঠিক করতে হবে",
     waiting: {
@@ -120,6 +121,7 @@ export const kycCopy = defineCopy({
     },
     count: "{done} of {all} added.",
     left: "Still missing: {names}",
+    onItsWay: "A photo is still on its way. Press again once it is added.",
     submit: "Submit for checking",
     sentBack: "What needs another look",
     waiting: {
