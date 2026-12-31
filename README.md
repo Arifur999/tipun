@@ -9,11 +9,16 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 
 ## Pages
 
-| Route      | What it is                                                                    |
-| ---------- | ----------------------------------------------------------------------------- |
-| `/`        | Home: what it does, a sample campaign, API samples, prices, safety, questions |
-| `/pricing` | Monthly cost calculator and the rate table                                    |
-| `/docs`    | How to send SMS, OTP and calls with the API                                   |
+| Route                                 | What it is                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/`                                   | Home: what it does, a sample campaign, API samples, prices, safety, questions                          |
+| `/pricing`                            | Monthly cost calculator and the rate table                                                             |
+| `/docs`                               | How to send SMS, OTP and calls with the API                                                            |
+| `/signup`                             | Open an account: form, then a code sent to the mobile                                                  |
+| `/login`                              | Password, then a code. A device can be remembered for 30 days                                          |
+| `/forgot-password`, `/reset-password` | Ask for a link by mail, set a new password                                                             |
+| `/confirm-email`                      | Opens from the mail after sign up                                                                      |
+| `/dashboard`                          | The customer panel. For now it shows the account; campaigns, contacts, API keys and recharge come next |
 
 Every page is also there in English under `/en`.
 
@@ -25,7 +30,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. For login and sign up, also start [tipun-backend](https://github.com/Arifur999/tipun-backend) and give both the same `WEB_APP_KEY`. The code that would go out by SMS shows up in the backend's terminal.
 
 ## Scripts
 
@@ -45,6 +50,7 @@ Open http://localhost:3000.
 - All text is in `src/copy/`, one file per page with both languages side by side.
 - Colours, type and corners are tokens in `src/app/globals.css`; the design's CSS is ported in `src/styles/`.
 - `src/data/company.ts` and `src/data/rates.ts` hold the company details and the draft prices. Change them there only.
+- Login runs through server actions. Only our server talks to the API, and scripts in the browser can never read the login cookies.
 - Every page is sent with a content security policy and the other headers in `src/lib/securityHeaders.ts`.
 
 ## Licence
