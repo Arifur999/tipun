@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "@/styles/tipun-auth.css";
 import { LangSwitch } from "@/components/shared/LangSwitch";
 import { LogoMark } from "@/components/shared/Logo";
+import { StartOver } from "@/components/shared/StartOver";
 import { authCopy } from "@/copy/auth";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
@@ -34,7 +35,7 @@ export async function AuthFrame({ photo, photoAlt, photoView = "", line, childre
           <p className="auth-line">{line}</p>
         </div>
         <main id="main" className="auth-main">
-          {children}
+          <StartOver>{children}</StartOver>
         </main>
       </div>
     </div>
