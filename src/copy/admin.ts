@@ -544,7 +544,7 @@ export const adminCopy = defineCopy({
       none: "Nothing here.",
       when: "When",
       who: "Who",
-      what: "What they did",
+      what: "What",
       where: "Where from",
       unknown: "Someone unknown",
       onlyOne: "You see the log of one customer.",
