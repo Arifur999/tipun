@@ -13,6 +13,10 @@
   .on-dark :focus-visible {
     outline-color: var(--color-paper);
   }
+  /* a light box inside a black card */
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-text);
+  }
   h1,
   h2,
   h3 {
@@ -474,8 +478,13 @@
       justify-content: space-between;
       gap: 16px;
       text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .tbl-list td > * {
+      min-width: 0;
     }
     .tbl-list td::before {
+      flex: none;
       content: attr(data-label);
       color: var(--color-muted);
       font-weight: 400;

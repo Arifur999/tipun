@@ -48,7 +48,7 @@ export function CostCard({ lang, t, price, estimate, balance, children }: CostCa
       {from !== to && <p className="text-on-ink">{t.whyMore}</p>}
       {price && price.stopped > 0 && <p className="text-on-ink">{t.stopped.replace("{count}", count(price.stopped))}</p>}
       {missing > 0 && (
-        <div role="alert" className="stack gap-3 rounded-well bg-mist p-4 text-text">
+        <div role="alert" className="on-light stack gap-3 rounded-well bg-mist p-4 text-text">
           <p>{t.missing.replace("{amount}", formatMoney(lang, missing.toFixed(2)))}</p>
           <Link href={localHref(lang, "/dashboard/recharge")} className="btn btn-black">
             {t.recharge}
