@@ -36,7 +36,7 @@ export async function Hero() {
         </div>
       </div>
       <div className="stage">
-        <Image src={caller} alt={t.photoAlt} preload sizes="(max-width: 760px) 125vw, (max-width: 1180px) 680px, 855px" className="stage-photo" />
+        <Image src={caller} alt={t.photoAlt} preload sizes="(max-width: 760px) 125vw, (max-width: 1260px) 680px, 855px" className="stage-photo" />
         <MessageStory t={t} />
       </div>
     </section>
