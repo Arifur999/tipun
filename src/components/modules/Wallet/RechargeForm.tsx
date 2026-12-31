@@ -37,7 +37,8 @@ export function RechargeForm({ lang, t, errors, wallet }: { lang: Lang; t: Walle
     if (!fits) return document.getElementsByName("amount")[0]?.focus();
     submit(
       () => startRechargeAction({ amount, method, language: lang }),
-      ({ payUrl }) => window.location.assign(payUrl),
+      // Never done: the button stays busy until the browser has left, so nobody starts two payments
+      ({ payUrl }) => new Promise(() => window.location.assign(payUrl)),
     );
   };
 
