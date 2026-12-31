@@ -47,6 +47,9 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - Pages that need a checked NID show `KycNotice`. The API decides what is open (`business.level`); the website only explains it.
 - Text boxes with a `value` use `useEarlyText` (`Field` does), so words typed before the page is ready are kept.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
+- The warning after a harmful text (`WarningNotice`) says what was wrong and that the account can be banned. No text for customers may say that one of us reads, reviews or watches what they send.
+- `/admin/customers/[id]/messages` is written in the log when it opens, so only a plain `<a>` leads there.
+- An order by area (`/dashboard/areas`) shows the price before anything is paid, and says yes to exactly that price. Never promise that everyone in an area is reached.
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.
 - A new API key, webhook secret, app secret or backup code lives only in the state of the component that shows it, through `useUntilLeave`, because Next.js keeps a page that was left. Never in a URL, a cookie, storage or a log.
