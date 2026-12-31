@@ -5,6 +5,7 @@ import { FollowUp } from "@/components/modules/Home/FollowUp";
 import { Hero } from "@/components/modules/Home/Hero";
 import { Notebook } from "@/components/modules/Home/Notebook";
 import { Overview } from "@/components/modules/Home/Overview";
+import { Questions } from "@/components/modules/Home/Questions";
 import { Rates } from "@/components/modules/Home/Rates";
 import { Safety } from "@/components/modules/Home/Safety";
 import { Uses } from "@/components/modules/Home/Uses";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <Developers />
       <Rates />
       <Safety />
+      <Questions />
     </>
   );
 }
