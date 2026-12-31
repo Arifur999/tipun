@@ -9,7 +9,7 @@ export const DAILY_LIMIT = { min: 50, max: 100_000 };
 
 const ipSchema = z.union([z.ipv4(), z.ipv6()]);
 
-/** What someone types for their servers: "103.0.113.10, 103.0.113.11" or one on each line. Null when one of them is no IP address. */
+/** What someone types for their servers: "203.0.113.10, 203.0.113.11" or one on each line. Null when one of them is no IP address. */
 export function readIps(text: string) {
   const ips = [
     ...new Set(
