@@ -40,21 +40,25 @@ export default async function StoppedPage({ searchParams }: PageProps<"/[lang]/d
           <DataTable
             label={t.stoppedTitle}
             columns={[{ name: t.phone }, { name: t.since }, { name: t.action }]}
-            rows={numbers.items.map(({ id, phone, createdAt }) => ({
+            rows={numbers.items.map(({ id, phone, byThemself, createdAt }) => ({
               id,
               cells: [
                 phone,
                 formatDate(lang, createdAt),
-                <ConfirmButton
-                  key="allow"
-                  lang={lang}
-                  errors={errorsCopy[lang]}
-                  label={t.allow}
-                  sure={t.allowSure}
-                  no={t.no}
-                  about={phone}
-                  action={allowNumberAction.bind(null, { id })}
-                />,
+                byThemself ? (
+                  t.byThemself
+                ) : (
+                  <ConfirmButton
+                    key="allow"
+                    lang={lang}
+                    errors={errorsCopy[lang]}
+                    label={t.allow}
+                    sure={t.allowSure}
+                    no={t.no}
+                    about={phone}
+                    action={allowNumberAction.bind(null, { id })}
+                  />
+                ),
               ],
             }))}
           />
