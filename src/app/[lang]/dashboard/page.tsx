@@ -1,17 +1,20 @@
 import { AccountCard } from "@/components/modules/Panel/AccountCard";
+import { ConfirmNotice } from "@/components/modules/Panel/ConfirmNotice";
+import { errorsCopy } from "@/copy/errors";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
 import { requireMe } from "@/lib/session";
 
 export default async function DashboardPage() {
   const me = await requireMe();
-  const { t } = await getCopy(panelCopy);
+  const { lang, t } = await getCopy(panelCopy);
   return (
     <div className="stack gap-5">
       <div>
         <h1 className="t1 break-words">{t.welcome.replace("{name}", () => me.business?.name ?? me.name)}</h1>
         <p className="text-muted">{t.welcomeText}</p>
       </div>
+      {!me.emailVerified && <ConfirmNotice lang={lang} t={t} errors={errorsCopy[lang]} email={me.email} />}
       <div className="row items-stretch gap-5">
         <AccountCard me={me} />
         <section className="card stack min-w-0 flex-[5_1_300px] gap-4 p-7">
