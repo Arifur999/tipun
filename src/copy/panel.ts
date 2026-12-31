@@ -10,6 +10,7 @@ export const panelCopy = defineCopy({
     start: "শুরু",
     campaigns: "ক্যাম্পেইন",
     contacts: "নম্বরের তালিকা",
+    apiKeys: "API key",
     recharge: "রিচার্জ",
     docs: "API ডকস",
     pricing: "দাম",
@@ -30,7 +31,7 @@ export const panelCopy = defineCopy({
     loginValue: "পাসওয়ার্ড আর মোবাইলের কোড, দুটোই লাগে",
     next: "এরপর যা আসছে",
     nextText: "এই অংশগুলো এখন তৈরি হচ্ছে।",
-    coming: ["সাড়া না দিলে অটো কল", "নিজের সফটওয়্যারের জন্য API key"],
+    coming: ["সাড়া না দিলে অটো কল", "পরিচয় যাচাই (KYC)"],
   },
   en: {
     pageTitle: "Panel",
@@ -40,6 +41,7 @@ export const panelCopy = defineCopy({
     start: "Start",
     campaigns: "Campaigns",
     contacts: "Contact lists",
+    apiKeys: "API keys",
     recharge: "Recharge",
     docs: "API docs",
     pricing: "Pricing",
@@ -60,7 +62,7 @@ export const panelCopy = defineCopy({
     loginValue: "Needs both the password and a code from your mobile",
     next: "What comes next",
     nextText: "We are building these parts now.",
-    coming: ["A call to people who do not reply", "API keys for your own software"],
+    coming: ["A call to people who do not reply", "Checking your identity (KYC)"],
   },
 });
 

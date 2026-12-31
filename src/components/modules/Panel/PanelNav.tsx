@@ -15,6 +15,7 @@ export async function PanelNav() {
     { href: "/dashboard", label: t.start, icon: "grid" },
     { href: "/dashboard/campaigns", label: t.campaigns, icon: "send" },
     { href: "/dashboard/contacts", label: t.contacts, icon: "people" },
+    { href: "/dashboard/api-keys", label: t.apiKeys, icon: "key" },
     { href: "/dashboard/recharge", label: t.recharge, icon: "money" },
     { href: "/docs", label: t.docs, icon: "code" },
     { href: "/pricing", label: t.pricing, icon: "tag" },
