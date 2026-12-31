@@ -8,6 +8,9 @@ export const formatNumber = (lang: Lang, value: number) => Math.round(value).toL
 /** Taka with both paisa digits: ৳০.৪০ or ৳0.40. */
 export const formatRate = (lang: Lang, value: number) => `৳${value.toLocaleString(LOCALE[lang], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+/** A price with up to four digits behind the dot, because suppliers count that fine: ৳0.40 or ৳0.2875. */
+export const formatFineRate = (lang: Lang, value: number) => `৳${value.toLocaleString(LOCALE[lang], { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`;
+
 /** Taka rounded to a whole number: ৳১,০০০ or ৳1,000. */
 export const formatTaka = (lang: Lang, value: number) => `৳${formatNumber(lang, value)}`;
 
