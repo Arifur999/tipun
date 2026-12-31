@@ -1,3 +1,4 @@
+import { CodeText } from "@/components/shared/CodeText";
 import { docsCopy } from "@/copy/docs";
 import { getCopy } from "@/lib/copy";
 
@@ -23,7 +24,9 @@ export async function ErrorTable() {
             <tr key={row.code}>
               <th scope="row">{row.code}</th>
               <td>{row.meaning}</td>
-              <td>{row.fix}</td>
+              <td>
+                <CodeText>{row.fix}</CodeText>
+              </td>
             </tr>
           ))}
         </tbody>
