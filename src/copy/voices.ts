@@ -32,6 +32,7 @@ export const voicesCopy = defineCopy({
     say: "যা বলবেন",
     script:
       "আসসালামু আলাইকুম। {business} থেকে বলছি। আপনার একটা অর্ডার আছে। কনফার্ম করতে ১ চাপুন। বাতিল করতে ২ চাপুন। আমাদের ফোন পেতে ৩ চাপুন। আর কিছু পেতে না চাইলে ৯ চাপুন।",
+    rule: "হুমকি, গালি, ভয় দেখানো বা প্রতারণার রেকর্ডিং নিষেধ। এমন কিছু দিলে অ্যাকাউন্ট ব্যান হতে পারে।",
     keys: "ক্যাম্পেইনের কলে এই চারটা বাটনের কাজ সবার জন্য একই। রেকর্ডিংয়ে অন্য কিছু বললে উত্তর উল্টো আসবে। API দিয়ে কল করলে বাটনের কাজ আপনি ঠিক করবেন।",
     list: "আপনার রেকর্ডিং",
     none: "এখনো কোনো রেকর্ডিং নেই।",
@@ -73,6 +74,7 @@ export const voicesCopy = defineCopy({
     say: "What to say",
     script:
       "Hello. This is {business}. There is an order in your name. Press 1 to confirm it. Press 2 to cancel it. Press 3 if you want us to call you. Press 9 if you want nothing more from us.",
+    rule: "Recordings with threats, abuse, blackmail or scams are not allowed. Your account can be banned for them.",
     keys: "In the calls of a campaign, these four keys mean the same for everyone. If your recording says something else, the answers come out wrong. For calls through the API you decide what the keys do.",
     list: "Your recordings",
     none: "No recordings yet.",

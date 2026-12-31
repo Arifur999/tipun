@@ -68,6 +68,7 @@ export function SmsWriter({ lang, t, text, size, onText, problem, children }: Sm
         </button>
       </div>
       <p className="text-[15px] text-muted">{t.linkHint}</p>
+      <p className="text-[15px] font-medium">{t.rule}</p>
       {children}
     </section>
   );
