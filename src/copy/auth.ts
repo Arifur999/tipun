@@ -93,6 +93,15 @@ export const authCopy = defineCopy({
       login: "লগইন করুন",
       newLink: "নতুন লিংক নিন",
     },
+    confirm: {
+      pageTitle: "ইমেইল নিশ্চিত করুন",
+      title: "ইমেইল নিশ্চিত করুন",
+      text: "এরপর এই ইমেইল দিয়েও লগইন করতে পারবেন, আর পাসওয়ার্ড ভুলে গেলে এখানেই লিংক যাবে।",
+      submit: "নিশ্চিত করুন",
+      doneTitle: "ইমেইল নিশ্চিত হয়েছে",
+      open: "প্যানেল খুলুন",
+      expiredHelp: "প্যানেলে গিয়ে নতুন লিংক চাইতে পারেন।",
+    },
   },
   en: {
     language: "Language",
@@ -183,6 +192,15 @@ export const authCopy = defineCopy({
       doneText: "Log in with the new password now.",
       login: "Log in",
       newLink: "Get a new link",
+    },
+    confirm: {
+      pageTitle: "Confirm your email",
+      title: "Confirm your email",
+      text: "After this you can also log in with this email, and it is where a new password link goes.",
+      submit: "Confirm",
+      doneTitle: "Your email is confirmed",
+      open: "Open the panel",
+      expiredHelp: "You can ask for a new link in the panel.",
     },
   },
 });
