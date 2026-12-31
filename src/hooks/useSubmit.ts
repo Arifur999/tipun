@@ -7,6 +7,8 @@ export function useSubmit() {
   const [failure, setFailure] = useState<Failure | null>(null);
 
   const submit = <T>(action: () => Promise<ActionResult<T>>, onSuccess: (data: T) => void | Promise<void>) => {
+    // A button that is only marked as busy can still be pressed
+    if (pending) return;
     setFailure(null);
     startTransition(async () => {
       const result = await action().catch((): Failure => ({ success: false, code: "OFFLINE" }));

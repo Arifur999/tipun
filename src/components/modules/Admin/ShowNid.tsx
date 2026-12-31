@@ -20,7 +20,7 @@ export function ShowNid({ lang, t, errors, id, masked }: AdminWords & { id: stri
   return (
     <span className="row justify-end gap-3">
       <span role="status">{nid ? <span className="font-mono text-lg select-all">{nid}</span> : masked}</span>
-      <button type="button" className="btn btn-white" disabled={pending} onClick={press}>
+      <button type="button" className="btn btn-white" aria-disabled={pending} onClick={press}>
         {nid ? t.kyc.hide : t.kyc.showNid}
       </button>
       {failure && (

@@ -56,13 +56,14 @@ export function ConfirmButton<T>({ lang, errors, label, sure, no, about, action,
         type="button"
         className={`btn ${asking ? "btn-black" : "btn-white"}`}
         aria-label={about && `${text}: ${about}`}
-        disabled={pending}
+        // Not `disabled`, which would take the cursor away from people on a keyboard
+        aria-disabled={pending}
         onClick={press}
       >
         {text}
       </button>
       {asking && (
-        <button type="button" className="btn btn-white" disabled={pending} onClick={() => setAsking(false)}>
+        <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => !pending && setAsking(false)}>
           {no}
         </button>
       )}

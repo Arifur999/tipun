@@ -27,7 +27,8 @@ export function ActionButton({ lang, errors, label, about, action }: ActionButto
         type="button"
         className="btn btn-white"
         aria-label={about && `${label}: ${about}`}
-        disabled={pending}
+        // Not `disabled`, which would take the cursor away from people on a keyboard
+        aria-disabled={pending}
         onClick={(event) => !isSecondClick(event) && submit(action, () => router.refresh())}
       >
         {label}
