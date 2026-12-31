@@ -53,6 +53,8 @@ pnpm dev
 
 Open http://localhost:3000. For login and sign up, also start [tipun-backend](https://github.com/Arifur999/tipun-backend) and give both the same `WEB_APP_KEY`. The code that would go out by SMS shows up in the backend's terminal.
 
+A live site needs `NEXT_PUBLIC_SITE_URL`, and `BEHIND_PROXY=1` when it runs behind your own proxy (see `.env.example`). Its login works only over https: a browser drops the cookies on a plain `http://` address other than localhost.
+
 ## Scripts
 
 | Command          | What it does                    |
