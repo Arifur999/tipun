@@ -44,6 +44,8 @@ export interface Campaign {
 export interface CampaignDetail extends Campaign {
   listId: string | null;
   text: string;
+  /** The name it goes out under. Null means our usual number. */
+  sender: string | null;
   hasLink: boolean;
   /** Who does not answer the SMS gets a call. The name is gone when the recording was deleted. */
   call: { voiceId: string | null; name: string | null; after: CallAfter } | null;

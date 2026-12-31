@@ -50,6 +50,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
     id: isDraft ? older.id : undefined,
     listId: lists.find((list) => list.id === wanted)?.id ?? null,
     text: older?.text ?? "",
+    asBrand: Boolean(older?.sender),
     startAt: isDraft ? older.startAt : null,
     call: older?.call ?? null,
   };
@@ -69,8 +70,8 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
         voices={callsAreOn ? voices.filter(({ status }) => status === "APPROVED") : null}
         first={first}
         times={startTimes()}
-        smsPrice={wallet.prices.sms}
-        callPrice={wallet.prices.callMinute}
+        senderName={me.business?.senderName ?? null}
+        prices={wallet.prices}
         balance={wallet.balance}
         sampleLink={`${SITE_URL}/r/xxxxxxxx`}
       />

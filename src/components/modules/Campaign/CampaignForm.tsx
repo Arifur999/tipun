@@ -16,9 +16,11 @@ import { fillSample, hasLink, measureSms } from "@/lib/smsText";
 import type { CallAfter, CampaignDetail, CampaignPrice } from "@/types/campaign.types";
 import type { NumberList } from "@/types/contacts.types";
 import type { Voice } from "@/types/voice.types";
+import type { Wallet } from "@/types/wallet.types";
 import { CallPicker } from "./CallPicker";
 import { CostCard } from "./CostCard";
 import { ListPicker } from "./ListPicker";
+import { SenderPicker } from "./SenderPicker";
 import { SmsWriter } from "./SmsWriter";
 import { StartPicker, type When } from "./StartPicker";
 
@@ -33,10 +35,11 @@ interface CampaignFormProps {
   /** The recordings we have approved. Null while calls are not possible at all. */
   voices: Voice[] | null;
   /** A draft to go on with, or an older campaign to copy. Only a draft has an id. */
-  first: { id?: string; listId: string | null; text: string; startAt: string | null; call: CampaignDetail["call"] };
+  first: { id?: string; listId: string | null; text: string; asBrand: boolean; startAt: string | null; call: CampaignDetail["call"] };
   times: StartTimes;
-  smsPrice: string;
-  callPrice: string;
+  /** The name their SMS may go out under, or null */
+  senderName: string | null;
+  prices: Wallet["prices"];
   balance: string;
   /** How a link in an SMS looks */
   sampleLink: string;
@@ -46,11 +49,13 @@ interface CampaignFormProps {
  * Pick a list, write the SMS, pick a time. The first press on "start" saves a draft and shows the exact cost,
  * the second one starts it for at most that much. Every change in between asks for the cost again.
  */
-export function CampaignForm({ lang, t, errors, lists, voices, first, times, smsPrice, callPrice, balance, sampleLink }: CampaignFormProps) {
+export function CampaignForm({ lang, t, errors, lists, voices, first, times, senderName, prices, balance, sampleLink }: CampaignFormProps) {
   const router = useRouter();
   const [draftId, setDraftId] = useState(first.id);
   const [listId, setListId] = useState(first.listId);
   const [text, setText] = useState(first.text);
+  // The name may have been turned off since
+  const [asBrand, setAsBrand] = useState(first.asBrand && senderName !== null);
   // The time of an old draft may have passed
   const planned = first.startAt ? timeFieldOf(first.startAt) : "";
   const [when, setWhen] = useState<When>(planned > times.from ? "other" : "now");
@@ -74,11 +79,12 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sms
 
   const size = measureSms(fillSample(text.trim(), SAMPLE[lang], sampleLink));
   const people = lists.find((list) => list.id === listId)?.people ?? 0;
-  const callTotal = callAfter ? people * Number(callPrice) : 0;
+  const callTotal = callAfter ? people * Number(prices.CALL_MINUTE.now) : 0;
+  const smsPrice = Number(prices[asBrand ? "BRAND_SMS" : "SMS"].now);
   const estimate = {
     people,
     parts: size.parts,
-    total: (people * size.parts * Number(smsPrice) + callTotal).toFixed(2),
+    total: (people * size.parts * smsPrice + callTotal).toFixed(2),
     callTotal: callTotal.toFixed(2),
   };
 
@@ -89,7 +95,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sms
   /** Saves the draft, or marks what is still missing. */
   const save = async () => {
     const call = callAfter && { voiceId: voiceId ?? "", after: callAfter };
-    const saved = await saveCampaignAction({ id: draftId, listId: listId ?? "", text, startAt, call });
+    const saved = await saveCampaignAction({ id: draftId, listId: listId ?? "", text, asBrand, startAt, call });
     if (saved.success) setDraftId(saved.data.id);
     return saved;
   };
@@ -151,7 +157,19 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sms
           onPick={changing(setListId)}
           problem={checked && !listId && lists.length > 0 && t.form.pickList}
         />
-        <SmsWriter lang={lang} t={t.form} text={text} size={size} onText={changing(setText)} problem={checked && !text.trim() && t.form.writeText} />
+        <SmsWriter lang={lang} t={t.form} text={text} size={size} onText={changing(setText)} problem={checked && !text.trim() && t.form.writeText}>
+          {senderName && (
+            <SenderPicker
+              lang={lang}
+              t={t.form}
+              name={senderName}
+              smsPrice={prices.SMS.now}
+              brandPrice={prices.BRAND_SMS.now}
+              asBrand={asBrand}
+              onPick={changing(setAsBrand)}
+            />
+          )}
+        </SmsWriter>
         <StartPicker
           t={t.form}
           times={times}

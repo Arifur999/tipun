@@ -90,6 +90,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
       <section className="card stack min-w-0 gap-2">
         <h2 className="t2">{t.smsText}</h2>
         <p className="well break-words whitespace-pre-wrap">{campaign.text}</p>
+        {campaign.sender && <p className="text-muted">{t.sentAs.replace("{name}", campaign.sender)}</p>}
       </section>
       <SmsTable campaign={campaign} tab={readTab(RESULT_TABS, tab)} page={readPage(page)} />
     </div>

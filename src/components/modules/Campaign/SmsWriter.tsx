@@ -1,4 +1,4 @@
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, ReactNode } from "react";
 import { useEarlyText } from "@/hooks/useEarlyText";
 import type { CampaignsCopy } from "@/copy/campaigns";
 import { formatNumber } from "@/lib/format";
@@ -13,10 +13,11 @@ interface SmsWriterProps {
   size: ReturnType<typeof measureSms>;
   onText: (text: string) => void;
   problem?: string | false;
+  children?: ReactNode;
 }
 
 /** The text of the SMS, with how many it takes and buttons for the places that differ per person. */
-export function SmsWriter({ lang, t, text, size, onText, problem }: SmsWriterProps) {
+export function SmsWriter({ lang, t, text, size, onText, problem, children }: SmsWriterProps) {
   const write = (event: ChangeEvent<HTMLTextAreaElement>) => onText(event.target.value);
   const area = useEarlyText<HTMLTextAreaElement>({ value: text, onChange: write });
   const count = (value: number) => formatNumber(lang, value);
@@ -67,6 +68,7 @@ export function SmsWriter({ lang, t, text, size, onText, problem }: SmsWriterPro
         </button>
       </div>
       <p className="text-[15px] text-muted">{t.linkHint}</p>
+      {children}
     </section>
   );
 }

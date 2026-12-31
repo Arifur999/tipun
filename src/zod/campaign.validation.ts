@@ -8,6 +8,8 @@ export const campaignSchema = z.object({
   id: z.uuid().optional(),
   listId: z.uuid(),
   text: z.string().trim().min(1).max(MAX_TEXT),
+  /** Under the name of the business in place of our number */
+  asBrand: z.boolean(),
   /** Empty means now */
   startAt: z.iso.datetime().nullable(),
   /** Without it nobody is called */
