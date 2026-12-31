@@ -1,0 +1,37 @@
+export const METHODS = ["BKASH", "NAGAD", "CARD", "BANK"] as const;
+export type PaymentMethod = (typeof METHODS)[number];
+export type RechargeStatus = "PENDING" | "PAID" | "FAILED" | "CANCELLED";
+export type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "REFUND" | "ADJUSTMENT";
+
+/** Amounts arrive as text with both paisa digits, such as "1000.00". */
+export interface Wallet {
+  balance: string;
+  minRecharge: number;
+  maxRecharge: number;
+  methods: PaymentMethod[];
+}
+
+export interface Recharge {
+  id: string;
+  /** Short code for the receipt and the bank slip */
+  code: string;
+  amount: string;
+  method: PaymentMethod;
+  status: RechargeStatus;
+  createdAt: string;
+  settledAt: string | null;
+}
+
+export interface RechargeDetail extends Recharge {
+  bankAccount: string | null;
+  /** True while no payment company is connected: our own page then has the buttons to pay or cancel */
+  testPayment: boolean;
+}
+
+export interface WalletEntry {
+  id: string;
+  kind: WalletEntryKind;
+  amount: string;
+  balanceAfter: string;
+  createdAt: string;
+}
