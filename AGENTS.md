@@ -39,6 +39,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - **Errors are codes** from the API. Their words are in `src/copy/errors.ts`, and `failureText()` fills in the waiting time.
 - The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()`, which asks the API.
 - The API is told the visitor's address from the last part of `x-forwarded-for`, so the site must run behind a proxy that sets it (Vercel does).
+- Tables in the panel go through `DataTable`, which turns rows into short lists on a phone. A new panel page needs its own `loading.tsx`, and `requireMe()` first.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
 - A flex item that holds a table or a code sample needs `min-w-0`, or the whole page scrolls sideways on a phone.

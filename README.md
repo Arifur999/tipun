@@ -9,16 +9,18 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 
 ## Pages
 
-| Route                                 | What it is                                                                                             |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/`                                   | Home: what it does, a sample campaign, API samples, prices, safety, questions                          |
-| `/pricing`                            | Monthly cost calculator and the rate table                                                             |
-| `/docs`                               | How to send SMS, OTP and calls with the API                                                            |
-| `/signup`                             | Open an account: form, then a code sent to the mobile                                                  |
-| `/login`                              | Password, then a code. A device can be remembered for 30 days                                          |
-| `/forgot-password`, `/reset-password` | Ask for a link by mail, set a new password                                                             |
-| `/confirm-email`                      | Opens from the mail after sign up                                                                      |
-| `/dashboard`                          | The customer panel. For now it shows the account; campaigns, contacts, API keys and recharge come next |
+| Route                                 | What it is                                                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `/`                                   | Home: what it does, a sample campaign, API samples, prices, safety, questions                                |
+| `/pricing`                            | Monthly cost calculator and the rate table                                                                   |
+| `/docs`                               | How to send SMS, OTP and calls with the API                                                                  |
+| `/signup`                             | Open an account: form, then a code sent to the mobile                                                        |
+| `/login`                              | Password, then a code. A device can be remembered for 30 days                                                |
+| `/forgot-password`, `/reset-password` | Ask for a link by mail, set a new password                                                                   |
+| `/confirm-email`                      | Opens from the mail after sign up                                                                            |
+| `/dashboard`                          | The customer panel. For now it shows the account and the balance; contacts, campaigns and API keys come next |
+| `/dashboard/recharge`                 | Add money to the balance, with a receipt for each payment                                                    |
+| `/dashboard/balance`                  | Everything that came in or went out                                                                          |
 
 Every page is also there in English under `/en`.
 
