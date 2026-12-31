@@ -7,10 +7,11 @@ import type { AuthCopy } from "@/copy/auth";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
+import { linkToken } from "@/lib/linkToken";
 import { AuthForm } from "./AuthForm";
 import { PasswordField } from "./PasswordField";
 
-/** The page behind the link in the mail. The token is read when the form is sent, so the page itself is the same for everyone. */
+/** The page behind the link in the mail. */
 export function ResetPassword({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
   const t = copy.reset;
   const [done, setDone] = useState(false);
@@ -29,7 +30,7 @@ export function ResetPassword({ lang, t: copy, errors }: { lang: Lang; t: AuthCo
 
   const change = (form: FormData) =>
     submit(
-      () => resetPasswordAction({ token: new URLSearchParams(window.location.search).get("token") ?? "", password: String(form.get("password")) }),
+      () => resetPasswordAction({ token: linkToken(), password: String(form.get("password")) }),
       () => setDone(true),
     );
 
