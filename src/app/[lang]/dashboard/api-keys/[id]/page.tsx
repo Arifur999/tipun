@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditKeyForm } from "@/components/modules/ApiKey/EditKeyForm";
+import { KeyReport } from "@/components/modules/ApiKey/KeyReport";
 import { KeySwitch } from "@/components/modules/ApiKey/KeySwitch";
 import { shortKey, spentText } from "@/components/modules/ApiKey/keyText";
 import { apiKeysCopy } from "@/copy/apiKeys";
@@ -17,11 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.title };
 }
 
-/** One key: what it is allowed to do and whether it is on. */
+/** One key: whether it is on, what it did and what it is allowed to do. */
 export default async function ApiKeyPage({ params }: PageProps<"/[lang]/dashboard/api-keys/[id]">) {
   await requireMe();
   const [{ lang, t }, { id }] = await Promise.all([getCopy(apiKeysCopy), params]);
-  const apiKey = await orNotFound(apiKeyService.one(id));
+  const [apiKey, report] = await orNotFound(Promise.all([apiKeyService.one(id), apiKeyService.report(id)]));
   const facts = [
     t.one.made.replace("{date}", formatDate(lang, apiKey.createdAt)),
     apiKey.lastUsedAt ? t.one.lastUsed.replace("{date}", formatDateTime(lang, apiKey.lastUsedAt)) : t.one.never,
@@ -48,6 +49,7 @@ export default async function ApiKeyPage({ params }: PageProps<"/[lang]/dashboar
           {t.spent}: {spentText(lang, t, apiKey)}
         </span>
       </p>
+      <KeyReport kind={apiKey.kind} report={report} />
       <EditKeyForm lang={lang} t={t} errors={errorsCopy[lang]} apiKey={apiKey} />
     </div>
   );

@@ -62,6 +62,15 @@ export const apiKeysCopy = defineCopy({
       save: "সেভ করুন",
       saved: "সেভ হয়েছে।",
     },
+    report: {
+      months: "মাসের হিসাব",
+      monthsText: "ক্লায়েন্টকে বিল পাঠানোর জন্য। দাম আপনার রেটে, লম্বা SMS যত ভাগে গেছে তত ধরা।",
+      month: "মাস",
+      calls: "ধরা কল",
+      spent: "খরচ",
+      latest: "এই key-র সবশেষ",
+      none: "এই key দিয়ে এখনো কিছু পাঠানো হয়নি।",
+    },
     webhook: {
       title: "Webhook",
       text: "আপনার সফটওয়্যারের SMS বা কলের কী হলো, আর ক্যাম্পেইনে কে কী উত্তর দিলেন, এই ঠিকানায় জানাব।",
@@ -146,6 +155,15 @@ export const apiKeysCopy = defineCopy({
       same: "The key itself stays the same, so nothing changes in your software.",
       save: "Save",
       saved: "Saved.",
+    },
+    report: {
+      months: "Month by month",
+      monthsText: "To bill your client. The prices are yours, and a long SMS counts once for every part.",
+      month: "Month",
+      calls: "Answered calls",
+      spent: "Spent",
+      latest: "Latest with this key",
+      none: "Nothing was sent with this key yet.",
     },
     webhook: {
       title: "Webhook",
