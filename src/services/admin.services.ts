@@ -19,6 +19,7 @@ import type {
   WatchTab,
   WorkTab,
 } from "@/types/admin.types";
+import type { AreaTab, AreaToDo } from "@/types/area.types";
 import type { VoiceToHear } from "@/types/voice.types";
 import type {
   AcceptInput,
@@ -32,6 +33,8 @@ import type {
   WarnInput,
   WithPasswordInput,
   balanceSchema,
+  finishAreaSchema,
+  offerAreaSchema,
   ownPricesSchema,
   paperSchema,
   senderSchema,
@@ -39,7 +42,7 @@ import type {
 import type { IdInput } from "@/zod/id";
 import type { PasswordOnlyInput } from "@/zod/security.validation";
 
-const at = (list: "kyc" | "recharges" | "campaigns" | "voices" | "watch" | "customers", id: string) => `/admin/${list}/${encodeURIComponent(id)}`;
+const at = (list: "kyc" | "recharges" | "campaigns" | "voices" | "areas" | "watch" | "customers", id: string) => `/admin/${list}/${encodeURIComponent(id)}`;
 
 /** Everything only a Super Admin may see or do. The API checks that on every call. */
 export const adminService = {
@@ -65,6 +68,11 @@ export const adminService = {
   voiceSound: ({ id }: IdInput) => httpClient.getFile(`${at("voices", id)}/sound`),
   approveVoice: ({ id }: IdInput) => httpClient.post<undefined>(`${at("voices", id)}/approve`),
   refuseVoice: ({ id, ...refusal }: RefuseInput) => httpClient.post<undefined>(`${at("voices", id)}/refuse`, refusal),
+
+  areas: (tab: AreaTab, page: number) => httpClient.getPage<AreaToDo>("/admin/areas", { tab, page }),
+  offerArea: ({ id, ...offer }: z.output<typeof offerAreaSchema>) => httpClient.post<undefined>(`${at("areas", id)}/offer`, offer),
+  refuseArea: ({ id, ...refusal }: RefuseInput) => httpClient.post<undefined>(`${at("areas", id)}/refuse`, refusal),
+  finishArea: ({ id, ...result }: z.output<typeof finishAreaSchema>) => httpClient.post<undefined>(`${at("areas", id)}/finish`, result),
 
   watched: (tab: WatchTab, page: number) => httpClient.getPage<Watched>("/admin/watch", { tab, page }),
   watchFine: ({ id, seenAt }: FineInput) => httpClient.post<undefined>(`${at("watch", id)}/fine`, { seenAt }),

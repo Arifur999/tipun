@@ -62,6 +62,23 @@ const ownPrice = z
 export const ownPricesSchema = z.object({ id, SMS: ownPrice, BRAND_SMS: ownPrice, CALL_MINUTE: ownPrice, password });
 /** Without a customer it is the log of everyone. */
 export const logSchema = z.object({ tab: z.enum(LOG_TABS), customer: z.union([z.uuid(), z.literal("")]) });
+/** A number of people as someone types it: ৪,০০০ or 4000 */
+const peopleFrom = (min: number) =>
+  z
+    .string()
+    .max(20)
+    .transform((text) => Number(toEnglishDigits(text).replace(/[\s,]/g, "") || NaN))
+    .pipe(z.int().min(min).max(1_000_000));
+/** An empty note is none. */
+const note = z
+  .string()
+  .trim()
+  .transform((text) => text || null)
+  .pipe(reason.nullable());
+export const offerAreaSchema = z
+  .object({ id, people: peopleFrom(1), total: taka, cost: amount(2), note, password })
+  .refine(({ total, cost }) => Number(total) >= Number(cost), { path: ["total"] });
+export const finishAreaSchema = z.object({ id, reached: peopleFrom(0), password });
 /** An empty box takes the name away. */
 export const senderSchema = z.object({ id, senderName, password });
 const rate = z.object({ buy: amount(4), sell: taka }).refine(({ buy, sell }) => Number(sell) >= Number(buy), { path: ["sell"] });
@@ -79,5 +96,7 @@ export type BalanceInput = z.input<typeof balanceSchema>;
 export type OwnPricesInput = z.input<typeof ownPricesSchema>;
 export type LogInput = z.input<typeof logSchema>;
 export type SenderInput = z.input<typeof senderSchema>;
+export type OfferAreaInput = z.input<typeof offerAreaSchema>;
+export type FinishAreaInput = z.input<typeof finishAreaSchema>;
 export type PricesInput = z.input<typeof pricesSchema>;
 export type RulesInput = z.input<typeof rulesSchema>;
