@@ -11,6 +11,21 @@ export const formatRate = (lang: Lang, value: number) => `৳${value.toLocaleStr
 /** Taka rounded to a whole number: ৳১,০০০ or ৳1,000. */
 export const formatTaka = (lang: Lang, value: number) => `৳${formatNumber(lang, value)}`;
 
+/** An amount as the API writes it, "500.00" or "-12.50", with paisa only when there are any: ৳500, −৳12.50. */
+export function formatMoney(lang: Lang, amount: string) {
+  const value = Number(amount);
+  const text = Number.isInteger(value) ? formatTaka(lang, Math.abs(value)) : formatRate(lang, Math.abs(value));
+  return value < 0 ? `−${text}` : text;
+}
+
+/** The day in Bangladesh, wherever our server is: ৩১ ডিসেম্বর ২০২৬ or 31 December 2026. */
+export const formatDate = (lang: Lang, time: string) =>
+  new Date(time).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
+
+/** The same with the time. */
+export const formatDateTime = (lang: Lang, time: string) =>
+  `${formatDate(lang, time)}, ${new Date(time).toLocaleTimeString(LOCALE[lang], { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" })}`;
+
 const BANGLA_DIGITS = "০১২৩৪৫৬৭৮৯";
 
 /** ০১৭ typed on a Bangla keyboard means 017. */
