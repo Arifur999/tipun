@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type MouseEvent } from "react";
+import { useLayoutEffect, useState, type MouseEvent } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
@@ -27,6 +27,9 @@ export function ConfirmButton({ lang, errors, label, sure, no, about, action, go
   const router = useRouter();
   const [asking, setAsking] = useState(false);
   const { pending, failure, submit } = useSubmit();
+
+  // Next.js keeps a page that was left and shows it again later. By then nobody remembers that they pressed the button.
+  useLayoutEffect(() => () => setAsking(false), []);
 
   const press = (event: MouseEvent) => {
     // The second half of a double click is no answer
