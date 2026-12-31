@@ -46,8 +46,12 @@ export const docsCopy = defineCopy({
       sample: "কিছু ঠিক না থাকলে উত্তরটা এমন হয়। `error` আপনার কোডের জন্য, `message` আপনার জন্য।",
       rows: [
         { code: 401, meaning: "key ভুল বা বন্ধ", fix: "প্যানেল থেকে key দেখে নিন" },
-        { code: 402, meaning: "ব্যালেন্স নেই, বা আজকের সীমা শেষ", fix: "রিচার্জ করুন, key-এর দিনের সীমা বাড়ান, বা ব্যবসার কাগজ যাচাই করান" },
-        { code: 403, meaning: "এই IP অনুমোদিত না, বা পরিচয় যাচাই হয়নি", fix: "key-এর IP তালিকায় সার্ভারের IP যোগ করুন, বা NID যাচাই করান" },
+        { code: 402, meaning: "ব্যালেন্স নেই, বা আজকের সীমা শেষ", fix: "রিচার্জ করুন, key-এর বা অ্যাকাউন্টের দিনের সীমা বাড়ান, বা ব্যবসার কাগজ যাচাই করান" },
+        {
+          code: 403,
+          meaning: "এই IP অনুমোদিত না, পরিচয় যাচাই হয়নি, বা সব পাঠানো বন্ধ করা আছে",
+          fix: "key-এর IP তালিকায় সার্ভারের IP যোগ করুন, NID যাচাই করান, বা “নিরাপত্তা” পেজে পাঠানো চালু করুন",
+        },
         { code: 404, meaning: "এই id পাওয়া গেল না", fix: "id আর key মিলিয়ে নিন। টেস্ট key শুধু টেস্টের জিনিস দেখে" },
         { code: 422, meaning: "নম্বর বা লেখা ঠিক না", fix: "উত্তরের message দেখে ঠিক করুন" },
         { code: 429, meaning: "সীমার বেশি রিকোয়েস্ট", fix: "`Retry-After` এ লেখা সেকেন্ড থেমে আবার পাঠান" },
@@ -102,12 +106,12 @@ export const docsCopy = defineCopy({
         {
           code: 402,
           meaning: "No balance left, or a limit for today is reached",
-          fix: "Recharge, raise the daily limit of the key, or have your business papers checked",
+          fix: "Recharge, raise the daily limit of the key or the account, or have your business papers checked",
         },
         {
           code: 403,
-          meaning: "This IP is not allowed, or your identity is not checked",
-          fix: "Add your server's IP to the key's IP list, or have your NID checked",
+          meaning: "This IP is not allowed, your identity is not checked, or you stopped all sending",
+          fix: "Add your server's IP to the key's IP list, have your NID checked, or turn sending on again on the “Security” page",
         },
         { code: 404, meaning: "We do not know this id", fix: "Check the id and the key. A test key sees only what test keys made" },
         { code: 422, meaning: "The number or text is not right", fix: "Read the message in the reply and fix it" },
