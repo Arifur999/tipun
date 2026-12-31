@@ -1,0 +1,39 @@
+/** A live key sends and costs money. A test key does neither. */
+export type KeyKind = "LIVE" | "TEST";
+
+export interface ApiKey {
+  id: string;
+  name: string;
+  kind: KeyKind;
+  /** The last four letters */
+  ending: string;
+  allowedIps: string[];
+  dailyLimit: string | null;
+  spentToday: string;
+  enabled: boolean;
+  lastUsedAt: string | null;
+  createdAt: string;
+}
+
+/** The whole key. The API says it once and then keeps only a hash. */
+export interface NewKey {
+  id: string;
+  key: string;
+}
+
+/** Where we tell a customer's own server what happened */
+export interface Webhook {
+  url: string;
+  /** The last four letters of the secret */
+  ending: string;
+  /** Until when the secret before this one works too */
+  oldSecretUntil: string | null;
+  /** How their server answered last. Null together with a `lastAt` means not at all. */
+  lastStatus: number | null;
+  lastAt: string | null;
+}
+
+export interface NewSecret {
+  /** Null when only the address changed */
+  secret: string | null;
+}
