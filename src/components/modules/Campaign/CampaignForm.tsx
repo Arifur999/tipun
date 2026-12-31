@@ -90,7 +90,9 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
 
   const timeIsFine = when !== "other" || (other >= times.from && other <= times.to);
   const startAt = { now: null, noon: times.noon, tomorrow: times.tomorrow, other: readTimeField(other) }[when];
-  const isEnough = !price || Number(price.total) <= Number(balance);
+  /** The price brings the newest balance along, which may have changed since the page was opened */
+  const money = price?.balance ?? balance;
+  const isEnough = !price || Number(price.total) <= Number(money);
 
   /** Saves the draft, or marks what is still missing. */
   const save = async () => {
@@ -146,7 +148,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
   };
 
   return (
-    <form onSubmit={onStart} noValidate className="row items-start gap-5">
+    <form method="post" onSubmit={onStart} noValidate className="row items-start gap-5">
       {/* Closed while a draft is on its way, or the cost that comes back would be for an older text */}
       <fieldset disabled={pending} className="stack min-w-0 flex-[7_1_420px] gap-5">
         <ListPicker
@@ -194,7 +196,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
           />
         )}
       </fieldset>
-      <CostCard lang={lang} t={t.form} price={price} estimate={estimate} balance={balance}>
+      <CostCard lang={lang} t={t.form} price={price} estimate={estimate} balance={money}>
         {price?.people === 0 && <p role="alert">{t.form.nobody}</p>}
         {failure && (
           <p role="alert" className="font-medium">
@@ -202,11 +204,11 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
           </p>
         )}
         {isEnough && price?.people !== 0 && (
-          <button type="submit" className="btn btn-big btn-white" disabled={pending} onClick={ignoreDoubleClick}>
+          <button type="submit" className="btn btn-big btn-white" aria-disabled={pending} onClick={ignoreDoubleClick}>
             {price ? t.form.sure.replace("{count}", formatNumber(lang, price.people)) : t.form.go}
           </button>
         )}
-        <button type="button" className="btn btn-line" disabled={pending} onClick={onTest}>
+        <button type="button" className="btn btn-line" aria-disabled={pending} onClick={onTest}>
           {t.form.test}
         </button>
         <p role="status" className="text-on-ink empty:sr-only">
