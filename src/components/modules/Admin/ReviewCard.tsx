@@ -1,21 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { refuseCampaignAction, releaseCampaignAction } from "@/app/[lang]/admin/campaigns/_action";
-import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { Facts } from "@/components/shared/Facts";
-import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { formatDate, formatDateTime, formatMoney, formatNumber } from "@/lib/format";
 import type { CampaignToRead } from "@/types/admin.types";
 import type { AdminWords } from "./adminWords";
 import { CustomerLink } from "./CustomerLink";
-import { ReasonForm } from "./ReasonForm";
+import { YesOrReason } from "./YesOrReason";
 
 /** One campaign on hold: what it says, why the system held it and the decision. */
 export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: CampaignToRead }) {
-  const router = useRouter();
-  const [isRefusing, setRefusing] = useUntilLeave(false);
-  const { lang, t, errors } = words;
+  const { lang, t } = words;
   const { id, business, text, people, held, doubts, startAt, since } = campaign;
   // Without a name in it, everyone gets the same text
   const examples = [...new Set(campaign.examples)].filter((example) => example !== text);
@@ -64,40 +59,15 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
           />
         </div>
       </div>
-      <div className="row gap-2.5">
-        <ConfirmButton
-          lang={lang}
-          errors={errors}
-          label={t.campaigns.release}
-          sure={t.campaigns.releaseSure}
-          no={t.no}
-          about={business.name}
-          action={releaseCampaignAction.bind(null, { id })}
-        />
-        <button
-          type="button"
-          className="btn btn-white"
-          aria-expanded={isRefusing}
-          aria-label={`${t.campaigns.refuse}: ${business.name}`}
-          onClick={() => setRefusing(!isRefusing)}
-        >
-          {t.campaigns.refuse}
-        </button>
-      </div>
-      {isRefusing ? (
-        <div className="well md:p-5">
-          <ReasonForm
-            {...words}
-            label={t.campaigns.reason}
-            hint={t.campaigns.reasonHint}
-            submitLabel={t.campaigns.refuse}
-            action={(reason) => refuseCampaignAction({ id, reason })}
-            onDone={() => router.refresh()}
-          />
-        </div>
-      ) : (
-        doubts.includes("LINK") && <p className="text-muted">{t.campaigns.releaseNote}</p>
-      )}
+      <YesOrReason
+        {...words}
+        about={business.name}
+        words={t.campaigns.answer}
+        onYes={releaseCampaignAction.bind(null, { id })}
+        onNo={(reason) => refuseCampaignAction({ id, reason })}
+      >
+        {doubts.includes("LINK") && <p className="text-muted">{t.campaigns.releaseNote}</p>}
+      </YesOrReason>
     </section>
   );
 }
