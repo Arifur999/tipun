@@ -67,9 +67,9 @@ export function Results({ lang, t, campaign }: { lang: Lang; t: CampaignsCopy; c
           </dl>
         </section>
       </div>
-      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4">
+      <dl className="row items-stretch gap-4">
         {cards.map((card) => (
-          <div key={card.name} className="card stack gap-0.5">
+          <div key={card.name} className="card stack min-w-0 flex-[1_1_190px] gap-0.5">
             <dt className="text-muted">{card.name}</dt>
             <dd className="num text-[32px] leading-snug font-semibold">{card.value}</dd>
             <dd className="text-[15px] text-muted">{card.hint}</dd>
