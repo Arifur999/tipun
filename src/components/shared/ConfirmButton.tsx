@@ -9,7 +9,7 @@ import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { ActionResult } from "@/types/api.types";
 
-interface ConfirmButtonProps {
+interface ConfirmButtonProps<T> {
   lang: Lang;
   errors: ErrorsCopy;
   label: string;
@@ -18,13 +18,15 @@ interface ConfirmButtonProps {
   no: string;
   /** Which row it belongs to, for people who do not see the row */
   about?: string;
-  action: () => Promise<ActionResult<void>>;
+  action: () => Promise<ActionResult<T>>;
+  /** What to do with the answer, before the page loads its data again */
+  onDone?: (data: T) => void;
   /** Where to go afterwards. Without it the page loads its data again. */
   goTo?: string;
 }
 
 /** A button for things that cannot be undone: the first press asks, the second one does it. */
-export function ConfirmButton({ lang, errors, label, sure, no, about, action, goTo }: ConfirmButtonProps) {
+export function ConfirmButton<T>({ lang, errors, label, sure, no, about, action, onDone, goTo }: ConfirmButtonProps<T>) {
   const router = useRouter();
   const [asking, setAsking] = useState(false);
   const { pending, failure, submit } = useSubmit();
@@ -36,8 +38,9 @@ export function ConfirmButton({ lang, errors, label, sure, no, about, action, go
     // The second half of a double click is no answer
     if (isSecondClick(event)) return;
     if (!asking) return setAsking(true);
-    submit(action, () => {
+    submit(action, (data) => {
       setAsking(false);
+      onDone?.(data);
       if (goTo) router.push(goTo);
       else router.refresh();
     });
