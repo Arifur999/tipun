@@ -10,24 +10,19 @@ import type { AdminWords } from "./adminWords";
 export function ShowNid({ lang, t, errors, id, masked }: AdminWords & { id: string; masked: string }) {
   const [nid, setNid] = useUntilLeave("");
   const { pending, failure, submit } = useSubmit();
+  const press = () =>
+    nid
+      ? setNid("")
+      : submit(
+          () => showNidAction({ id }),
+          (data) => setNid(data.nid),
+        );
   return (
     <span className="row justify-end gap-3">
       <span role="status">{nid ? <span className="font-mono text-lg select-all">{nid}</span> : masked}</span>
-      {!nid && (
-        <button
-          type="button"
-          className="btn btn-white"
-          disabled={pending}
-          onClick={() =>
-            submit(
-              () => showNidAction({ id }),
-              (data) => setNid(data.nid),
-            )
-          }
-        >
-          {t.kyc.showNid}
-        </button>
-      )}
+      <button type="button" className="btn btn-white" disabled={pending} onClick={press}>
+        {nid ? t.kyc.hide : t.kyc.showNid}
+      </button>
       {failure && (
         <span role="alert" className="font-medium">
           {failureText(lang, errors, failure)}
