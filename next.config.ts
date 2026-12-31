@@ -7,8 +7,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The development log would print what people type into forms, passwords included
   logging: { serverFunctions: false },
-  // The root layout sits under [lang], so addresses that match nothing need a 404 page of their own
-  experimental: { globalNotFound: true },
+  experimental: {
+    // The root layout sits under [lang], so addresses that match nothing need a 404 page of their own
+    globalNotFound: true,
+    // Next.js would guess that /pricing is the home page in a language called "pricing" and load that ahead of a click
+    optimisticRouting: false,
+  },
   turbopack: {
     rules: {
       "*.css": {
