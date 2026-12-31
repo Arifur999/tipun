@@ -33,7 +33,11 @@ export function WatchCard({ customer, isOpen, ...words }: WatchCardProps) {
   const labels = { fine: t.watch.fine, warn: t.watch.warn.label, ban: t.watch.ban.label };
   const [picked, setPicked] = useUntilLeave<keyof typeof labels | null>(null);
   const choices = suspendedAt ? (["fine", "warn"] as const) : (["fine", "warn", "ban"] as const);
-  const onDone = () => router.refresh();
+  const onDone = () => {
+    // The card stays when something new came in meanwhile, and then waits for a new decision
+    setPicked(null);
+    router.refresh();
+  };
   return (
     <section className="card stack gap-5 md:p-7" aria-label={name}>
       <div className="row justify-between gap-3">
