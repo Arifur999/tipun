@@ -18,6 +18,10 @@ export function formatMoney(lang: Lang, amount: string) {
   return value < 0 ? `−${text}` : text;
 }
 
+/** The same in as few signs as possible, for a small space: ৳৯৫০, ৳১২ হা or ৳12K. */
+export const formatShortTaka = (lang: Lang, value: number) =>
+  Math.abs(value) < 10_000 ? formatTaka(lang, value) : `৳${value.toLocaleString(LOCALE[lang], { notation: "compact", maximumFractionDigits: 1 })}`;
+
 /** The day in Bangladesh, wherever our server is: ৩১ ডিসেম্বর ২০২৬ or 31 December 2026. */
 export const formatDate = (lang: Lang, time: string) =>
   new Date(time).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
@@ -25,6 +29,9 @@ export const formatDate = (lang: Lang, time: string) =>
 /** The same with the time. */
 export const formatDateTime = (lang: Lang, time: string) =>
   `${formatDate(lang, time)}, ${new Date(time).toLocaleTimeString(LOCALE[lang], { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" })}`;
+
+/** The day of the week, short: বুধ or Wed. */
+export const formatWeekday = (lang: Lang, day: string) => new Date(day).toLocaleDateString(LOCALE[lang], { timeZone: "Asia/Dhaka", weekday: "short" });
 
 const BANGLA_DIGITS = "০১২৩৪৫৬৭৮৯";
 
