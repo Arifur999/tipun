@@ -5,25 +5,27 @@ const HOST = "https://api.yourdomain.com/v1";
 const PARCEL: Record<Lang, string> = { bn: "আপনার পার্সেল আজ পৌঁছাবে।", en: "Your parcel arrives today." };
 
 /** A curl command the way a developer would paste it into a terminal. Without a body it is a GET. */
-function curl(path: string, body?: string, extraHeader?: string) {
-  const headers = ["Authorization: Bearer sk_test_...", ...(extraHeader ? [extraHeader] : []), ...(body ? ["Content-Type: application/json"] : [])];
+function curl(path: string, body?: string, extraHeader?: string, key = "sk_test_...") {
+  const headers = [`Authorization: Bearer ${key}`, ...(extraHeader ? [extraHeader] : []), ...(body ? ["Content-Type: application/json"] : [])];
   return [`curl ${HOST}/${path}`, ...headers.map((header) => `  -H "${header}"`), ...(body ? [`  -d '${body}'`] : [])].join(" \\\n");
 }
 
 const CALL = '{\n    "to": "017XXXXXXXX",\n    "voice": "order-confirm",\n    "keys": { "1": "confirm", "2": "cancel" }\n  }';
 
-/** The three short samples on the home page. */
+const curlLive = (path: string, body: string) => curl(path, body, undefined, "sk_live_...");
+
+/** The three short samples on the home page, with a live key because they show the price. */
 export const homeSamples = (lang: Lang) => ({
   sms: {
-    request: curl("sms", `{\n    "to": "017XXXXXXXX",\n    "text": "${PARCEL[lang]}"\n  }`),
+    request: curlLive("sms", `{\n    "to": "017XXXXXXXX",\n    "text": "${PARCEL[lang]}"\n  }`),
     reply: `{ "id": "sms_81f2...", "status": "queued", "cost": "${RATES.sms.everyone.toFixed(2)}" }`,
   },
   otp: {
-    request: curl("otp", '{\n    "to": "017XXXXXXXX",\n    "length": 6\n  }'),
+    request: curlLive("otp", '{\n    "to": "017XXXXXXXX",\n    "length": 6\n  }'),
     reply: '{ "id": "otp_4c90...", "status": "sent", "expires_in": 300 }',
   },
   call: {
-    request: curl("calls", CALL),
+    request: curlLive("calls", CALL),
     reply: `{ "id": "call_7be1...", "status": "queued", "cost": "${RATES.callMinute.everyone.toFixed(2)}" }`,
   },
 });
@@ -53,7 +55,7 @@ export const docsSamples = (lang: Lang) => ({
   otpReply: '{ "id": "otp_test_31c7...", "status": "sent", "expires_in": 300 }',
   verify: curl("otp/verify", '{ "id": "otp_test_31c7...", "code": "123456" }'),
   verifyReply: '{ "valid": true }\n\n{ "valid": false, "reason": "wrong_code", "tries_left": 4 }',
-  balance: `${curl("balance")}\n\n{ "balance": "1250.00" }`,
+  balance: `${curl("balance")}\n\n{ "balance": "100.00" }`,
   call: curl("calls", CALL, "Idempotency-Key: order-1042-call"),
   callReply:
     '{\n  "id": "call_test_7be1...",\n  "status": "queued",\n  "to": "017XXXXXXXX",\n  "key": null,\n  "action": null,\n  "seconds": null,\n  "cost": "0.00"\n}',

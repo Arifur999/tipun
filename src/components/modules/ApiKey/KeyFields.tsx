@@ -37,7 +37,7 @@ export function KeyFields({ t, isLive, values, onChange, isWrong }: KeyFieldsPro
             name="allowedIps"
             autoComplete="off"
             maxLength={600}
-            placeholder="103.0.113.10"
+            placeholder="203.0.113.10"
             hint={t.ipsHint}
             value={values.allowedIps}
             onChange={(event) => onChange({ ...values, allowedIps: event.target.value })}
