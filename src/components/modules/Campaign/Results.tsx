@@ -52,19 +52,19 @@ export function Results({ lang, t, campaign }: { lang: Lang; t: CampaignsCopy; c
         </section>
         <section className="card stack min-w-0 flex-[8_1_420px] gap-3.5 md:p-7">
           <h2 className="t2">{words.title}</h2>
-          <dl className="stack gap-3.5">
+          <ul className="stack gap-3.5">
             {steps.map((step) => (
-              <div key={step.name}>
+              <li key={step.name}>
                 <div className="row justify-between gap-2">
-                  <dt>{step.name}</dt>
-                  <dd className="num font-semibold">{count(step.value)}</dd>
+                  <span>{step.name}</span>
+                  <span className="num font-semibold">{count(step.value)}</span>
                 </div>
                 <div className="track" aria-hidden="true">
                   <div className="fill" style={{ width: `${people > 0 ? (step.value / people) * 100 : 0}%` }} />
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </section>
       </div>
       <dl className="row items-stretch gap-4">
