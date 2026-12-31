@@ -1,3 +1,5 @@
+import type { Message } from "./overview.types";
+
 /** A live key sends and costs money. A test key does neither. */
 export type KeyKind = "LIVE" | "TEST";
 
@@ -13,6 +15,12 @@ export interface ApiKey {
   enabled: boolean;
   lastUsedAt: string | null;
   createdAt: string;
+}
+
+/** What one key did: the last six months, the newest first, and its latest SMS and calls */
+export interface KeyReport {
+  months: { month: string; sms: number; calls: number; spent: string }[];
+  latest: Message[];
 }
 
 /** The whole key. The API says it once and then keeps only a hash. */
