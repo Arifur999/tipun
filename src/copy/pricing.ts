@@ -29,7 +29,7 @@ export const pricingCopy = defineCopy({
       byAgreement: "কথা বলে ঠিক",
       area: "এলাকা ধরে SMS বা কল",
       byOrder: "আগে জানাব",
-      note: "বাংলা SMS ৭০ অক্ষর পর্যন্ত একটি SMS ধরা হয়, ইংরেজি ১৬০ অক্ষর পর্যন্ত। একটা কল সর্বোচ্চ ১ মিনিট চলে, ধরলে ১ মিনিটের দাম কাটে। এলাকা ধরে পাঠালে কতজনের কাছে যাবে আর মোট কত লাগবে, টাকা কাটার আগেই জানাব। VAT: [চূড়ান্ত হিসাব বসবে]।",
+      note: "বাংলা SMS ৭০ অক্ষর পর্যন্ত একটি SMS ধরা হয়, ইংরেজি ১৬০ অক্ষর পর্যন্ত। একটা কল সর্বোচ্চ ১ মিনিট চলে, ধরলে ১ মিনিটের দাম কাটে। এলাকা ধরে পাঠালে কতজনের কাছে যাবে আর মোট কত লাগবে, টাকা কাটার আগেই জানাব। কোম্পানির রেট আর মাসিক ফি শুরু হয় আমাদের সাথে কথা বলে ঠিক করার পর, তার আগে সবার দামই চলে। VAT: [চূড়ান্ত হিসাব বসবে]।",
     },
     self: { title: "নিজের জন্য", items: ["প্যানেল থেকে SMS, কল আর ক্যাম্পেইন", "নম্বর না থাকলে এলাকা ধরে পাঠানো", "API key আর webhook", "দৈনিক খরচের সীমা"] },
     company: {
@@ -65,7 +65,7 @@ export const pricingCopy = defineCopy({
       byAgreement: "By agreement",
       area: "SMS or calls by area",
       byOrder: "Told first",
-      note: "A Bangla SMS holds up to 70 characters, an English one up to 160. A call lasts 1 minute at most, and one that is answered costs 1 minute. For an area, we tell you how many people it can reach and what it costs in all before you pay. VAT: [final figure goes here].",
+      note: "A Bangla SMS holds up to 70 characters, an English one up to 160. A call lasts 1 minute at most, and one that is answered costs 1 minute. For an area, we tell you how many people it can reach and what it costs in all before you pay. Company rates and the monthly fee start once you have agreed on them with us, until then you pay what everyone pays. VAT: [final figure goes here].",
     },
     self: {
       title: "For yourself",
