@@ -34,7 +34,7 @@ export default async function KycPage() {
       {!me.emailVerified && <ConfirmNotice lang={lang} t={panelCopy[lang]} errors={errorsCopy[lang]} email={me.email} />}
       <div className="row items-start gap-5">
         <div className="stack min-w-0 flex-[7_1_420px] gap-5">
-          {identity.status === "APPROVED" && papers.status === "APPROVED" && <DoneCard t={t} kyc={kyc} />}
+          {identity.status === "APPROVED" && papers.status === "APPROVED" && <DoneCard t={t} kyc={kyc} senderName={me.business?.senderName ?? null} />}
           {identity.status === "WAITING" && <WaitingCard {...shared} step="IDENTITY" />}
           {me.emailVerified && isIdentityOpen && (
             <IdentityForm {...shared} files={identity.files} reason={identity.reason} ownerName={identity.details?.ownerName ?? ""} />

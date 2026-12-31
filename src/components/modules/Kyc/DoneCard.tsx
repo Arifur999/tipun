@@ -2,13 +2,14 @@ import type { KycCopy } from "@/copy/kyc";
 import type { Kyc } from "@/types/kyc.types";
 
 /** What we know about a customer after every step */
-export function DoneCard({ t, kyc }: { t: KycCopy; kyc: Kyc }) {
+export function DoneCard({ t, kyc, senderName }: { t: KycCopy; kyc: Kyc; senderName: string | null }) {
   const [person, business] = [kyc.IDENTITY.details, kyc.PAPERS.details];
+  const asked = business?.senderName;
   const rows = [
     { name: t.done.owner, value: person?.ownerName },
     { name: t.done.nid, value: person && `•••• ${person.nidEnding}` },
     { name: t.done.business, value: business?.businessName },
-    { name: t.done.sender, value: business?.senderName },
+    { name: t.done.sender, value: senderName ? t.done.senderOn.replace("{name}", senderName) : asked && t.done.senderOff.replace("{name}", asked) },
   ].filter((row) => row.value);
   return (
     <section className="card md:p-7">

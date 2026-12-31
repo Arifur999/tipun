@@ -57,7 +57,16 @@ export const kycCopy = defineCopy({
       text: "আমরা দেখে SMS আর ইমেইলে জানাব। এর মধ্যে যা চালু আছে, সব চলবে।",
       change: "কাগজ বদলান",
     },
-    done: { title: "সব যাচাই শেষ", text: "আপনার অ্যাকাউন্টের সব সুবিধা খোলা।", owner: "নাম", nid: "NID", business: "ব্যবসার নাম", sender: "SMS-এর নাম" },
+    done: {
+      title: "সব যাচাই শেষ",
+      text: "আপনার অ্যাকাউন্টের সব সুবিধা খোলা।",
+      owner: "নাম",
+      nid: "NID",
+      business: "ব্যবসার নাম",
+      sender: "SMS-এর নাম",
+      senderOn: "{name}, চালু আছে",
+      senderOff: "{name}, এখনো চালু হয়নি। হলে SMS-এ জানাব।",
+    },
     keep: {
       title: "আপনার কাগজ কীভাবে থাকে",
       points: ["এনক্রিপ্ট করে রাখা হয়।", "শুধু যাচাইয়ের দায়িত্বে থাকা মানুষ দেখতে পারেন।", "কে কখন দেখল, লগে লেখা থাকে।", "জমা না দিলে ৯০ দিন পরে মুছে যায়।"],
@@ -126,6 +135,8 @@ export const kycCopy = defineCopy({
       nid: "NID",
       business: "Business name",
       sender: "Name on the SMS",
+      senderOn: "{name}, turned on",
+      senderOff: "{name}, not turned on yet. You get an SMS when it is.",
     },
     keep: {
       title: "How we keep your papers",
