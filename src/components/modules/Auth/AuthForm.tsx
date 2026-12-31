@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { failureText } from "@/lib/failureText";
@@ -23,6 +23,12 @@ interface AuthFormProps {
 /** A form that says what went wrong right above its button and puts the cursor in the first one that needs another look. */
 export function AuthForm({ lang, errors, failure, hidden, pending, submitLabel, onSubmit, children, footer }: AuthFormProps) {
   const form = useFocusProblem(failure);
+  const wasHidden = useRef(false);
+  // Back from the next step, whose button is gone: the cursor goes to the first box
+  useEffect(() => {
+    if (wasHidden.current && !hidden) form.current?.querySelector("input")?.focus();
+    wasHidden.current = hidden === true;
+  }, [hidden, form]);
   return (
     // method="post" matters when someone submits before the script is ready: a password must not end up in the address
     <form
@@ -42,7 +48,7 @@ export function AuthForm({ lang, errors, failure, hidden, pending, submitLabel, 
           {failureText(lang, errors, failure)}
         </p>
       )}
-      <button type="submit" className="btn btn-big btn-black" disabled={pending}>
+      <button type="submit" className="btn btn-big btn-black" aria-disabled={pending}>
         {submitLabel}
       </button>
       {footer}

@@ -72,16 +72,16 @@ export function CodeStep({
       onSubmit={(form) => submit(() => verify(code, form), onDone)}
       footer={
         <div className="row justify-between gap-2">
-          <button type="button" className="btn btn-white" onClick={onBack} disabled={pending}>
+          <button type="button" className="btn btn-white" onClick={() => !pending && onBack()} aria-disabled={pending}>
             {backLabel}
           </button>
           {resend && (
-            <button type="button" className="btn btn-white" onClick={() => sendAgain(resend)} disabled={pending}>
+            <button type="button" className="btn btn-white" onClick={() => sendAgain(resend)} aria-disabled={pending}>
               {t.resend}
             </button>
           )}
           {other && (
-            <button type="button" className="btn btn-white" onClick={other.onPress} disabled={pending}>
+            <button type="button" className="btn btn-white" onClick={() => !pending && other.onPress()} aria-disabled={pending}>
               {other.label}
             </button>
           )}
