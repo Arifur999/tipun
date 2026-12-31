@@ -8,6 +8,7 @@ import { StoppedCard } from "@/components/modules/Security/StoppedCard";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { readPage } from "@/components/shared/Pager";
+import { StartOver } from "@/components/shared/StartOver";
 import { errorsCopy } from "@/copy/errors";
 import { securityCopy } from "@/copy/security";
 import { getCopy } from "@/lib/copy";
@@ -50,7 +51,11 @@ export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/
       </FocusOnChange>
       <div className="row items-start gap-5">
         <LoginCard me={me} account={account} />
-        {safety && <LimitCard {...words} safety={safety} />}
+        {safety && (
+          <StartOver>
+            <LimitCard {...words} safety={safety} />
+          </StartOver>
+        )}
       </div>
       <DevicesCard account={account} />
       {me.business && <ActivityCard page={readPage(page)} />}

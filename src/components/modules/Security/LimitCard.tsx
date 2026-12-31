@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { setLimitAction } from "@/app/[lang]/dashboard/security/_action";
 import { Field } from "@/components/shared/Field";
-import { PasswordField } from "@/components/shared/PasswordField";
+import { AskPassword } from "@/components/shared/AskPassword";
 import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
@@ -20,7 +20,6 @@ export function LimitCard({ lang, t, errors, safety }: SecurityWords & { safety:
   const [said, setSaid] = useState("");
   const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
-  const isPasswordWrong = failure?.code === "WRONG_PASSWORD";
   const spent = formatMoney(lang, safety.spentToday);
 
   const save = (event: FormEvent<HTMLFormElement>) => {
@@ -62,19 +61,13 @@ export function LimitCard({ lang, t, errors, safety }: SecurityWords & { safety:
         />
         {!said && amount.trim() !== current && (
           <>
-            <PasswordField
-              label={t.password}
-              name="password"
-              autoComplete="current-password"
-              showLabel={t.showPassword}
-              problem={isPasswordWrong ? t.passwordWrong : isWrong("password") && t.passwordProblem}
-            />
-            {failure && !failure.fields?.length && !isPasswordWrong && (
+            <AskPassword t={t} failure={failure} />
+            {failure && !failure.fields?.length && failure.code !== "WRONG_PASSWORD" && (
               <p role="alert" className="font-medium">
                 {failureText(lang, errors, failure)}
               </p>
             )}
-            <button type="submit" className="btn btn-white self-start" disabled={pending}>
+            <button type="submit" className="btn btn-white self-start" aria-disabled={pending}>
               {t.limit.save}
             </button>
           </>
