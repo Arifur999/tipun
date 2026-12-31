@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { cancelCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
+import { ExcelButton } from "@/components/modules/Campaign/ExcelButton";
+import { KeepLooking } from "@/components/modules/Campaign/KeepLooking";
+import { MoveButton } from "@/components/modules/Campaign/MoveButton";
+import { Results } from "@/components/modules/Campaign/Results";
+import { SmsTable } from "@/components/modules/Campaign/SmsTable";
+import { ConfirmButton } from "@/components/shared/ConfirmButton";
+import { readPage } from "@/components/shared/Pager";
+import { readTab } from "@/components/shared/Tabs";
+import { campaignsCopy } from "@/copy/campaigns";
+import { errorsCopy } from "@/copy/errors";
+import { getCopy } from "@/lib/copy";
+import { formatDateTime } from "@/lib/format";
+import { localHref } from "@/lib/i18n";
+import { orNotFound } from "@/lib/orNotFound";
+import { requireMe } from "@/lib/session";
+import { campaignService } from "@/services/campaign.services";
+import { RESULT_TABS } from "@/types/campaign.types";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getCopy(campaignsCopy);
+  return { title: t.report };
+}
+
+/** One campaign: what it is doing now and what came of it. */
+export default async function CampaignPage({ params, searchParams }: PageProps<"/[lang]/dashboard/campaigns/[id]">) {
+  await requireMe();
+  const [{ lang, t }, { id }, { tab, page }] = await Promise.all([getCopy(campaignsCopy), params, searchParams]);
+  const campaign = await orNotFound(campaignService.get(id));
+  const { state, startAt, settledAt } = campaign;
+  const copyHref = localHref(lang, `/dashboard/campaigns/new?from=${campaign.id}`);
+  if (state === "DRAFT") redirect(copyHref);
+
+  const isOver = state === "FINISHED" || state === "CANCELLED";
+  const isSleeping = state === "LIVE" && campaign.sleeping;
+  const time = state === "NEXT" ? startAt : settledAt;
+  return (
+    <div className="stack gap-5">
+      {state === "LIVE" && !isSleeping && <KeepLooking />}
+      <div className="row justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="t1 break-words">{campaign.name}</h1>
+          <p role="status" className="text-muted">
+            {t.status[isSleeping ? "SLEEPING" : state].replace("{time}", time ? formatDateTime(lang, time) : "")}
+          </p>
+        </div>
+        <div className="row gap-2.5">
+          <Link href={localHref(lang, "/dashboard/campaigns")} className="btn btn-white">
+            {t.all}
+          </Link>
+          {(state === "LIVE" || state === "PAUSED") && <MoveButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} paused={state === "PAUSED"} />}
+          {isOver ? (
+            <>
+              <ExcelButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} name={campaign.name} />
+              <Link href={copyHref} className="btn btn-black" prefetch={false}>
+                {t.again}
+              </Link>
+            </>
+          ) : (
+            <ConfirmButton
+              lang={lang}
+              errors={errorsCopy[lang]}
+              label={t.cancel}
+              sure={t.cancelSure}
+              no={t.no}
+              action={cancelCampaignAction.bind(null, { id: campaign.id })}
+            />
+          )}
+        </div>
+      </div>
+      <Results lang={lang} t={t} campaign={campaign} />
+      <section className="card stack min-w-0 gap-2">
+        <h2 className="t2">{t.smsText}</h2>
+        <p className="well break-words whitespace-pre-wrap">{campaign.text}</p>
+      </section>
+      <SmsTable id={campaign.id} hasLink={campaign.hasLink} tab={readTab(RESULT_TABS, tab)} page={readPage(page)} />
+    </div>
+  );
+}
