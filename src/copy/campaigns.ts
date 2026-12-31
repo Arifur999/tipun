@@ -126,7 +126,7 @@ export const campaignsCopy = defineCopy({
       held: "আলাদা রাখা",
       heldHint: "যা বাঁচবে, শেষে ফিরে আসবে",
     },
-    smsText: "যে SMS গেছে",
+    smsText: "Text of the SMS",
     each: "কার কী হলো",
     eachLabel: "ফলাফল বেছে নিন",
     eachTabs: { all: "সব", confirmed: "কনফার্ম", cancelled: "বাতিল", none: "সাড়া নেই", unsent: "যায়নি" },
