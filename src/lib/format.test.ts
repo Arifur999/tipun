@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTime, formatFineRate, formatMoney, formatNumber, formatRate, formatShortTaka, formatTaka, formatWeekday } from "./format";
+import {
+  formatDate,
+  formatDateTime,
+  formatFineRate,
+  formatMoney,
+  formatMonth,
+  formatNumber,
+  formatRate,
+  formatShortTaka,
+  formatTaka,
+  formatWeekday,
+} from "./format";
 
 describe("format", () => {
   it("writes numbers in the digits of the page", () => {
@@ -37,6 +48,10 @@ describe("format", () => {
     expect(formatDate("en", "2026-12-30T19:00:00.000Z")).toBe("31 December 2026");
     expect(formatDate("bn", "2026-12-30T19:00:00.000Z")).toContain("৩১");
     expect(formatDateTime("en", "2026-12-30T19:05:00.000Z")).toMatch(/^31 December 2026, 1:05.AM$/);
+  });
+
+  it("names the month in Bangladesh", () => {
+    expect(formatMonth("en", "2026-12-31T18:00:00.000Z")).toBe("January 2027");
   });
 
   it("rounds a monthly total to whole taka", () => {

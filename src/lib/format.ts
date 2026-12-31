@@ -29,7 +29,11 @@ export const formatShortTaka = (lang: Lang, value: number) =>
 export const formatDate = (lang: Lang, time: string) =>
   new Date(time).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
 
-/** The same with the time. */
+/** The month: ডিসেম্বর ২০২৬ or December 2026. */
+export const formatMonth = (lang: Lang, time: string) =>
+  new Date(time).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", month: "long", year: "numeric" });
+
+/** A day with the time. */
 export const formatDateTime = (lang: Lang, time: string) =>
   `${formatDate(lang, time)}, ${new Date(time).toLocaleTimeString(LOCALE[lang], { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" })}`;
 
