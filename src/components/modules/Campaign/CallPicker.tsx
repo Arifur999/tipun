@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VoicePicks } from "@/components/modules/Voice/VoicePicks";
 import type { CampaignsCopy } from "@/copy/campaigns";
 import { formatNumber } from "@/lib/format";
 import { localHref, type Lang } from "@/lib/i18n";
@@ -53,22 +54,7 @@ export function CallPicker({ lang, t, voices, after, onAfter, picked, onPick, ha
       )}
       {voices.length > 0 && after && (
         <>
-          <h3 className="font-semibold" id="call-voice">
-            {t.voice}
-          </h3>
-          <div role="group" aria-labelledby="call-voice" className="grid grid-cols-[repeat(auto-fill,minmax(min(180px,100%),1fr))] gap-3">
-            {voices.map((voice) => (
-              <button key={voice.id} type="button" className="pick min-w-0" aria-pressed={voice.id === picked} onClick={() => onPick(voice.id)}>
-                <strong className="max-w-full break-words">{voice.name}</strong>
-                <span className="text-muted">{t.seconds.replace("{count}", formatNumber(lang, voice.seconds))}</span>
-              </button>
-            ))}
-          </div>
-          {problem && (
-            <p role="alert" className="font-semibold">
-              {problem}
-            </p>
-          )}
+          <VoicePicks lang={lang} label={t.voice} voices={voices} picked={picked} onPick={onPick} problem={problem} />
           <p>{t.keys}</p>
           <p className="text-muted">{hasLink ? t.callHours : t.callEveryone}</p>
           {toVoices}
