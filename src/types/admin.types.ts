@@ -8,6 +8,8 @@ export interface AdminDay {
   /** 2027-01-31 in Bangladesh */
   day: string;
   sms: number;
+  /** Only the ones somebody answered */
+  calls: number;
   sales: string;
   cost: string;
   profit: string;
@@ -22,7 +24,7 @@ export interface Today {
   costUnknown: boolean;
   /** Who spent the most today */
   top: { id: string; name: string; kind: BusinessKind; spent: string }[];
-  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; recharges: number };
+  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number };
 }
 
 /** The lists that need a decision and the ones that had it */
