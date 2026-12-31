@@ -32,7 +32,7 @@ export function ExcelButton({ lang, t, errors, id, hasCalls, name }: ExcelButton
     time(sms.sentAt),
     sms.reply ? t.replies[sms.reply] : "",
     time(sms.repliedAt),
-    ...(hasCalls ? [callText(t, sms.call)] : []),
+    ...(hasCalls ? [callText(lang, t, sms.call)] : []),
   ];
 
   const titles = [t.file.name, t.file.phone, t.file.sms, t.file.sentAt, t.file.reply, t.file.repliedAt, ...(hasCalls ? [t.file.call] : [])];

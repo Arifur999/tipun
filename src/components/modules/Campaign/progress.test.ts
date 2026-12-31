@@ -30,8 +30,9 @@ describe("a campaign with calls", () => {
 
   it("says what became of a call", () => {
     const t = campaignsCopy.en;
-    expect(callText(t, { status: "ANSWERED", pressed: "1" })).toBe("Answered, pressed 1");
-    expect(callText(t, { status: "MISSED", pressed: null })).toBe("Did not answer");
-    expect(callText(t, null)).toBe("None");
+    expect(callText("en", t, { status: "ANSWERED", pressed: "1" })).toBe("Answered, pressed 1");
+    expect(callText("bn", campaignsCopy.bn, { status: "ANSWERED", pressed: "3" })).toContain("৩ চেপেছেন");
+    expect(callText("en", t, { status: "MISSED", pressed: null })).toBe("Did not answer");
+    expect(callText("en", t, null)).toBe("None");
   });
 });

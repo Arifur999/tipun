@@ -23,7 +23,7 @@ interface SmsTableProps {
 export async function SmsTable({ campaign, tab, page }: SmsTableProps) {
   const { id, hasLink, call: calling } = campaign;
   const hasAnswers = hasLink || calling !== null;
-  const { t } = await getCopy(campaignsCopy);
+  const { lang, t } = await getCopy(campaignsCopy);
   const people = await campaignService.people(id, tab, page);
   const path = `/dashboard/campaigns/${id}`;
   return (
@@ -50,7 +50,7 @@ export async function SmsTable({ campaign, tab, page }: SmsTableProps) {
                 {name ?? t.replies.dash}
               </span>,
               t.smsState[status],
-              ...(calling ? [callText(t, call)] : []),
+              ...(calling ? [callText(lang, t, call)] : []),
               ...(hasAnswers
                 ? [
                     <span key="reply" className={`chip ${reply === "CONFIRMED" ? "chip-ink" : reply ? "chip-line" : ""}`.trim()}>
