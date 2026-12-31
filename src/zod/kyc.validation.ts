@@ -30,14 +30,13 @@ export const identitySchema = z.object({
     .refine((value) => /^(\d{10}|\d{13}|\d{17})$/.test(value)),
 });
 
-export const papersSchema = z.object({
-  businessName: name,
-  /** May stay empty. Phone networks take only English letters and digits. */
-  senderName: z
-    .string()
-    .trim()
-    .refine((value) => value === "" || /^(?=.*[A-Za-z])[A-Za-z0-9 ]{3,11}$/.test(value)),
-});
+/** The name phones show in place of a number. May stay empty. Phone networks take only English letters and digits. */
+export const senderName = z
+  .string()
+  .trim()
+  .refine((value) => value === "" || /^(?=.*[A-Za-z])[A-Za-z0-9 ]{3,11}$/.test(value));
+
+export const papersSchema = z.object({ businessName: name, senderName });
 
 export const kycStepSchema = z.object({ step: z.enum(KYC_STEPS) });
 

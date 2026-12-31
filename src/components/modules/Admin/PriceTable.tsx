@@ -2,7 +2,8 @@ import { DataTable } from "@/components/shared/DataTable";
 import { adminCopy } from "@/copy/admin";
 import { getCopy } from "@/lib/copy";
 import { formatFineRate } from "@/lib/format";
-import type { Rate, Service } from "@/types/admin.types";
+import type { Rate } from "@/types/admin.types";
+import type { Service } from "@/types/wallet.types";
 
 export async function PriceTable({ title, rates }: { title: string; rates: (Rate & { service: Service })[] }) {
   const { lang, t: copy } = await getCopy(adminCopy);

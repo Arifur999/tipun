@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acceptSchema, balanceSchema, decideSchema, ownPriceSchema, paperSchema, pricesSchema, reasonSchema } from "./admin.validation";
+import { acceptSchema, balanceSchema, decideSchema, ownPricesSchema, paperSchema, pricesSchema, reasonSchema } from "./admin.validation";
 
 const id = "0190a5a0-0000-7000-8000-000000000000";
 const password = "rickshaw-mango-7-river";
@@ -14,16 +14,16 @@ describe("admin forms", () => {
   });
 
   it("goes back to the usual price when the box is empty", () => {
-    expect(ownPriceSchema.parse({ id, smsPrice: " ", password }).smsPrice).toBeNull();
-    expect(ownPriceSchema.parse({ id, smsPrice: "০.৩৫", password }).smsPrice).toBe("0.35");
-    expect(wrong(ownPriceSchema.safeParse({ id, smsPrice: "0.355", password }))).toEqual(["smsPrice"]);
+    const form = { id, SMS: "০.৩৫", BRAND_SMS: " ", CALL_MINUTE: "", password };
+    expect(ownPricesSchema.parse(form)).toMatchObject({ SMS: "0.35", BRAND_SMS: null, CALL_MINUTE: null });
+    expect(wrong(ownPricesSchema.safeParse({ ...form, CALL_MINUTE: "0.555" }))).toEqual(["CALL_MINUTE"]);
   });
 
   it("never sells below what it costs, and takes four digits for the supplier only", () => {
-    const calls = { buy: "0.46", sell: "0.60" };
-    expect(pricesSchema.parse({ SMS: { buy: "0.2875", sell: "0.40" }, CALL_MINUTE: calls, password }).SMS).toEqual({ buy: "0.2875", sell: "0.40" });
-    expect(wrong(pricesSchema.safeParse({ SMS: { buy: "0.41", sell: "0.40" }, CALL_MINUTE: calls, password }))).toEqual(["SMS.sell"]);
-    expect(wrong(pricesSchema.safeParse({ SMS: { buy: "0.2875", sell: "0.4005" }, CALL_MINUTE: calls, password }))).toEqual(["SMS.sell"]);
+    const others = { BRAND_SMS: { buy: "0.55", sell: "0.65" }, CALL_MINUTE: { buy: "0.46", sell: "0.60" }, password };
+    expect(pricesSchema.parse({ SMS: { buy: "0.2875", sell: "0.40" }, ...others }).SMS).toEqual({ buy: "0.2875", sell: "0.40" });
+    expect(wrong(pricesSchema.safeParse({ SMS: { buy: "0.41", sell: "0.40" }, ...others }))).toEqual(["SMS.sell"]);
+    expect(wrong(pricesSchema.safeParse({ SMS: { buy: "0.2875", sell: "0.4005" }, ...others }))).toEqual(["SMS.sell"]);
   });
 
   it("wants the amount and the number of a bank transfer", () => {

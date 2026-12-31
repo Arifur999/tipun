@@ -25,8 +25,9 @@ import type {
   RulesInput,
   WithPasswordInput,
   balanceSchema,
-  ownPriceSchema,
+  ownPricesSchema,
   paperSchema,
+  senderSchema,
 } from "@/zod/admin.validation";
 import type { IdInput } from "@/zod/id";
 import type { PasswordOnlyInput } from "@/zod/security.validation";
@@ -67,7 +68,8 @@ export const adminService = {
   allow: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("customers", id)}/allow`, { password }),
   changeBalance: ({ id, form, ...change }: z.output<typeof balanceSchema>) =>
     httpClient.post<undefined>(`${at("customers", id)}/balance`, { id: form, ...change }),
-  setPrice: ({ id, ...price }: z.output<typeof ownPriceSchema>) => httpClient.put<undefined>(`${at("customers", id)}/price`, price),
+  setOwnPrices: ({ id, ...prices }: z.output<typeof ownPricesSchema>) => httpClient.put<undefined>(`${at("customers", id)}/prices`, prices),
+  setSender: ({ id, ...form }: z.output<typeof senderSchema>) => httpClient.put<undefined>(`${at("customers", id)}/sender`, form),
   turnOffApp: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("customers", id)}/app-off`, { password }),
 
   prices: () => httpClient.get<Price[]>("/admin/prices"),

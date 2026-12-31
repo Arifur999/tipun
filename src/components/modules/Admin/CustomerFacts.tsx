@@ -7,8 +7,7 @@ import type { CustomerDetail } from "@/types/admin.types";
 export async function CustomerFacts({ customer }: { customer: CustomerDetail }) {
   const { lang, t: copy } = await getCopy(adminCopy);
   const t = copy.customers;
-  const { owner, stoppedAt, smsPrice, hasOwnPrice } = customer;
-  const price = formatMoney(lang, smsPrice);
+  const { owner, stoppedAt, sender } = customer;
   return (
     <section className="card min-w-0 flex-[5_1_340px] md:p-7">
       <h2 className="t2 mb-3">{t.details}</h2>
@@ -16,7 +15,11 @@ export async function CustomerFacts({ customer }: { customer: CustomerDetail }) 
         rows={[
           { name: t.balance, value: <strong className="num text-xl">{formatMoney(lang, customer.balance)}</strong> },
           { name: t.month, value: formatMoney(lang, customer.spentThisMonth) },
-          { name: t.price, value: hasOwnPrice ? t.ownPrice.replace("{price}", price) : price },
+          ...customer.prices.map(({ service, usual, own }) => ({
+            name: copy.prices.services[service],
+            value: own ? t.ownPrice.replace("{price}", formatMoney(lang, own)) : formatMoney(lang, usual),
+          })),
+          ...(sender.on ? [{ name: copy.sender.title, value: sender.on }] : []),
           { name: t.level, value: t.levels[customer.level] },
           { name: t.liveKeys, value: formatNumber(lang, customer.liveKeys) },
           ...(stoppedAt ? [{ name: t.stoppedOwn, value: t.stoppedSince.replace("{date}", formatDateTime(lang, stoppedAt)) }] : []),

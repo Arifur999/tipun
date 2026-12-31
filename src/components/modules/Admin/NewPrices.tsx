@@ -4,7 +4,8 @@ import { savePricesAction } from "@/app/[lang]/admin/prices/_action";
 import { Field } from "@/components/shared/Field";
 import { PasswordForm } from "@/components/shared/PasswordForm";
 import { SettingRow } from "@/components/shared/SettingRow";
-import type { Rate, Service } from "@/types/admin.types";
+import type { Rate } from "@/types/admin.types";
+import type { Service } from "@/types/wallet.types";
 import type { AdminWords } from "./adminWords";
 
 /** Starts from the prices that count last, so changing one leaves the other as it is. */
@@ -48,7 +49,7 @@ export function NewPrices({ rates, ...words }: AdminWords & { rates: (Rate & { s
               }
               action={(read) => {
                 const rateOf = (service: Service) => ({ buy: read(`${service}.buy`), sell: read(`${service}.sell`) });
-                return savePricesAction({ SMS: rateOf("SMS"), CALL_MINUTE: rateOf("CALL_MINUTE"), password: read("password") });
+                return savePricesAction({ SMS: rateOf("SMS"), BRAND_SMS: rateOf("BRAND_SMS"), CALL_MINUTE: rateOf("CALL_MINUTE"), password: read("password") });
               }}
               onDone={() => done(t.saved)}
             />

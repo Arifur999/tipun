@@ -3,6 +3,7 @@ import { z } from "@/lib/zod";
 import { RULES } from "@/types/admin.types";
 import { KYC_FILES } from "@/types/kyc.types";
 import { password } from "./auth.validation";
+import { senderName } from "./kyc.validation";
 
 /** An amount as someone types it, "১,০০০.৫০" or "0.2875", as the API reads it. The API checks how large it may be. */
 const amount = (digitsAfter: number) =>
@@ -47,17 +48,16 @@ export const acceptSchema = z.object({
 /** `form` is made once per form, so pressing twice moves the money once. */
 export const balanceSchema = z.object({ id, form: z.uuid(), way: z.enum(["ADD", "TAKE"]), amount: taka, reason, password });
 /** An empty box goes back to the usual price. */
-export const ownPriceSchema = z.object({
-  id,
-  smsPrice: z
-    .string()
-    .trim()
-    .transform((text) => text || null)
-    .pipe(taka.nullable()),
-  password,
-});
+const ownPrice = z
+  .string()
+  .trim()
+  .transform((text) => text || null)
+  .pipe(taka.nullable());
+export const ownPricesSchema = z.object({ id, SMS: ownPrice, BRAND_SMS: ownPrice, CALL_MINUTE: ownPrice, password });
+/** An empty box takes the name away. */
+export const senderSchema = z.object({ id, senderName, password });
 const rate = z.object({ buy: amount(4), sell: taka }).refine(({ buy, sell }) => Number(sell) >= Number(buy), { path: ["sell"] });
-export const pricesSchema = z.object({ SMS: rate, CALL_MINUTE: rate, password });
+export const pricesSchema = z.object({ SMS: rate, BRAND_SMS: rate, CALL_MINUTE: rate, password });
 export const rulesSchema = z.object({ off: z.array(z.enum(RULES)), password });
 
 export type ReasonInput = z.input<typeof reasonSchema>;
@@ -65,6 +65,7 @@ export type WithPasswordInput = z.input<typeof withPasswordSchema>;
 export type DecideInput = z.input<typeof decideSchema>;
 export type AcceptInput = z.input<typeof acceptSchema>;
 export type BalanceInput = z.input<typeof balanceSchema>;
-export type OwnPriceInput = z.input<typeof ownPriceSchema>;
+export type OwnPricesInput = z.input<typeof ownPricesSchema>;
+export type SenderInput = z.input<typeof senderSchema>;
 export type PricesInput = z.input<typeof pricesSchema>;
 export type RulesInput = z.input<typeof rulesSchema>;

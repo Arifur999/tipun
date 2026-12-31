@@ -13,7 +13,11 @@ describe("logText", () => {
   });
 
   it("says what an own price was and is", () => {
-    expect(logText("en", { action: "price.agreed", note: "SMS - > 0.35" })).toBe("Own price for SMS agreed: from the usual price to ৳0.35");
+    expect(logText("en", { action: "price.agreed", note: "SMS - > 0.35" })).toBe("Own price agreed: One SMS, from the usual price to ৳0.35");
+    expect(logText("en", { action: "price.agreed", note: "SMS 0.35 > -, CALL_MINUTE - > 0.55" })).toBe(
+      "Own price agreed: One SMS, from ৳0.35 to the usual price, Calls, per minute, from the usual price to ৳0.55",
+    );
+    expect(logText("en", { action: "sender.changed", note: "- > NUSRAT" })).toBe("Name on the SMS changed: from no name to NUSRAT");
     expect(logText("en", { action: "rules.changed", note: "off: -" })).toBe("Rules for holding campaigns changed: all rules on");
   });
 

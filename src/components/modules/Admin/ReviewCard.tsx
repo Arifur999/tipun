@@ -11,7 +11,7 @@ import { YesOrReason } from "./YesOrReason";
 /** One campaign on hold: what it says, why the system held it and the decision. */
 export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: CampaignToRead }) {
   const { lang, t } = words;
-  const { id, business, text, people, held, doubts, call, startAt, since } = campaign;
+  const { id, business, text, sender, people, held, doubts, call, startAt, since } = campaign;
   // Without a name in it, everyone gets the same text
   const examples = [...new Set(campaign.examples)].filter((example) => example !== text);
   const callWords = ({ name, after }: { name: string; after: number }) =>
@@ -52,6 +52,7 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
           </div>
           <Facts
             rows={[
+              ...(sender ? [{ name: t.sender.title, value: sender }] : []),
               { name: t.campaigns.people, value: formatNumber(lang, people) },
               { name: t.campaigns.held, value: formatMoney(lang, held) },
               { name: t.campaigns.start, value: isPlanned ? formatDateTime(lang, startAt) : t.campaigns.now },

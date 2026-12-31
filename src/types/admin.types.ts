@@ -1,6 +1,6 @@
 import type { BusinessKind } from "./auth.types";
 import type { AccountLevel, KycFileKind, KycStep } from "./kyc.types";
-import type { Recharge, WalletEntry } from "./wallet.types";
+import type { Recharge, Service, WalletEntry } from "./wallet.types";
 
 /** What a Super Admin sees. Amounts are text with both paisa digits, such as "222.00". */
 
@@ -66,6 +66,8 @@ export interface CampaignToRead {
   id: string;
   business: { id: string; name: string; kind: BusinessKind; createdAt: string };
   text: string;
+  /** The name it goes out under. Null means our usual number. */
+  sender: string | null;
   /** The first few SMS exactly as people would get them */
   examples: string[];
   people: number;
@@ -102,8 +104,10 @@ export interface Customer {
 
 export interface CustomerDetail extends Customer {
   createdAt: string;
-  /** True when we agreed on a price with them */
-  hasOwnPrice: boolean;
+  /** The usual price of each service, and the one we agreed on with them */
+  prices: { service: Service; usual: string; own: string | null }[];
+  /** The name their SMS may go out under, and the one they asked for with their papers */
+  sender: { on: string | null; asked: string | null };
   /** Since when they stopped their own sending */
   stoppedAt: string | null;
   liveKeys: number;
@@ -111,10 +115,6 @@ export interface CustomerDetail extends Customer {
   /** The last changes of the balance */
   entries: WalletEntry[];
 }
-
-/** What a price list can hold */
-export const SERVICES = ["SMS", "CALL_MINUTE"] as const;
-export type Service = (typeof SERVICES)[number];
 
 export interface Rate {
   sell: string;

@@ -18,9 +18,18 @@ function noteText(lang: Lang, action: string, note: string) {
   if (action === "rules.changed") return note === "off: -" ? words.allOn : words.off.replace("{names}", inWords(note.replace("off: ", ""), rules.names));
   if (action === "price.changed") return inWords(note, prices.services).replace(/\((?=\d)/g, `(${words.buy} `);
   if (action === "price.agreed") {
-    const [from = "", to = ""] = note.replace("SMS ", "").split(" > ");
+    const names: Record<string, string> = prices.services;
     const priceOf = (price: string) => (price === "-" ? words.usual : `৳${price}`);
-    return words.price.replace("{from}", priceOf(from)).replace("{to}", priceOf(to));
+    return note.replace(/([A-Z_]+) (\S+) > ([^\s,]+)/g, (_, service: string, from: string, to: string) =>
+      words.price
+        .replace("{service}", names[service] ?? service)
+        .replace("{from}", priceOf(from))
+        .replace("{to}", priceOf(to)),
+    );
+  }
+  if (action === "sender.changed") {
+    const [from = "", to = ""] = note.split(" > ").map((name) => (name === "-" ? words.noName : name));
+    return words.name.replace("{from}", from).replace("{to}", to);
   }
   return note;
 }
