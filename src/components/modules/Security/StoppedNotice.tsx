@@ -4,11 +4,13 @@ import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
 import type { Me } from "@/types/auth.types";
 import { safetyService } from "@/services/safety.services";
+import { StoppedByUs } from "./StoppedByUs";
 
-/** Reminds a customer who stopped all sending, on every page where they would wonder why nothing goes out. */
+/** Says that all sending is stopped, on every page where a customer would wonder why nothing goes out. */
 export async function StoppedNotice({ me }: { me: Me }) {
   if (!me.business) return null;
-  const { stoppedAt } = await safetyService.mine();
+  const { stoppedAt, stoppedByUs } = await safetyService.mine();
+  if (stoppedByUs) return <StoppedByUs />;
   if (!stoppedAt) return null;
   const { lang, t } = await getCopy(securityCopy);
   return (

@@ -32,6 +32,8 @@ export interface Safety {
   stoppedAt: string | null;
   dailyLimit: string | null;
   spentToday: string;
+  /** We stopped the sending of every customer, so theirs waits as well */
+  stoppedByUs: boolean;
 }
 
 export interface Activity {

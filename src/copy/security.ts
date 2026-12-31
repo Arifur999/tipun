@@ -23,6 +23,8 @@ export const securityCopy = defineCopy({
       left: "বন্ধ করার আগে যে SMS বেরিয়ে গেছে, সেটা পৌঁছাতে পারে। আপনার লগইনের কোড আগের মতোই যাবে।",
       allow: "আবার চালু করুন",
       go: "নিরাপত্তা পেজে যান",
+      byUs: "এখন কারও SMS যাচ্ছে না",
+      byUsText: "আমরা কিছুক্ষণের জন্য সবার পাঠানো থামিয়েছি। আপনাকে কিছু করতে হবে না। চালু হলেই অপেক্ষায় থাকা SMS যাবে।",
     },
     login: {
       title: "লগইন",
@@ -179,6 +181,8 @@ export const securityCopy = defineCopy({
       appIsOff: "Codes come by SMS again from now on.",
       passwordTitle: "Password",
       passwordAge: "Last changed on {date}",
+      byUs: "Nobody's SMS go out right now",
+      byUsText: "We paused the sending for everyone for a while. There is nothing you need to do. Waiting SMS go out as soon as it is on again.",
       newPassword: "New password",
       newPasswordHint: "At least 12 characters. This logs you out on every other device.",
       newPasswordProblem: "Use at least 12 characters.",
