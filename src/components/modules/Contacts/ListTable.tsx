@@ -18,8 +18,8 @@ export async function ListTable({ page }: { page: number }) {
       ) : (
         <DataTable
           label={t.lists}
-          columns={[{ name: t.name }, { name: t.people, end: true }, { name: t.added }, { name: t.action }]}
-          rows={lists.items.map(({ id, name, people, createdAt }) => ({
+          columns={[{ name: t.name }, { name: t.people, end: true }, { name: t.added }, { name: t.used }, { name: t.action }]}
+          rows={lists.items.map(({ id, name, people, createdAt, usedAt }) => ({
             id,
             cells: [
               <span key="name" className="break-words">
@@ -27,9 +27,20 @@ export async function ListTable({ page }: { page: number }) {
               </span>,
               formatNumber(lang, people),
               formatDate(lang, createdAt),
-              <Link key="open" href={localHref(lang, `/dashboard/contacts/${id}`)} className="btn btn-white" prefetch={false} aria-label={`${t.open}: ${name}`}>
-                {t.open}
-              </Link>,
+              usedAt ? formatDate(lang, usedAt) : t.never,
+              <span key="action" className="row justify-end gap-2 md:justify-start">
+                <Link
+                  href={localHref(lang, `/dashboard/campaigns/new?list=${id}`)}
+                  className="btn btn-black"
+                  prefetch={false}
+                  aria-label={`${t.send}: ${name}`}
+                >
+                  {t.send}
+                </Link>
+                <Link href={localHref(lang, `/dashboard/contacts/${id}`)} className="btn btn-white" prefetch={false} aria-label={`${t.open}: ${name}`}>
+                  {t.open}
+                </Link>
+              </span>,
             ],
           }))}
         />
