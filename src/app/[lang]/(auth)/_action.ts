@@ -1,0 +1,35 @@
+"use server";
+
+import { attempt } from "@/lib/action";
+import { authService } from "@/services/auth.services";
+import {
+  emailSchema,
+  loginCodeSchema,
+  loginSchema,
+  newPasswordSchema,
+  nothingSchema,
+  signupCodeSchema,
+  signupIdSchema,
+  signupSchema,
+  type LoginCodeInput,
+  type LoginInput,
+  type NewPasswordInput,
+  type SignupCodeInput,
+} from "@/zod/auth.validation";
+
+/** The form is unknown here: the page sends whatever was typed and picked, and the schema decides. */
+export const startSignupAction = async (form: unknown) => attempt(signupSchema, form, authService.startSignup);
+
+export const resendSignupCodeAction = async (signupId: string) => attempt(signupIdSchema, { signupId }, (data) => authService.resendSignupCode(data.signupId));
+
+export const finishSignupAction = async (form: SignupCodeInput) => attempt(signupCodeSchema, form, authService.finishSignup);
+
+export const loginAction = async (form: LoginInput) => attempt(loginSchema, form, authService.login);
+
+export const resendLoginCodeAction = async () => attempt(nothingSchema, undefined, authService.resendLoginCode);
+
+export const finishLoginAction = async (form: LoginCodeInput) => attempt(loginCodeSchema, form, authService.finishLogin);
+
+export const forgotPasswordAction = async (email: string) => attempt(emailSchema, { email }, (data) => authService.forgotPassword(data.email));
+
+export const resetPasswordAction = async (form: NewPasswordInput) => attempt(newPasswordSchema, form, authService.resetPassword);
