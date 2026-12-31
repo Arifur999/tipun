@@ -9,23 +9,25 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 
 ## Pages
 
-| Route                                 | What it is                                                                                            |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `/`                                   | Home: what it does, a sample campaign, API samples, prices, safety, questions                         |
-| `/pricing`                            | Monthly cost calculator and the rate table                                                            |
-| `/docs`                               | How to send SMS, OTP and calls with the API                                                           |
-| `/signup`                             | Open an account: form, then a code sent to the mobile                                                 |
-| `/login`                              | Password, then a code. A device can be remembered for 30 days                                         |
-| `/forgot-password`, `/reset-password` | Ask for a link by mail, set a new password                                                            |
-| `/confirm-email`                      | Opens from the mail after sign up                                                                     |
-| `/dashboard`                          | The customer panel. The account, the balance and the campaign that is running now. API keys come next |
-| `/dashboard/recharge`                 | Add money to the balance, with a receipt for each payment                                             |
-| `/dashboard/balance`                  | Everything that came in or went out                                                                   |
-| `/dashboard/campaigns`                | Every SMS campaign: running, coming up, finished and drafts                                           |
-| `/dashboard/campaigns/new`            | Pick a list, write the SMS, pick a time, see the exact cost and start                                 |
-| `/dashboard/campaigns/[id]`           | The report: who confirmed, who said no, who did not reply, and an Excel file                          |
-| `/dashboard/contacts`                 | Upload number lists, see who is in them, and keep the people who asked to stop                        |
-| `/r/[code]`                           | Opens from the link in an SMS: yes, no, or no more SMS from this business                             |
+| Route                                 | What it is                                                                                         |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `/`                                   | Home: what it does, a sample campaign, API samples, prices, safety, questions                      |
+| `/pricing`                            | Monthly cost calculator and the rate table                                                         |
+| `/docs`                               | How to send SMS and codes with the API, and how to check a webhook                                 |
+| `/signup`                             | Open an account: form, then a code sent to the mobile                                              |
+| `/login`                              | Password, then a code. A device can be remembered for 30 days                                      |
+| `/forgot-password`, `/reset-password` | Ask for a link by mail, set a new password                                                         |
+| `/confirm-email`                      | Opens from the mail after sign up                                                                  |
+| `/dashboard`                          | The customer panel. The account, the balance and the campaign that is running now. Calls come next |
+| `/dashboard/recharge`                 | Add money to the balance, with a receipt for each payment                                          |
+| `/dashboard/balance`                  | Everything that came in or went out                                                                |
+| `/dashboard/campaigns`                | Every SMS campaign: running, coming up, finished and drafts                                        |
+| `/dashboard/campaigns/new`            | Pick a list, write the SMS, pick a time, see the exact cost and start                              |
+| `/dashboard/campaigns/[id]`           | The report: who confirmed, who said no, who did not reply, and an Excel file                       |
+| `/dashboard/contacts`                 | Upload number lists, see who is in them, and keep the people who asked to stop                     |
+| `/dashboard/api-keys`                 | API keys for the customer's own software, and the webhook that tells it what happened              |
+| `/dashboard/api-keys/[id]`            | One key: its name, the servers it works from and its daily limit                                   |
+| `/r/[code]`                           | Opens from the link in an SMS: yes, no, or no more SMS from this business                          |
 
 Every page is also there in English under `/en`.
 
