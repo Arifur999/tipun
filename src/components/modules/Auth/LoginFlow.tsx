@@ -11,20 +11,37 @@ import { leaveTo } from "@/lib/leaveTo";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
 import { Field } from "@/components/shared/Field";
-import { PasswordField } from "./PasswordField";
+import { PasswordField } from "@/components/shared/PasswordField";
 
 export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
   const { login: t, wrong } = copy;
-  /** Where the code went, once the password was right */
-  const [phone, setPhone] = useState<string | null>(null);
+  /** Where the code is, once the password was right */
+  const [second, setSecond] = useState<"sms" | "app" | "backup" | null>(null);
+  const [phone, setPhone] = useState("");
   const { pending, failure, submit, isWrong } = useSubmit();
   const openPanel = () => leaveTo(localHref(lang, "/dashboard"));
 
   const start = (form: FormData) =>
     submit(
       () => loginAction({ identifier: String(form.get("identifier")), password: String(form.get("password")) }),
-      (data) => (data.step === "done" ? openPanel() : setPhone(data.phone ?? "")),
+      (data) => {
+        if (data.step === "done") return openPanel();
+        setPhone(data.phone ?? "");
+        setSecond(data.step === "app" ? "app" : "sms");
+      },
     );
+
+  const ways = {
+    sms: { title: t.codeTitle.replace("{phone}", phone), help: copy.code.help, problem: wrong.code, resend: resendLoginCodeAction },
+    app: { title: t.appTitle, help: t.appHelp, problem: wrong.code, other: { label: t.useBackup, onPress: () => setSecond("backup") } },
+    backup: {
+      title: t.backupTitle,
+      help: t.backupHelp,
+      problem: wrong.backupCode,
+      isBackup: true,
+      other: { label: t.useApp, onPress: () => setSecond("app") },
+    },
+  };
 
   return (
     <>
@@ -34,7 +51,7 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
         failure={failure}
         pending={pending}
         submitLabel={t.submit}
-        hidden={phone !== null}
+        hidden={second !== null}
         onSubmit={start}
         footer={
           <p className="text-center">
@@ -69,21 +86,21 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
         </PasswordField>
       </AuthForm>
 
-      {phone !== null && (
+      {second && (
         <CodeStep
+          // Another way in starts with an empty box
+          key={second}
           lang={lang}
           t={copy.code}
-          problem={wrong.code}
+          {...ways[second]}
           errors={errors}
-          title={t.codeTitle.replace("{phone}", phone)}
           submitLabel={t.codeSubmit}
           backLabel={t.codeBack}
-          onBack={() => setPhone(null)}
+          onBack={() => setSecond(null)}
           verify={(code, form) => finishLoginAction({ code, rememberDevice: form.has("rememberDevice") })}
-          resend={resendLoginCodeAction}
           onDone={openPanel}
         >
-          <label className="auth-check">
+          <label className="check">
             <input type="checkbox" name="rememberDevice" />
             {t.remember}
           </label>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Field } from "@/components/shared/Field";
 import type { AuthCopy } from "@/copy/auth";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
@@ -8,7 +9,6 @@ import { toEnglishDigits } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import type { ActionResult } from "@/types/api.types";
 import { AuthForm } from "./AuthForm";
-import { Field } from "@/components/shared/Field";
 
 interface CodeStepProps {
   lang: Lang;
@@ -16,23 +16,48 @@ interface CodeStepProps {
   problem: string;
   errors: ErrorsCopy;
   title: string;
+  /** Where the code is */
+  help: string;
+  /** A backup code has letters too */
+  isBackup?: boolean;
   submitLabel: string;
   backLabel: string;
   onBack: () => void;
   verify: (code: string, form: FormData) => Promise<ActionResult<unknown>>;
-  resend: () => Promise<ActionResult<unknown>>;
+  /** Sends a new code. Only a code by SMS can be sent again. */
+  resend?: () => Promise<ActionResult<unknown>>;
+  /** Another way to get in */
+  other?: { label: string; onPress: () => void };
   onDone: () => Promise<void>;
   children?: ReactNode;
 }
 
-/** The second step of login and sign up: six digits from the phone. */
-export function CodeStep({ lang, t, problem, errors, title, submitLabel, backLabel, onBack, verify, resend, onDone, children }: CodeStepProps) {
+const sixDigits = (text: string) => toEnglishDigits(text).replace(/\D/g, "").slice(0, 6);
+
+/** The second step of login and sign up: a code only this person has. */
+export function CodeStep({
+  lang,
+  t,
+  problem,
+  errors,
+  title,
+  help,
+  isBackup,
+  submitLabel,
+  backLabel,
+  onBack,
+  verify,
+  resend,
+  other,
+  onDone,
+  children,
+}: CodeStepProps) {
   const [code, setCode] = useState("");
-  const [note, setNote] = useState(t.help);
+  const [note, setNote] = useState(help);
   const { pending, failure, submit, isWrong } = useSubmit();
 
-  const sendAgain = () =>
-    submit(resend, () => {
+  const sendAgain = (again: () => Promise<ActionResult<unknown>>) =>
+    submit(again, () => {
       setCode("");
       setNote(t.resent);
     });
@@ -50,9 +75,16 @@ export function CodeStep({ lang, t, problem, errors, title, submitLabel, backLab
           <button type="button" className="btn btn-white" onClick={onBack} disabled={pending}>
             {backLabel}
           </button>
-          <button type="button" className="btn btn-white" onClick={sendAgain} disabled={pending}>
-            {t.resend}
-          </button>
+          {resend && (
+            <button type="button" className="btn btn-white" onClick={() => sendAgain(resend)} disabled={pending}>
+              {t.resend}
+            </button>
+          )}
+          {other && (
+            <button type="button" className="btn btn-white" onClick={other.onPress} disabled={pending}>
+              {other.label}
+            </button>
+          )}
         </div>
       }
     >
@@ -62,12 +94,15 @@ export function CodeStep({ lang, t, problem, errors, title, submitLabel, backLab
         label={t.label}
         name="code"
         value={code}
-        onChange={(event) => setCode(toEnglishDigits(event.target.value).replace(/\D/g, "").slice(0, 6))}
+        onChange={(event) => setCode(isBackup ? event.target.value : sixDigits(event.target.value))}
         problem={isWrong("code") && problem}
         aria-invalid={isWrong("code") || failure?.code === "WRONG_CODE" ? true : undefined}
-        className="input auth-code"
-        inputMode="numeric"
-        autoComplete="one-time-code"
+        className={`input auth-code ${isBackup ? "auth-backup" : ""}`.trim()}
+        inputMode={isBackup ? "text" : "numeric"}
+        autoComplete={isBackup ? "off" : "one-time-code"}
+        autoCapitalize="none"
+        spellCheck={false}
+        maxLength={isBackup ? 20 : undefined}
         autoFocus
       />
       <p role="status" className="text-muted">
