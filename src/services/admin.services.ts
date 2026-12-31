@@ -13,6 +13,7 @@ import type {
   RechargeToCheck,
   RuleSwitch,
   Today,
+  VoiceTab,
   WorkTab,
 } from "@/types/admin.types";
 import type { VoiceToHear } from "@/types/voice.types";
@@ -52,7 +53,7 @@ export const adminService = {
   campaigns: (page: number) => httpClient.getPage<CampaignToRead>("/admin/campaigns", { page }),
   releaseCampaign: ({ id }: IdInput) => httpClient.post<undefined>(`${at("campaigns", id)}/release`),
   refuseCampaign: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("campaigns", id)}/refuse`, { reason }),
-  voices: (page: number) => httpClient.getPage<VoiceToHear>("/admin/voices", { page }),
+  voices: (tab: VoiceTab, page: number) => httpClient.getPage<VoiceToHear>("/admin/voices", { tab, page }),
   voiceSound: ({ id }: IdInput) => httpClient.getFile(`${at("voices", id)}/sound`),
   approveVoice: ({ id }: IdInput) => httpClient.post<undefined>(`${at("voices", id)}/approve`),
   refuseVoice: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("voices", id)}/refuse`, { reason }),

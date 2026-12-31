@@ -11,9 +11,11 @@ import { YesOrReason } from "./YesOrReason";
 /** One campaign on hold: what it says, why the system held it and the decision. */
 export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: CampaignToRead }) {
   const { lang, t } = words;
-  const { id, business, text, people, held, doubts, startAt, since } = campaign;
+  const { id, business, text, people, held, doubts, call, startAt, since } = campaign;
   // Without a name in it, everyone gets the same text
   const examples = [...new Set(campaign.examples)].filter((example) => example !== text);
+  const callWords = ({ name, after }: { name: string; after: number }) =>
+    t.campaigns.callAfter.replace("{hours}", formatNumber(lang, after)).replace("{name}", () => name);
   const isPlanned = startAt && startAt > since;
   return (
     <section className="card stack gap-5 md:p-7" aria-label={business.name}>
@@ -53,6 +55,7 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
               { name: t.campaigns.people, value: formatNumber(lang, people) },
               { name: t.campaigns.held, value: formatMoney(lang, held) },
               { name: t.campaigns.start, value: isPlanned ? formatDateTime(lang, startAt) : t.campaigns.now },
+              ...(call ? [{ name: t.campaigns.call, value: callWords(call) }] : []),
               { name: t.campaigns.since, value: formatDateTime(lang, since) },
               { name: t.campaigns.opened, value: formatDate(lang, business.createdAt) },
             ]}
@@ -63,7 +66,7 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
         {...words}
         about={business.name}
         words={t.campaigns.answer}
-        onYes={releaseCampaignAction.bind(null, { id })}
+        yes={{ label: t.campaigns.answer.yes, sure: t.campaigns.answer.yesSure, action: releaseCampaignAction.bind(null, { id }) }}
         onNo={(reason) => refuseCampaignAction({ id, reason })}
       >
         {doubts.includes("LINK") && <p className="text-muted">{t.campaigns.releaseNote}</p>}

@@ -10,8 +10,13 @@ import type { AdminWords } from "./adminWords";
 import { CustomerLink } from "./CustomerLink";
 import { YesOrReason } from "./YesOrReason";
 
-/** One recording to listen to, and the decision about it. */
-export function VoiceCard({ voice, ...words }: AdminWords & { voice: VoiceToHear }) {
+interface VoiceCardProps extends AdminWords {
+  voice: VoiceToHear;
+  isApproved: boolean;
+}
+
+/** One recording to listen to, and the decision about it. An approved one can be taken back. */
+export function VoiceCard({ voice, isApproved, ...words }: VoiceCardProps) {
   const { lang, t } = words;
   const { id, name, seconds, createdAt, business } = voice;
   return (
@@ -33,8 +38,8 @@ export function VoiceCard({ voice, ...words }: AdminWords & { voice: VoiceToHear
       <YesOrReason
         {...words}
         about={name}
-        words={t.voices.answer}
-        onYes={approveVoiceAction.bind(null, { id })}
+        words={isApproved ? t.voices.takeBack : t.voices.answer}
+        yes={isApproved ? undefined : { label: t.voices.answer.yes, sure: t.voices.answer.yesSure, action: approveVoiceAction.bind(null, { id }) }}
         onNo={(reason) => refuseVoiceAction({ id, reason })}
       />
     </section>

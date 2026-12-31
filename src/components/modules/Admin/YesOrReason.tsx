@@ -12,21 +12,22 @@ interface YesOrReasonProps extends AdminWords {
   /** Whose it is, for people who do not see the card */
   about: string;
   /** What the buttons and the box for the reason say */
-  words: { yes: string; yesSure: string; no: string; reason: string; reasonHint: string };
-  onYes: () => Promise<ActionResult<unknown>>;
+  words: { no: string; reason: string; reasonHint: string };
+  /** Left out when we said yes before and can only take it back */
+  yes?: { label: string; sure: string; action: () => Promise<ActionResult<unknown>> };
   onNo: (reason: string) => Promise<ActionResult<unknown>>;
   /** Good to know before saying yes */
   children?: ReactNode;
 }
 
 /** The two answers to something a customer handed in: yes, or no with a reason they get to read. */
-export function YesOrReason({ lang, t, errors, about, words, onYes, onNo, children }: YesOrReasonProps) {
+export function YesOrReason({ lang, t, errors, about, words, yes, onNo, children }: YesOrReasonProps) {
   const router = useRouter();
   const [isRefusing, setRefusing] = useUntilLeave(false);
   return (
     <>
       <div className="row gap-2.5">
-        <ConfirmButton lang={lang} errors={errors} label={words.yes} sure={words.yesSure} no={t.no} about={about} action={onYes} />
+        {yes && <ConfirmButton {...{ lang, errors, about, ...yes }} no={t.no} />}
         <button
           type="button"
           className="btn btn-white"
