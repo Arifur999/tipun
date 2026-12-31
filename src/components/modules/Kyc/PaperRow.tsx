@@ -60,6 +60,7 @@ export function PaperRow({ lang, t, errors, step, kind, needed, added, onAdded }
         <span role="status" className={`chip ${added ? "chip-ink" : "chip-line"}`}>
           <span className="sr-only">{name}: </span>
           {added ? t.file.added : needed ? t.file.missing : t.file.optional}
+          {busy && <span className="sr-only">, {t.file.sending}</span>}
         </span>
         <label className="btn btn-white cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-aria-disabled:cursor-progress has-aria-disabled:opacity-55">
           <input

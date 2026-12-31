@@ -4,8 +4,11 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { KycCopy } from "@/copy/kyc";
 import { STEP_FILES } from "@/data/kycFiles";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
+import { failureText } from "@/lib/failureText";
 import { formatNumber } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
+import type { Failure } from "@/types/api.types";
 import type { KycFileKind, KycStep } from "@/types/kyc.types";
 import { PaperRow } from "./PaperRow";
 
@@ -24,28 +27,32 @@ interface PaperFormProps extends StepFormProps {
   step: KycStep;
   title: string;
   note?: string;
-  /** What went wrong with the last try, in words */
-  problem: string | null;
+  /** What went wrong with the last try */
+  failure: Failure | null;
   pending: boolean;
   onSubmit: () => void;
   /** The fields above the files */
   children: ReactNode;
 }
 
-export function PaperForm({ lang, t, errors, step, title, note, files, reason, problem, pending, onSubmit, children }: PaperFormProps) {
+export function PaperForm({ lang, t, errors, step, title, note, files, reason, failure, pending, onSubmit, children }: PaperFormProps) {
   const [have, setHave] = useState(files);
   const [tried, setTried] = useState(false);
   const { needed, extra } = STEP_FILES[step];
+  const form = useFocusProblem(failure);
   const left = needed.filter((kind) => !have.includes(kind));
 
-  const send = (event: FormEvent) => {
+  const send = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // A photo that is still on its way would be left out, and we would check the one from before
+    const onItsWay = event.currentTarget.querySelector<HTMLElement>('[type="file"][aria-disabled="true"]');
+    if (onItsWay) return onItsWay.focus();
     setTried(true);
     if (left.length === 0) onSubmit();
   };
 
   return (
-    <form onSubmit={send} noValidate className="card stack gap-5 md:p-7">
+    <form ref={form} method="post" onSubmit={send} noValidate className="card stack gap-5 md:p-7">
       <div className="stack gap-2">
         <h2 className="t2">{title}</h2>
         {note && <p className="text-muted">{note}</p>}
@@ -77,12 +84,12 @@ export function PaperForm({ lang, t, errors, step, title, note, files, reason, p
           ? t.left.replace("{names}", left.map((kind) => t.files[kind].name).join(", "))
           : t.count.replace("{all}", formatNumber(lang, needed.length)).replace("{done}", formatNumber(lang, needed.length - left.length))}
       </p>
-      {problem && (
+      {failure && !failure.fields?.length && (
         <p role="alert" className="font-medium">
-          {problem}
+          {failureText(lang, errors, failure)}
         </p>
       )}
-      <button type="submit" className="btn btn-big btn-black self-start" disabled={pending}>
+      <button type="submit" className="btn btn-big btn-black self-start" aria-disabled={pending}>
         {t.submit}
       </button>
     </form>

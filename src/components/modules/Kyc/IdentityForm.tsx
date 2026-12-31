@@ -5,7 +5,6 @@ import { useState } from "react";
 import { submitIdentityAction } from "@/app/[lang]/dashboard/kyc/_action";
 import { Field } from "@/components/shared/Field";
 import { useSubmit } from "@/hooks/useSubmit";
-import { failureText } from "@/lib/failureText";
 import { PaperForm, type StepFormProps } from "./PaperForm";
 
 /** The NID number is never filled in again: we show only its end, also to its owner. */
@@ -20,7 +19,7 @@ export function IdentityForm({ ownerName: before, ...props }: StepFormProps & { 
       {...props}
       step="IDENTITY"
       title={t.title}
-      problem={failure && !failure.fields?.length ? failureText(props.lang, props.errors, failure) : null}
+      failure={failure}
       pending={pending}
       onSubmit={() =>
         submit(

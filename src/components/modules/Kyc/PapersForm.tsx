@@ -5,7 +5,6 @@ import { useState } from "react";
 import { submitPapersAction } from "@/app/[lang]/dashboard/kyc/_action";
 import { Field } from "@/components/shared/Field";
 import { useSubmit } from "@/hooks/useSubmit";
-import { failureText } from "@/lib/failureText";
 import { formatNumber } from "@/lib/format";
 import { MAX_SENDER, type PapersInput } from "@/zod/kyc.validation";
 import { PaperForm, type StepFormProps } from "./PaperForm";
@@ -25,7 +24,7 @@ export function PapersForm({ first, ...props }: StepFormProps & { first: PapersI
       step="PAPERS"
       title={t.title}
       note={t.optional}
-      problem={failure && !failure.fields?.length ? failureText(lang, props.errors, failure) : null}
+      failure={failure}
       pending={pending}
       onSubmit={() =>
         submit(
