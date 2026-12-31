@@ -11,6 +11,7 @@ import { requireMe } from "@/lib/session";
 import { SITE_URL } from "@/lib/site";
 import { campaignService } from "@/services/campaign.services";
 import { contactsService } from "@/services/contacts.services";
+import { voiceService } from "@/services/voice.services";
 import { walletService } from "@/services/wallet.services";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,12 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
   await connection();
   const [{ lang, t }, query] = await Promise.all([getCopy(campaignsCopy), searchParams]);
   const from = readId(query.from);
-  const [wallet, newest, older] = await Promise.all([walletService.get(), contactsService.lists(1), from ? orNull(campaignService.get(from)) : null]);
+  const [wallet, newest, { callsAreOn, voices }, older] = await Promise.all([
+    walletService.get(),
+    contactsService.lists(1),
+    voiceService.all(),
+    from ? orNull(campaignService.get(from)) : null,
+  ]);
 
   const wanted = older?.listId ?? readId(query.list);
   // Someone with many lists may want one that is not among the newest
@@ -45,6 +51,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
     listId: lists.find((list) => list.id === wanted)?.id ?? null,
     text: older?.text ?? "",
     startAt: isDraft ? older.startAt : null,
+    call: older?.call ?? null,
   };
   return (
     <div className="stack gap-5">
@@ -59,9 +66,11 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
         t={t}
         errors={errorsCopy[lang]}
         lists={lists}
+        voices={callsAreOn ? voices.filter(({ status }) => status === "APPROVED") : null}
         first={first}
         times={startTimes()}
         smsPrice={wallet.prices.sms}
+        callPrice={wallet.prices.callMinute}
         balance={wallet.balance}
         sampleLink={`${SITE_URL}/r/xxxxxxxx`}
       />

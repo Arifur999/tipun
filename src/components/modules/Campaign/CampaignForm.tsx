@@ -12,9 +12,11 @@ import { readTimeField, timeFieldOf, type StartTimes } from "@/lib/dhakaTime";
 import { failureText } from "@/lib/failureText";
 import { formatNumber } from "@/lib/format";
 import { localHref, type Lang } from "@/lib/i18n";
-import { fillSample, measureSms } from "@/lib/smsText";
-import type { CampaignPrice } from "@/types/campaign.types";
+import { fillSample, hasLink, measureSms } from "@/lib/smsText";
+import type { CallAfter, CampaignDetail, CampaignPrice } from "@/types/campaign.types";
 import type { NumberList } from "@/types/contacts.types";
+import type { Voice } from "@/types/voice.types";
+import { CallPicker } from "./CallPicker";
 import { CostCard } from "./CostCard";
 import { ListPicker } from "./ListPicker";
 import { SmsWriter } from "./SmsWriter";
@@ -28,10 +30,13 @@ interface CampaignFormProps {
   t: CampaignsCopy;
   errors: ErrorsCopy;
   lists: NumberList[];
+  /** The recordings we have approved. Null while calls are not possible at all. */
+  voices: Voice[] | null;
   /** A draft to go on with, or an older campaign to copy. Only a draft has an id. */
-  first: { id?: string; listId: string | null; text: string; startAt: string | null };
+  first: { id?: string; listId: string | null; text: string; startAt: string | null; call: CampaignDetail["call"] };
   times: StartTimes;
   smsPrice: string;
+  callPrice: string;
   balance: string;
   /** How a link in an SMS looks */
   sampleLink: string;
@@ -41,7 +46,7 @@ interface CampaignFormProps {
  * Pick a list, write the SMS, pick a time. The first press on "start" saves a draft and shows the exact cost,
  * the second one starts it for at most that much. Every change in between asks for the cost again.
  */
-export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, balance, sampleLink }: CampaignFormProps) {
+export function CampaignForm({ lang, t, errors, lists, voices, first, times, smsPrice, callPrice, balance, sampleLink }: CampaignFormProps) {
   const router = useRouter();
   const [draftId, setDraftId] = useState(first.id);
   const [listId, setListId] = useState(first.listId);
@@ -50,6 +55,9 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
   const planned = first.startAt ? timeFieldOf(first.startAt) : "";
   const [when, setWhen] = useState<When>(planned > times.from ? "other" : "now");
   const [other, setOther] = useState(planned);
+  const [callAfter, setCallAfter] = useState<CallAfter | null>(voices?.length ? (first.call?.after ?? null) : null);
+  // The recording of an old draft may have been deleted
+  const [voiceId, setVoiceId] = useState(voices?.find((voice) => voice.id === first.call?.voiceId)?.id ?? null);
   const [price, setPrice] = useState<CampaignPrice | null>(null);
   const [checked, setChecked] = useState(false);
   const [tested, setTested] = useState(false);
@@ -66,7 +74,13 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
 
   const size = measureSms(fillSample(text.trim(), SAMPLE[lang], sampleLink));
   const people = lists.find((list) => list.id === listId)?.people ?? 0;
-  const estimate = { people, parts: size.parts, total: (people * size.parts * Number(smsPrice)).toFixed(2) };
+  const callTotal = callAfter ? people * Number(callPrice) : 0;
+  const estimate = {
+    people,
+    parts: size.parts,
+    total: (people * size.parts * Number(smsPrice) + callTotal).toFixed(2),
+    callTotal: callTotal.toFixed(2),
+  };
 
   const timeIsFine = when !== "other" || (other >= times.from && other <= times.to);
   const startAt = { now: null, noon: times.noon, tomorrow: times.tomorrow, other: readTimeField(other) }[when];
@@ -74,14 +88,16 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
 
   /** Saves the draft, or marks what is still missing. */
   const save = async () => {
-    const saved = await saveCampaignAction({ id: draftId, listId: listId ?? "", text, startAt });
+    const call = callAfter && { voiceId: voiceId ?? "", after: callAfter };
+    const saved = await saveCampaignAction({ id: draftId, listId: listId ?? "", text, startAt, call });
     if (saved.success) setDraftId(saved.data.id);
     return saved;
   };
   const isReady = () => {
     setChecked(true);
-    if (listId && text.trim() && timeIsFine) return true;
-    if (listId) document.getElementsByName(text.trim() ? "startAt" : "smsText")[0]?.focus();
+    const wrongField = !text.trim() ? "smsText" : !timeIsFine ? "startAt" : null;
+    if (listId && !wrongField && (voiceId || !callAfter)) return true;
+    if (listId && wrongField) document.getElementsByName(wrongField)[0]?.focus();
     return false;
   };
 
@@ -145,6 +161,19 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
           onOther={changing(setOther)}
           problem={checked && !timeIsFine && t.form.pickLater}
         />
+        {voices && (
+          <CallPicker
+            lang={lang}
+            t={t.form}
+            voices={voices}
+            after={callAfter}
+            onAfter={changing(setCallAfter)}
+            picked={voiceId}
+            onPick={changing(setVoiceId)}
+            hasLink={hasLink(text)}
+            problem={checked && !voiceId && t.form.pickVoice}
+          />
+        )}
       </fieldset>
       <CostCard lang={lang} t={t.form} price={price} estimate={estimate} balance={balance}>
         {price?.people === 0 && <p role="alert">{t.form.nobody}</p>}
