@@ -22,7 +22,9 @@ export async function RechargeList({ tab, page }: { tab: WorkTab; page: number }
           </h1>
           <p className="text-muted">{t.recharges.text}</p>
         </div>
-        <Tabs label={t.tabsLabel} path={PATH} tabs={WORK_TABS} names={t.recharges.tabs} open={tab} />
+        <div className="row *:bg-paper">
+          <Tabs label={t.tabsLabel} path={PATH} tabs={WORK_TABS} names={t.recharges.tabs} open={tab} />
+        </div>
         {recharges.total === 0 && <p className="card text-muted">{t.recharges.none[tab]}</p>}
         {recharges.total > 0 && tab === "done" && <DoneRecharges recharges={recharges.items} />}
         {tab === "waiting" && recharges.items.map((recharge) => <RechargeCard key={recharge.id} {...words} recharge={recharge} />)}
