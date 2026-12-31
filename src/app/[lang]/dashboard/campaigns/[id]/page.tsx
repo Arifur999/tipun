@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cancelCampaignAction, moveCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
+import { CallResults } from "@/components/modules/Campaign/CallResults";
 import { ExcelButton } from "@/components/modules/Campaign/ExcelButton";
 import { KeepLooking } from "@/components/modules/Campaign/KeepLooking";
+import { isOnlyCalling, secondsUntilNews } from "@/components/modules/Campaign/progress";
 import { Results } from "@/components/modules/Campaign/Results";
 import { SmsTable } from "@/components/modules/Campaign/SmsTable";
 import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
@@ -31,16 +33,17 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
   const me = await requireMe();
   const [{ lang, t }, { id }, { tab, page }] = await Promise.all([getCopy(campaignsCopy), params, searchParams]);
   const campaign = await orNotFound(campaignService.get(id));
-  const { state, startAt, settledAt } = campaign;
+  const { state, startAt, settledAt, call } = campaign;
   const copyHref = localHref(lang, `/dashboard/campaigns/new?from=${campaign.id}`);
   if (state === "DRAFT") redirect(copyHref);
 
   const isOver = state === "FINISHED" || state === "CANCELLED";
   const isPaused = state === "PAUSED";
+  const status = campaign.waitsFor ?? (isOnlyCalling(campaign) ? "CALLS" : state);
   const time = state === "NEXT" ? startAt : settledAt;
   return (
     <div className="stack gap-5">
-      {state === "LIVE" && !campaign.waitsFor && <KeepLooking />}
+      {state === "LIVE" && !campaign.waitsFor && <KeepLooking seconds={secondsUntilNews(campaign)} />}
       {!isOver && <StoppedNotice me={me} />}
       <div className="row justify-between gap-4">
         <div className="min-w-0">
@@ -48,7 +51,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
           <p role="status" className="text-muted">
             {campaign.refusedFor
               ? t.refused.replace("{reason}", () => campaign.refusedFor ?? "")
-              : t.status[campaign.waitsFor ?? state].replace("{time}", time ? formatDateTime(lang, time) : "")}
+              : t.status[status].replace("{time}", time ? formatDateTime(lang, time) : "")}
           </p>
         </div>
         <div className="row gap-2.5">
@@ -65,7 +68,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
           )}
           {isOver ? (
             <>
-              <ExcelButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} name={campaign.name} />
+              <ExcelButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} hasCalls={call !== null} name={campaign.name} />
               <Link href={copyHref} className="btn btn-black" prefetch={false}>
                 {t.again}
               </Link>
@@ -83,11 +86,12 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
         </div>
       </div>
       <Results lang={lang} t={t} campaign={campaign} />
+      {call && <CallResults lang={lang} t={t.calls} call={call} calls={campaign.calls} nextCallAt={campaign.nextCallAt} />}
       <section className="card stack min-w-0 gap-2">
         <h2 className="t2">{t.smsText}</h2>
         <p className="well break-words whitespace-pre-wrap">{campaign.text}</p>
       </section>
-      <SmsTable id={campaign.id} hasLink={campaign.hasLink} tab={readTab(RESULT_TABS, tab)} page={readPage(page)} />
+      <SmsTable campaign={campaign} tab={readTab(RESULT_TABS, tab)} page={readPage(page)} />
     </div>
   );
 }

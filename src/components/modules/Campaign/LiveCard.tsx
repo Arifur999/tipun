@@ -8,6 +8,7 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import { campaignService } from "@/services/campaign.services";
 import { KeepLooking } from "./KeepLooking";
+import { secondsUntilNews } from "./progress";
 
 /** The campaign that is running right now. Nothing at all when there is none. */
 export async function LiveCard() {
@@ -18,12 +19,14 @@ export async function LiveCard() {
   const isPaused = campaign.state === "PAUSED";
   const count = (value: number) => formatNumber(lang, value);
   const facts = [
-    campaign.hasLink ? { name: t.live.confirmed, value: count(campaign.replies.CONFIRMED) } : { name: t.live.sent, value: count(campaign.counts.SENT) },
+    campaign.hasLink || campaign.call
+      ? { name: t.live.confirmed, value: count(campaign.replies.CONFIRMED) }
+      : { name: t.live.sent, value: count(campaign.counts.SENT) },
     { name: t.live.spent, value: formatMoney(lang, campaign.spentSoFar) },
   ];
   return (
     <section className="card ink on-dark row gap-x-10 gap-y-5 md:p-7">
-      {campaign.state === "LIVE" && !campaign.waitsFor && <KeepLooking />}
+      {campaign.state === "LIVE" && !campaign.waitsFor && <KeepLooking seconds={secondsUntilNews(campaign)} />}
       <div className="stack min-w-0 flex-[2_1_300px] items-start gap-1.5">
         <span className="chip">{t.states[campaign.state]}</span>
         <h2 className="t2 max-w-full text-[26px] break-words">{campaign.name}</h2>
