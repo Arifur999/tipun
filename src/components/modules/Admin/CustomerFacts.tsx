@@ -1,0 +1,31 @@
+import { Facts } from "@/components/shared/Facts";
+import { adminCopy } from "@/copy/admin";
+import { getCopy } from "@/lib/copy";
+import { formatDateTime, formatMoney, formatNumber } from "@/lib/format";
+import type { CustomerDetail } from "@/types/admin.types";
+
+export async function CustomerFacts({ customer }: { customer: CustomerDetail }) {
+  const { lang, t: copy } = await getCopy(adminCopy);
+  const t = copy.customers;
+  const { owner, stoppedAt, smsPrice, hasOwnPrice } = customer;
+  const price = formatMoney(lang, smsPrice);
+  return (
+    <section className="card min-w-0 flex-[5_1_340px] md:p-7">
+      <h2 className="t2 mb-3">{t.details}</h2>
+      <Facts
+        rows={[
+          { name: t.balance, value: <strong className="num text-xl">{formatMoney(lang, customer.balance)}</strong> },
+          { name: t.month, value: formatMoney(lang, customer.spentThisMonth) },
+          { name: t.price, value: hasOwnPrice ? t.ownPrice.replace("{price}", price) : price },
+          { name: t.level, value: t.levels[customer.level] },
+          { name: t.liveKeys, value: formatNumber(lang, customer.liveKeys) },
+          ...(stoppedAt ? [{ name: t.stoppedOwn, value: t.stoppedSince.replace("{date}", formatDateTime(lang, stoppedAt)) }] : []),
+          { name: t.owner, value: owner.name },
+          { name: t.phone, value: owner.phone },
+          { name: t.email, value: owner.emailVerified ? owner.email : [owner.email, t.notConfirmed].filter(Boolean).join(", ") },
+          { name: t.login, value: owner.appOn ? t.withApp : t.withSms },
+        ]}
+      />
+    </section>
+  );
+}
