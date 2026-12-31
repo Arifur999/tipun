@@ -15,5 +15,8 @@ export function measureSms(text: string) {
 /** True when people can answer through a link in the text. */
 export const hasLink = (text: string) => /\{(link|লিংক)\}/.test(text);
 
+/** True when it holds a name or a link of its own for each person. */
+export const hasPlace = (text: string) => /\{(name|নাম|link|লিংক)\}/.test(text);
+
 /** The text with a sample name and link in it, to see how long it gets. */
 export const fillSample = (text: string, name: string, link: string) => text.replace(/\{(name|নাম)\}/g, () => name).replace(/\{(link|লিংক)\}/g, () => link);
