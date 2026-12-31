@@ -1,3 +1,5 @@
+import type { AccountLevel } from "./kyc.types";
+
 export type BusinessKind = "OWN_BUSINESS" | "SOFTWARE_COMPANY";
 
 export interface LoginStep {
@@ -17,5 +19,5 @@ export interface Me {
   phone: string;
   role: "CUSTOMER" | "SUPER_ADMIN";
   language: "bn" | "en";
-  business: { id: string; name: string; kind: BusinessKind; role: "OWNER" | "STAFF" } | null;
+  business: { id: string; name: string; kind: BusinessKind; level: AccountLevel; role: "OWNER" | "STAFF" } | null;
 }
