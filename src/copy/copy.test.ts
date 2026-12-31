@@ -6,6 +6,7 @@ import { contactsCopy } from "./contacts";
 import { docsCopy } from "./docs";
 import { errorsCopy } from "./errors";
 import { homeCopy } from "./home";
+import { kycCopy } from "./kyc";
 import { panelCopy } from "./panel";
 import { pricingCopy } from "./pricing";
 import { replyCopy } from "./reply";
@@ -31,6 +32,7 @@ describe("copy", () => {
       campaignsCopy,
       replyCopy,
       apiKeysCopy,
+      kycCopy,
     }),
   )("%s says the same things in both languages", (_name, copy) => {
     expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
