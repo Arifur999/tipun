@@ -10,6 +10,7 @@ export async function LookNow({ waiting }: { waiting: Today["waiting"] }) {
   const { lang, t } = await getCopy(adminCopy);
   const oldest = waiting.oldestKyc && t.today.kycText.replace("{date}", formatDateTime(lang, waiting.oldestKyc));
   const rows = [
+    { count: waiting.watched, title: t.today.watched, text: t.today.watchedText, href: "/admin/watch" },
     { count: waiting.kyc, title: t.today.kyc, text: oldest, href: "/admin/kyc" },
     { count: waiting.campaigns, title: t.today.campaigns, text: t.today.campaignsText, href: "/admin/campaigns" },
     { count: waiting.voices, title: t.today.voices, text: t.today.voicesText, href: "/admin/voices" },
