@@ -4,11 +4,11 @@ import { LoginFlow } from "@/components/modules/Auth/LoginFlow";
 import { authCopy } from "@/copy/auth";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
-import { pageAddresses } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getCopy(authCopy);
-  return { title: t.login.pageTitle, description: t.login.pageText, alternates: pageAddresses(lang, "/login") };
+  return pageMeta(lang, "/login", t.login.pageTitle, t.login.pageText);
 }
 
 export default async function LoginPage() {

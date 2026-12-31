@@ -4,11 +4,11 @@ import { RateTable } from "@/components/modules/Pricing/RateTable";
 import { WhoItIsFor } from "@/components/modules/Pricing/WhoItIsFor";
 import { pricingCopy } from "@/copy/pricing";
 import { getCopy } from "@/lib/copy";
-import { pageAddresses } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getCopy(pricingCopy);
-  return { title: t.pageTitle, description: t.text, alternates: pageAddresses(lang, "/pricing") };
+  return pageMeta(lang, "/pricing", t.pageTitle, t.text);
 }
 
 export default async function PricingPage() {

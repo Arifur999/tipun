@@ -4,11 +4,11 @@ import { SignupFlow } from "@/components/modules/Auth/SignupFlow";
 import { authCopy } from "@/copy/auth";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
-import { pageAddresses } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getCopy(authCopy);
-  return { title: t.signup.pageTitle, description: t.signup.pageText, alternates: pageAddresses(lang, "/signup") };
+  return pageMeta(lang, "/signup", t.signup.pageTitle, t.signup.pageText);
 }
 
 export default async function SignupPage() {

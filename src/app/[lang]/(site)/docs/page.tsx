@@ -6,11 +6,11 @@ import { CodeText } from "@/components/shared/CodeText";
 import { docsCopy } from "@/copy/docs";
 import { docsSamples } from "@/data/codeSamples";
 import { getCopy } from "@/lib/copy";
-import { pageAddresses } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getCopy(docsCopy);
-  return { title: t.pageTitle, description: t.description, alternates: pageAddresses(lang, "/docs") };
+  return pageMeta(lang, "/docs", t.pageTitle, t.description);
 }
 
 export default async function DocsPage() {
