@@ -1,0 +1,21 @@
+import { describe, expect, it } from "vitest";
+import { docsCopy } from "./docs";
+import { homeCopy } from "./home";
+import { pricingCopy } from "./pricing";
+import { siteCopy } from "./site";
+
+/** Where every text sits, with list items numbered, so a sentence missing in one language shows up. */
+const paths = (value: unknown, at = ""): string[] =>
+  typeof value === "object" && value !== null ? Object.entries(value).flatMap(([key, child]) => paths(child, `${at}.${key}`)) : [at];
+
+describe("copy", () => {
+  it.each(Object.entries({ siteCopy, homeCopy, pricingCopy, docsCopy }))("%s says the same things in both languages", (_name, copy) => {
+    expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
+  });
+
+  it("works out the sample campaign from the real rates", () => {
+    const end = homeCopy.en.followUp.steps.at(-1);
+    expect(end?.title).toBe("378 confirmed, cost ৳328.40");
+    expect(end?.note).toContain("৳500 ");
+  });
+});

@@ -1,4 +1,13 @@
-import { defineCopy } from "@/lib/i18n";
+import { RATES } from "@/data/rates";
+import { formatRate, formatTaka } from "@/lib/format";
+import { defineCopy, type Lang } from "@/lib/i18n";
+
+/** The sample campaign: 500 orders, 290 calls, 214 of them answered for up to a minute. */
+const SAMPLE = { orders: 500, answered: 214 };
+const sampleCost = (lang: Lang) => formatRate(lang, SAMPLE.orders * RATES.sms.everyone + SAMPLE.answered * RATES.callMinute.everyone);
+/** What it would cost if nobody replied and everybody took the call. */
+const sampleLimit = (lang: Lang) => formatTaka(lang, SAMPLE.orders * (RATES.sms.everyone + RATES.callMinute.everyone));
+const callRate = (lang: Lang) => formatRate(lang, RATES.callMinute.everyone);
 
 interface Step {
   when: string;
@@ -114,8 +123,8 @@ export const homeCopy = defineCopy<HomeCopy>({
         { when: "তারপর", title: "বাকি ২৯০ জনকে কল", note: "১ চাপলে কনফার্ম, ২ চাপলে বাতিল, ৩ চাপলে আপনার সাথে কথা", percent: 58 },
         {
           when: "দিন শেষে",
-          title: "৩৭৮ জন কনফার্ম, খরচ ৳৩২৮.৪০",
-          note: "শুরুর আগেই দেখিয়েছিল সর্বোচ্চ ৳৫০০। যা বাঁচল, ব্যালেন্সে ফেরত।",
+          title: `৩৭৮ জন কনফার্ম, খরচ ${sampleCost("bn")}`,
+          note: `শুরুর আগেই দেখিয়েছিল সর্বোচ্চ ${sampleLimit("bn")}। যা বাঁচল, ব্যালেন্সে ফেরত।`,
           percent: 75.6,
         },
       ],
@@ -145,7 +154,7 @@ export const homeCopy = defineCopy<HomeCopy>({
     rates: {
       title: "চিঠির মতোই, যতটা পাঠাবেন ততটার দাম",
       button: "নিজের খরচ হিসাব করুন",
-      sms: { name: "SMS ও OTP", unit: "প্রতি SMS" },
+      sms: { name: "SMS ও OTP", unit: "প্রতি SMS, বাংলায় ৭০ অক্ষর পর্যন্ত" },
       call: { name: "ভয়েস কল", unit: "প্রতি মিনিট, না ধরলে ৳০" },
       brand: { name: "নিজের নামে SMS", unit: "প্রতি SMS, কাগজ যাচাইয়ের পর" },
     },
@@ -172,7 +181,7 @@ export const homeCopy = defineCopy<HomeCopy>({
           ask: "আমার দোকানের নামে SMS যাবে?",
           answer: "যাবে। ট্রেড লাইসেন্স আর অনুমতিপত্র যাচাইয়ের পর নামটা অনুমোদন হলে নম্বরের বদলে আপনার নাম দেখাবে।",
         },
-        { ask: "কেউ কল না ধরলে টাকা কাটে?", answer: "না। ধরলে প্রতি মিনিট ৳০.৬০ কাটে।" },
+        { ask: "কেউ কল না ধরলে টাকা কাটে?", answer: `না। ধরলে প্রতি মিনিট ${callRate("bn")} কাটে।` },
         {
           ask: "NID কেন দিতে হয়?",
           answer: "যাতে আমাদের লাইন দিয়ে কেউ প্রতারণার SMS পাঠাতে না পারে। রিচার্জের আগে একবার যাচাই হয়, কাগজ এনক্রিপ্ট করা থাকে।",
@@ -244,8 +253,8 @@ export const homeCopy = defineCopy<HomeCopy>({
         { when: "After that", title: "The other 290 get a call", note: "1 to confirm, 2 to cancel, 3 to talk to you", percent: 58 },
         {
           when: "End of day",
-          title: "378 confirmed, cost ৳328.40",
-          note: "It showed a maximum of ৳500 before the start. What was left went back to the balance.",
+          title: `378 confirmed, cost ${sampleCost("en")}`,
+          note: `It showed a maximum of ${sampleLimit("en")} before the start. What was left went back to the balance.`,
           percent: 75.6,
         },
       ],
@@ -279,7 +288,7 @@ export const homeCopy = defineCopy<HomeCopy>({
     rates: {
       title: "Like post, you pay for what you send",
       button: "Work out your cost",
-      sms: { name: "SMS and OTP", unit: "per SMS" },
+      sms: { name: "SMS and OTP", unit: "per SMS, up to 160 English characters" },
       call: { name: "Voice call", unit: "per minute, ৳0 if not answered" },
       brand: { name: "SMS in your name", unit: "per SMS, after your papers are checked" },
     },
@@ -306,7 +315,7 @@ export const homeCopy = defineCopy<HomeCopy>({
           ask: "Can SMS go out in my shop's name?",
           answer: "Yes. We check your trade license and authorization letter. Once the name is approved, people see your name instead of a number.",
         },
-        { ask: "Do I pay if nobody answers the call?", answer: "No. An answered call costs ৳0.60 per minute." },
+        { ask: "Do I pay if nobody answers the call?", answer: `No. An answered call costs ${callRate("en")} per minute.` },
         {
           ask: "Why do you need my NID?",
           answer: "So that nobody can send scam SMS through our line. We check it once, before your first recharge, and keep the papers encrypted.",

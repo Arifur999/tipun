@@ -1,3 +1,4 @@
+import { RATES } from "@/data/rates";
 import type { Lang } from "@/lib/i18n";
 
 const HOST = "https://api.yourdomain.com/v1";
@@ -13,7 +14,7 @@ function curl(path: string, body: string, extraHeader?: string) {
 export const homeSamples = (lang: Lang) => ({
   sms: {
     request: curl("sms", `{\n    "to": "017XXXXXXXX",\n    "text": "${PARCEL[lang]}"\n  }`),
-    reply: '{ "id": "sms_81f2", "status": "queued", "cost": 0.40 }',
+    reply: `{ "id": "sms_81f2", "status": "queued", "cost": ${RATES.sms.everyone.toFixed(2)} }`,
   },
   otp: {
     request: curl("otp", '{\n    "to": "017XXXXXXXX",\n    "length": 6,\n    "fallback": "call"\n  }'),
@@ -21,7 +22,7 @@ export const homeSamples = (lang: Lang) => ({
   },
   call: {
     request: curl("calls", '{\n    "to": "017XXXXXXXX",\n    "voice": "order-confirm",\n    "keys": { "1": "confirm", "2": "cancel" }\n  }'),
-    reply: '{ "id": "call_7be1", "status": "queued", "max_cost": 0.60 }',
+    reply: `{ "id": "call_7be1", "status": "queued", "max_cost": ${RATES.callMinute.everyone.toFixed(2)} }`,
   },
 });
 
