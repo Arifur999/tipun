@@ -33,9 +33,28 @@ export const formatDate = (lang: Lang, time: string) =>
 export const formatMonth = (lang: Lang, time: string) =>
   new Date(time).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", month: "long", year: "numeric" });
 
+/** Bangla has no AM and PM. It names the part of the day, from this hour on. */
+const DAY_PARTS: [from: number, name: string][] = [
+  [20, "রাত"],
+  [18, "সন্ধ্যা"],
+  [15, "বিকেল"],
+  [12, "দুপুর"],
+  [6, "সকাল"],
+  [4, "ভোর"],
+  [0, "রাত"],
+];
+
+/** The time in Bangladesh: রাত ৯:০৫ or 9:05 PM. */
+export function formatTime(lang: Lang, time: string) {
+  const text = new Date(time).toLocaleTimeString(LOCALE[lang], { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" });
+  if (lang === "en") return text;
+  const hour = Number(new Date(time).toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit" }));
+  const part = DAY_PARTS.find(([from]) => hour >= from)?.[1] ?? "";
+  return `${part} ${text.replace(/[^০-৯:]/g, "")}`;
+}
+
 /** A day with the time. */
-export const formatDateTime = (lang: Lang, time: string) =>
-  `${formatDate(lang, time)}, ${new Date(time).toLocaleTimeString(LOCALE[lang], { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" })}`;
+export const formatDateTime = (lang: Lang, time: string) => `${formatDate(lang, time)}, ${formatTime(lang, time)}`;
 
 /** The day of the week, short: বুধ or Wed. */
 export const formatWeekday = (lang: Lang, day: string) => new Date(day).toLocaleDateString(LOCALE[lang], { timeZone: "Asia/Dhaka", weekday: "short" });

@@ -9,6 +9,7 @@ import {
   formatRate,
   formatShortTaka,
   formatTaka,
+  formatTime,
   formatWeekday,
 } from "./format";
 
@@ -48,6 +49,20 @@ describe("format", () => {
     expect(formatDate("en", "2026-12-30T19:00:00.000Z")).toBe("31 December 2026");
     expect(formatDate("bn", "2026-12-30T19:00:00.000Z")).toContain("৩১");
     expect(formatDateTime("en", "2026-12-30T19:05:00.000Z")).toMatch(/^31 December 2026, 1:05.AM$/);
+  });
+
+  it("names the part of the day in Bangla", () => {
+    const at = (hour: number) => new Date(Date.UTC(2026, 11, 31, hour - 6, 5)).toISOString();
+    expect([0, 5, 9, 12, 16, 18, 21].map((hour) => formatTime("bn", at(hour)))).toEqual([
+      "রাত ১২:০৫",
+      "ভোর ৫:০৫",
+      "সকাল ৯:০৫",
+      "দুপুর ১২:০৫",
+      "বিকেল ৪:০৫",
+      "সন্ধ্যা ৬:০৫",
+      "রাত ৯:০৫",
+    ]);
+    expect(formatDateTime("bn", at(21))).toMatch(/^৩১ ডিসেম্বর, ২০২৬, রাত ৯:০৫$|^৩১ ডিসেম্বর ২০২৬, রাত ৯:০৫$/);
   });
 
   it("names the month in Bangladesh", () => {
