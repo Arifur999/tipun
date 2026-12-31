@@ -40,6 +40,15 @@ export default async function AreasPage({ searchParams }: PageProps<"/[lang]/das
       </div>
       <KycNotice me={me} />
       <WarningNotice me={me} />
+      {/* On a phone the orders are far below the form */}
+      {orders.items.some(({ status }) => status === "PRICED") && (
+        <p className="card row justify-between gap-3 border-2 border-text">
+          <strong className="font-semibold">{t.answer}</strong>
+          <a href="#orders" className="btn btn-black">
+            {t.see}
+          </a>
+        </p>
+      )}
       <div className="row items-start gap-5">
         {me.business?.level !== "STARTER" && (
           <AreaForm

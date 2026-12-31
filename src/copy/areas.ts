@@ -44,6 +44,8 @@ export const areasCopy = defineCopy({
       submit: "দাম জানতে চাই",
       sent: "পৌঁছেছে। দাম জানালে আপনার মোবাইলে SMS যাবে।",
     },
+    answer: "আপনার অর্ডারের দাম এসেছে।",
+    see: "দাম দেখুন",
     list: "আপনার অর্ডার",
     none: "এখনো কোনো অর্ডার নেই।",
     states: {
@@ -122,6 +124,8 @@ export const areasCopy = defineCopy({
       submit: "Ask for the price",
       sent: "We have it. You get an SMS when the price is there.",
     },
+    answer: "There is a price for your order.",
+    see: "See the price",
     list: "Your orders",
     none: "No orders yet.",
     states: {
