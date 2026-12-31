@@ -41,7 +41,8 @@ type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 async function problemIn(res: Response, call: string) {
   const json = (await res.json().catch(() => null)) as ApiResponse<never> | null;
   const code = isErrorCode(json?.code) ? json.code : "SOMETHING_WRONG";
-  if (code === "SOMETHING_WRONG" || res.status >= 500) logger.error(`${call} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
+  const isOutage = res.status >= 500 && code !== "SENDING_PAUSED";
+  if (code === "SOMETHING_WRONG" || isOutage) logger.error(`${call} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
   return new ApiError(code, {
     retryAfter: Number(res.headers.get("retry-after")) || undefined,
     fields: json?.errorSource?.map((source) => source.path),
