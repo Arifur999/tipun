@@ -5,7 +5,6 @@ import { startRechargeAction } from "@/app/[lang]/dashboard/recharge/_action";
 import { Field } from "@/components/shared/Field";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { WalletCopy } from "@/copy/wallet";
-import { RATES } from "@/data/rates";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import { formatMoney, formatNumber, formatTaka } from "@/lib/format";
@@ -26,8 +25,8 @@ export function RechargeForm({ lang, t, errors, wallet }: { lang: Lang; t: Walle
   const fits = amount >= wallet.minRecharge && amount <= wallet.maxRecharge;
   const limits = t.limits.replace("{min}", formatTaka(lang, wallet.minRecharge)).replace("{max}", formatTaka(lang, wallet.maxRecharge));
   const buys = [
-    { name: t.onlySms, value: t.smsCount.replace("{count}", formatNumber(lang, Math.floor(amount / RATES.sms.everyone))) },
-    { name: t.onlyCalls, value: t.minutes.replace("{count}", formatNumber(lang, Math.floor(amount / RATES.callMinute.everyone))) },
+    { name: t.onlySms, value: t.smsCount.replace("{count}", formatNumber(lang, Math.floor(amount / Number(wallet.prices.sms)))) },
+    { name: t.onlyCalls, value: t.minutes.replace("{count}", formatNumber(lang, Math.floor(amount / Number(wallet.prices.callMinute)))) },
     { name: t.after, value: formatMoney(lang, (Number(wallet.balance) + amount).toFixed(2)) },
   ];
 

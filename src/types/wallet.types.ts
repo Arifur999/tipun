@@ -6,6 +6,8 @@ export type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "REFUND" | "ADJUSTME
 /** Amounts arrive as text with both paisa digits, such as "1000.00". */
 export interface Wallet {
   balance: string;
+  /** What one SMS and one minute of calling cost */
+  prices: { sms: string; callMinute: string };
   minRecharge: number;
   maxRecharge: number;
   methods: PaymentMethod[];
