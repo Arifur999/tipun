@@ -10,13 +10,15 @@ interface PagerProps {
   totalPage: number;
   /** The search or tab that is open, so the next page keeps it */
   query?: Record<string, string>;
+  /** The id of the list, when it is not at the top of the page */
+  at?: string;
 }
 
 /** The other pages of a list. Nothing at all when one page holds everything. */
-export async function Pager({ path, page, totalPage, query }: PagerProps) {
+export async function Pager({ path, page, totalPage, query, at }: PagerProps) {
   const { lang, t } = await getCopy(siteCopy);
   if (totalPage <= 1 && page === 1) return null;
-  const href = (to: number) => `${localHref(lang, path)}?${new URLSearchParams({ ...query, page: String(to) })}`;
+  const href = (to: number) => `${localHref(lang, path)}?${new URLSearchParams({ ...query, page: String(to) })}${at ? `#${at}` : ""}`;
   return (
     <nav aria-label={t.pager.label} className="row justify-between gap-3 border-t border-line pt-4">
       <span className="text-muted">{t.pager.where.replace("{page}", formatNumber(lang, page)).replace("{total}", formatNumber(lang, totalPage))}</span>
