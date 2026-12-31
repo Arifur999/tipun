@@ -41,6 +41,8 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - The API is told the visitor's address from the last part of `x-forwarded-for`, so the site must run behind a proxy that sets it (Vercel does).
 - Tables in the panel go through `DataTable`, which turns rows into short lists on a phone. A new panel page needs its own `loading.tsx`, and `requireMe()` first.
 - Uploaded files are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
+- A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
+- Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
