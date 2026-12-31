@@ -27,6 +27,7 @@ export const siteCopy = defineCopy({
     errorText: "একটু পরে আবার চেষ্টা করুন।",
     retry: "আবার চেষ্টা করুন",
     backHome: "শুরুতে ফিরুন",
+    pager: { label: "তালিকার পাতা", where: "পাতা {page} / {total}", newer: "নতুনগুলো", older: "আগেরগুলো" },
   },
   en: {
     title: "Tipun: SMS, calls and OTP",
@@ -54,6 +55,7 @@ export const siteCopy = defineCopy({
     errorText: "Please try again in a moment.",
     retry: "Try again",
     backHome: "Back to home",
+    pager: { label: "Pages of the list", where: "Page {page} of {total}", newer: "Newer", older: "Older" },
   },
 });
 
