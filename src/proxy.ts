@@ -20,6 +20,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next's own files, the pictures and anything else with a file ending
-  matcher: ["/((?!_next/|api/|.*\\..*).*)"],
+  // Everything except the files we really have, so no made-up address can go around this function
+  matcher: ["/((?!_next/|images/|icon\\.svg$|robots\\.txt$|sitemap\\.xml$).*)"],
 };
