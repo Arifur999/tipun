@@ -120,7 +120,7 @@ export const homeCopy = defineCopy<HomeCopy>({
       steps: [
         { when: "সকাল ১০টা", title: "৫০০ জনকে SMS গেল", note: "লিংকে চাপলেই অর্ডার কনফার্ম", percent: 100 },
         { when: "দুপুর ১২টা", title: "২১০ জন কনফার্ম করেছেন", note: "তাঁদের আর ফোন করা হবে না", percent: 42 },
-        { when: "তারপর", title: "বাকি ২৯০ জনকে কল", note: "১ চাপলে কনফার্ম, ২ চাপলে বাতিল, ৩ চাপলে আপনার সাথে কথা", percent: 58 },
+        { when: "তারপর", title: "বাকি ২৯০ জনকে কল", note: "১ চাপলে কনফার্ম, ২ চাপলে বাতিল, ৩ চাপলে আপনার ফোন চান", percent: 58 },
         {
           when: "দিন শেষে",
           title: `৩৭৮ জন কনফার্ম, খরচ ${sampleCost("bn")}`,
@@ -181,12 +181,12 @@ export const homeCopy = defineCopy<HomeCopy>({
           ask: "আমার দোকানের নামে SMS যাবে?",
           answer: "যাবে। ট্রেড লাইসেন্স আর অনুমতিপত্র যাচাইয়ের পর নামটা অনুমোদন হলে নম্বরের বদলে আপনার নাম দেখাবে।",
         },
-        { ask: "কেউ কল না ধরলে টাকা কাটে?", answer: `না। ধরলে প্রতি মিনিট ${callRate("bn")} কাটে।` },
+        { ask: "কেউ কল না ধরলে টাকা কাটে?", answer: `না। ধরলে ${callRate("bn")} কাটে। একটা কল সর্বোচ্চ ১ মিনিট চলে।` },
         {
           ask: "NID কেন দিতে হয়?",
           answer: "যাতে আমাদের লাইন দিয়ে কেউ প্রতারণার SMS পাঠাতে না পারে। রিচার্জের আগে একবার যাচাই হয়, কাগজ এনক্রিপ্ট করা থাকে।",
         },
-        { ask: "রাতেও কি SMS যাবে?", answer: "অফার বা ক্যাম্পেইনের SMS যায় সকাল ৯টা থেকে রাত ৯টা। OTP সব সময় যায়।" },
+        { ask: "রাতেও কি SMS বা কল যাবে?", answer: "ক্যাম্পেইনের SMS আর কল যায় সকাল ৯টা থেকে রাত ৯টা। OTP সব সময় যায়।" },
         { ask: "API key চুরি হলে কী হবে?", answer: "এক চাপে key বন্ধ করবেন। key অন্য সার্ভার থেকে চলে না, আর দিনের সীমার বেশি খরচও হয় না।" },
       ],
     },
@@ -250,7 +250,7 @@ export const homeCopy = defineCopy<HomeCopy>({
       steps: [
         { when: "10:00 AM", title: "SMS sent to 500 people", note: "One tap on the link confirms the order", percent: 100 },
         { when: "12:00 PM", title: "210 people confirmed", note: "They will not get a call", percent: 42 },
-        { when: "After that", title: "The other 290 get a call", note: "1 to confirm, 2 to cancel, 3 to talk to you", percent: 58 },
+        { when: "After that", title: "The other 290 get a call", note: "1 to confirm, 2 to cancel, 3 to ask for your call", percent: 58 },
         {
           when: "End of day",
           title: `378 confirmed, cost ${sampleCost("en")}`,
@@ -315,12 +315,12 @@ export const homeCopy = defineCopy<HomeCopy>({
           ask: "Can SMS go out in my shop's name?",
           answer: "Yes. We check your trade license and authorization letter. Once the name is approved, people see your name instead of a number.",
         },
-        { ask: "Do I pay if nobody answers the call?", answer: `No. An answered call costs ${callRate("en")} per minute.` },
+        { ask: "Do I pay if nobody answers the call?", answer: `No. An answered call costs ${callRate("en")} and lasts 1 minute at most.` },
         {
           ask: "Why do you need my NID?",
           answer: "So that nobody can send scam SMS through our line. We check it once, before your first recharge, and keep the papers encrypted.",
         },
-        { ask: "Does SMS go out at night?", answer: "Offer and campaign SMS go out from 9 AM to 9 PM. OTP goes out any time." },
+        { ask: "Does anything go out at night?", answer: "The SMS and calls of a campaign go out from 9 AM to 9 PM. OTP goes out any time." },
         {
           ask: "What if my API key is stolen?",
           answer: "You turn the key off with one press. A key does not work from another server, and it cannot spend more than the daily limit.",
