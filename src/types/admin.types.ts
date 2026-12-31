@@ -71,6 +71,8 @@ export interface CampaignToRead {
   people: number;
   held: string;
   doubts: Rule[];
+  /** The recording that people who do not answer hear in a call, or null when nobody is called */
+  call: { name: string; after: number } | null;
   startAt: string | null;
   since: string;
 }
@@ -79,6 +81,9 @@ export interface RuleSwitch {
   rule: Rule;
   on: boolean;
 }
+
+export const VOICE_TABS = ["waiting", "approved"] as const;
+export type VoiceTab = (typeof VOICE_TABS)[number];
 
 export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended"] as const;
 export type CustomerTab = (typeof CUSTOMER_TABS)[number];

@@ -138,6 +138,8 @@ export const adminCopy = defineCopy({
       held: "আটকে রাখা টাকা",
       opened: "অ্যাকাউন্ট খোলা",
       start: "কখন যাওয়ার কথা",
+      call: "সাড়া না দিলে কল",
+      callAfter: "{hours} ঘণ্টা পরে, {name}",
       now: "ছাড়লেই",
       since: "অপেক্ষায়",
       sms: "SMS-এর লেখা",
@@ -159,8 +161,9 @@ export const adminCopy = defineCopy({
       releaseNote: "ছাড়লে এই লেখার ওয়েবসাইট এই কাস্টমারের জন্য চেনা হয়ে যাবে, পরে আর আটকাবে না। ছোট করা লিংক সব সময় আটকায়।",
     },
     voices: {
+      tabs: { waiting: "শোনা বাকি", approved: "অনুমোদিত" },
       text: "আগে শুনুন, তারপর অনুমোদন দিন। অনুমোদন পেলেই কাস্টমার এটা হাজার মানুষকে শোনাতে পারবেন।",
-      none: "এখন শোনার মতো কিছু নেই।",
+      none: { waiting: "এখন শোনার মতো কিছু নেই।", approved: "এখনো কোনো রেকর্ডিং অনুমোদন পায়নি।" },
       look: "যা খেয়াল করবেন",
       points: [
         "ব্যাংক, bKash, সরকারি অফিস বা অন্য কারও নামে কথা বলছে কি না",
@@ -170,7 +173,7 @@ export const adminCopy = defineCopy({
       name: "নাম",
       length: "কত লম্বা",
       seconds: "{count} সেকেন্ড",
-      since: "অপেক্ষায়",
+      since: "জমা দেওয়া",
       opened: "অ্যাকাউন্ট খোলা",
       play: "শুনুন",
       playFailed: "শোনানো গেল না। আবার চাপুন।",
@@ -180,6 +183,11 @@ export const adminCopy = defineCopy({
         no: "নেওয়া যাবে না",
         reason: "কেন নেওয়া যাবে না",
         reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন।",
+      },
+      takeBack: {
+        no: "অনুমোদন ফিরিয়ে নিন",
+        reason: "কেন ফিরিয়ে নিচ্ছেন",
+        reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন। এটা আর কোনো কলে বাজবে না, বাকি কলের টাকা ফিরে যাবে।",
       },
     },
     rules: {
@@ -449,6 +457,8 @@ export const adminCopy = defineCopy({
       held: "Money set aside",
       opened: "Account opened",
       start: "Planned for",
+      call: "Call without a reply",
+      callAfter: "After {hours} h, {name}",
       now: "As soon as you release it",
       since: "Waiting since",
       sms: "Text of the SMS",
@@ -470,8 +480,9 @@ export const adminCopy = defineCopy({
       releaseNote: "After that, the website in this text counts as known for this customer and is not held again. Shortened links always are.",
     },
     voices: {
+      tabs: { waiting: "To hear", approved: "Approved" },
       text: "Listen first, then approve. After that the customer can play it to thousands of people.",
-      none: "There is nothing to listen to right now.",
+      none: { waiting: "There is nothing to listen to right now.", approved: "No recording is approved yet." },
       look: "What to listen for",
       points: [
         "Does it speak for a bank, bKash, a government office or anybody else?",
@@ -481,7 +492,7 @@ export const adminCopy = defineCopy({
       name: "Name",
       length: "Length",
       seconds: "{count} seconds",
-      since: "Waiting since",
+      since: "Handed in",
       opened: "Account opened",
       play: "Listen",
       playFailed: "It could not be played. Press again.",
@@ -491,6 +502,11 @@ export const adminCopy = defineCopy({
         no: "Refuse",
         reason: "Why it is refused",
         reasonHint: "The customer gets exactly this text by SMS.",
+      },
+      takeBack: {
+        no: "Take the approval back",
+        reason: "Why you take it back",
+        reasonHint: "The customer gets exactly this text by SMS. No call plays it any more, and the money for calls that still wait goes back.",
       },
     },
     rules: {
