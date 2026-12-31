@@ -14,6 +14,8 @@ const PATHS = {
   shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
   send: <path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z" />,
   tag: <path d="M3.5 11V3.5H11l9.5 9.5-7.5 7.5zM7.5 7.5h.01" />,
+  eye: <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />,
+  list: <path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;
