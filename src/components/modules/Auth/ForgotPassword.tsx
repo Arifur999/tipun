@@ -8,7 +8,7 @@ import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
 import { AuthForm } from "./AuthForm";
-import { Field } from "./Field";
+import { Field } from "@/components/shared/Field";
 
 export function ForgotPassword({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
   const t = copy.forgot;

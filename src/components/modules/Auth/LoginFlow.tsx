@@ -10,7 +10,7 @@ import { localHref, type Lang } from "@/lib/i18n";
 import { leaveTo } from "@/lib/leaveTo";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
-import { Field } from "./Field";
+import { Field } from "@/components/shared/Field";
 import { PasswordField } from "./PasswordField";
 
 export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {

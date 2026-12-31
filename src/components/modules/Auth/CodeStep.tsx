@@ -8,7 +8,7 @@ import { toEnglishDigits } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import type { ActionResult } from "@/types/api.types";
 import { AuthForm } from "./AuthForm";
-import { Field } from "./Field";
+import { Field } from "@/components/shared/Field";
 
 interface CodeStepProps {
   lang: Lang;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps, type ReactNode } from "react";
-import { Field } from "./Field";
+import { Field } from "@/components/shared/Field";
 
 interface PasswordFieldProps extends ComponentProps<typeof Field> {
   showLabel: string;

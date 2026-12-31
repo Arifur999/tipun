@@ -11,7 +11,7 @@ import { leaveTo } from "@/lib/leaveTo";
 import type { BusinessKind } from "@/types/auth.types";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
-import { Field } from "./Field";
+import { Field } from "@/components/shared/Field";
 import { PasswordField } from "./PasswordField";
 
 export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
