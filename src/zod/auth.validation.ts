@@ -1,15 +1,11 @@
 import { z } from "@/lib/zod";
-import { toEnglishDigits } from "@/lib/format";
 import { LANGS } from "@/lib/i18n";
+import { phoneSchema } from "./phone";
 
 /** The API checks everything again. These catch a slip before an SMS is spent on it. */
 const PASSWORD_MIN = 12;
 const PASSWORD_MAX = 128;
 
-const phone = z
-  .string()
-  .transform((value) => toEnglishDigits(value).replace(/[\s()-]/g, ""))
-  .pipe(z.string().regex(/^(\+?88)?01[3-9]\d{8}$/));
 const email = z.string().trim().max(254).pipe(z.email());
 const newPassword = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
 const code = z.string().regex(/^\d{6}$/);
@@ -22,7 +18,7 @@ export const signupSchema = z.object({
     .min(2)
     .max(80)
     .regex(/^[^\p{Cc}<>]+$/u),
-  phone,
+  phone: phoneSchema,
   email,
   password: newPassword,
   acceptedTerms: z.literal(true),
