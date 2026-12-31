@@ -1,6 +1,6 @@
 import { toEnglishDigits } from "@/lib/format";
 import { z } from "@/lib/zod";
-import { RULES } from "@/types/admin.types";
+import { LOG_TABS, RULES } from "@/types/admin.types";
 import { KYC_FILES } from "@/types/kyc.types";
 import { password } from "./auth.validation";
 import { senderName } from "./kyc.validation";
@@ -54,6 +54,8 @@ const ownPrice = z
   .transform((text) => text || null)
   .pipe(taka.nullable());
 export const ownPricesSchema = z.object({ id, SMS: ownPrice, BRAND_SMS: ownPrice, CALL_MINUTE: ownPrice, password });
+/** Without a customer it is the log of everyone. */
+export const logSchema = z.object({ tab: z.enum(LOG_TABS), customer: z.union([z.uuid(), z.literal("")]) });
 /** An empty box takes the name away. */
 export const senderSchema = z.object({ id, senderName, password });
 const rate = z.object({ buy: amount(4), sell: taka }).refine(({ buy, sell }) => Number(sell) >= Number(buy), { path: ["sell"] });
@@ -66,6 +68,7 @@ export type DecideInput = z.input<typeof decideSchema>;
 export type AcceptInput = z.input<typeof acceptSchema>;
 export type BalanceInput = z.input<typeof balanceSchema>;
 export type OwnPricesInput = z.input<typeof ownPricesSchema>;
+export type LogInput = z.input<typeof logSchema>;
 export type SenderInput = z.input<typeof senderSchema>;
 export type PricesInput = z.input<typeof pricesSchema>;
 export type RulesInput = z.input<typeof rulesSchema>;

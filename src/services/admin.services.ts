@@ -20,6 +20,7 @@ import type { VoiceToHear } from "@/types/voice.types";
 import type {
   AcceptInput,
   DecideInput,
+  LogInput,
   PricesInput,
   ReasonInput,
   RulesInput,
@@ -75,5 +76,7 @@ export const adminService = {
   prices: () => httpClient.get<Price[]>("/admin/prices"),
   savePrices: (form: PricesInput) => httpClient.put<undefined>("/admin/prices", form),
 
+  /** The newest 5,000. The API writes down that the log was taken along. */
+  logFile: (which: LogInput) => httpClient.get<LogEntry[]>(`/admin/log/file?${new URLSearchParams(which)}`),
   log: (tab: LogTab, customer: string, page: number) => httpClient.getPage<LogEntry>("/admin/log", { tab, customer, page }),
 };

@@ -320,6 +320,8 @@ export const adminCopy = defineCopy({
       unknown: "অচেনা কেউ",
       onlyOne: "শুধু একজন কাস্টমারের লগ দেখছেন।",
       everyone: "সবার লগ",
+      download: "Excel নামান",
+      fileName: "Tipun লগ",
       other: "অন্য কিছু",
       notes: {
         off: "বন্ধ করা: {names}",
@@ -332,6 +334,7 @@ export const adminCopy = defineCopy({
       },
       actions: {
         "price.changed": "নতুন দাম",
+        "log.downloaded": "লগের Excel নামানো",
         "platform.stopped": "সবার পাঠানো বন্ধ",
         "platform.allowed": "সবার পাঠানো আবার চালু",
         "rules.changed": "আটকানোর নিয়ম বদল",
@@ -662,6 +665,8 @@ export const adminCopy = defineCopy({
       unknown: "Someone unknown",
       onlyOne: "You see the log of one customer.",
       everyone: "Everyone's log",
+      download: "Download Excel",
+      fileName: "Tipun log",
       other: "Something else",
       notes: {
         off: "turned off: {names}",
@@ -674,6 +679,7 @@ export const adminCopy = defineCopy({
       },
       actions: {
         "price.changed": "New prices",
+        "log.downloaded": "Log downloaded",
         "platform.stopped": "Everyone's sending stopped",
         "platform.allowed": "Everyone's sending turned on again",
         "rules.changed": "Rules for holding campaigns changed",

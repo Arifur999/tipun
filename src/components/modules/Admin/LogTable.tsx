@@ -10,6 +10,7 @@ import { adminService } from "@/services/admin.services";
 import { LOG_TABS, type LogTab } from "@/types/admin.types";
 import { CustomerLink } from "./CustomerLink";
 import { logText } from "./logText";
+import { logWho } from "./logWho";
 
 const PATH = "/admin/log";
 
@@ -44,7 +45,7 @@ export async function LogTable({ tab, page, customer }: { tab: LogTab; page: num
               <span key="what" className="break-words">
                 {logText(lang, entry)}
               </span>,
-              entry.who ? [entry.who.name, entry.who.role === "SUPER_ADMIN" && copy.area].filter(Boolean).join(", ") : t.unknown,
+              logWho(copy, entry),
               entry.business ? <CustomerLink key="customer" lang={lang} customer={entry.business} /> : "-",
               entry.ip ?? "-",
             ],
