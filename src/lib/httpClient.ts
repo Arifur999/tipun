@@ -1,0 +1,76 @@
+import "server-only";
+import { cookies, headers } from "next/headers";
+import { isErrorCode, type ErrorCode } from "@/copy/errors";
+import { cookiesForApi, lastAddress, readSetCookie } from "@/lib/apiCookies";
+import { getEnv } from "@/lib/env";
+import { logger } from "@/lib/logger";
+import type { ApiResponse } from "@/types/api.types";
+
+/** An API call that did not work, with the reason the page puts into words. */
+export class ApiError extends Error {
+  constructor(
+    readonly code: ErrorCode,
+    readonly details: { retryAfter?: number; fields?: string[] } = {},
+  ) {
+    super(code);
+    this.name = "ApiError";
+  }
+}
+
+/** Tells the API who is on the other side: their login, address and browser. */
+async function visitorHeaders() {
+  const incoming = await headers();
+  return {
+    cookie: cookiesForApi(incoming.get("cookie")),
+    "x-client-ip": lastAddress(incoming.get("x-forwarded-for")),
+    "user-agent": incoming.get("user-agent") ?? "",
+  };
+}
+
+type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+/** Calls the Tipun API from our server and gives back the `data` part of the answer. */
+export async function http<T>(method: Method, path: string, body?: unknown): Promise<T> {
+  const visitor = await visitorHeaders();
+  const { apiUrl, webAppKey } = getEnv();
+  if (!apiUrl || !webAppKey) {
+    logger.error("API_URL or WEB_APP_KEY is not set, see .env.example");
+    throw new ApiError("UNAVAILABLE");
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(`${apiUrl}/api/v1${path}`, {
+      method,
+      headers: { ...visitor, "x-web-key": webAppKey, ...(body !== undefined && { "content-type": "application/json" }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    logger.error(`${method} ${path} got no answer`, error);
+    throw new ApiError("UNAVAILABLE");
+  }
+
+  const json = (await res.json().catch(() => null)) as ApiResponse<T> | null;
+  if (!res.ok || !json?.success) {
+    const known = isErrorCode(json?.code);
+    if (!known || res.status >= 500) logger.error(`${method} ${path} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
+    throw new ApiError(known ? (json?.code as ErrorCode) : "SOMETHING_WRONG", {
+      retryAfter: Number(res.headers.get("retry-after")) || undefined,
+      fields: json?.errorSource?.map((source) => source.path),
+    });
+  }
+
+  const newCookies = res.headers.getSetCookie();
+  if (newCookies.length > 0) {
+    const jar = await cookies();
+    for (const line of newCookies) jar.set(readSetCookie(line));
+  }
+  return json.data as T;
+}
+
+export const httpClient = {
+  get: <T>(path: string) => http<T>("GET", path),
+  post: <T>(path: string, body?: unknown) => http<T>("POST", path, body ?? {}),
+};
