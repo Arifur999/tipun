@@ -59,7 +59,7 @@ export async function PeopleTable({ listId, page, find }: { listId: string; page
           }))}
         />
       )}
-      <Pager path={path} page={people.page} totalPage={people.totalPage} find={find} />
+      <Pager path={path} page={people.page} totalPage={people.totalPage} query={find ? { find } : undefined} />
     </section>
   );
 }
