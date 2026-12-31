@@ -38,7 +38,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
 - **Errors are codes** from the API. Their words are in `src/copy/errors.ts`, and `failureText()` fills in the waiting time.
 - The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()` first, which asks the API. Pages under `/admin` call `requireAdmin()`: a Super Admin without an authenticator app only gets to `/admin/security`.
-- The API is told the visitor's address from the last part of `x-forwarded-for`, so the site must run behind a proxy that sets it (Vercel does).
+- The API is told the visitor's address from the last part of `x-forwarded-for`, but only on Vercel or with `BEHIND_PROXY=1`. Without a proxy that sets it, a visitor could make one up and get around the limits on login.
 - Tables in the panel go through `DataTable`, which turns rows into short lists on a phone. A new panel page needs its own `loading.tsx`, and `requireMe()` first.
 - Uploaded number lists are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
 - Identity papers are the one kind of file that passes our server. `lib/paperFile` draws photos again first, so they are small and carry no location. Never show a paper or a full NID number back to a customer, also not to its owner.
@@ -55,6 +55,8 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - A new API key, webhook secret, app secret or backup code lives only in the state of the component that shows it, through `useUntilLeave`, because Next.js keeps a page that was left. Never in a URL, a cookie, storage or a log.
 - Changes to login, spending or sending go through `PasswordForm`, which asks for the password again. Stopping all sending is the exception: it has to work in a second.
 - The QR code for the authenticator app is drawn on our server (`lib/qrCode`). Never send a secret to an outside QR service.
+- A live API key, the webhook and what we decide about a suspicious account ask for the password too (`AskPassword`, `PasswordForm`). A ban and turning something off never do.
+- A busy button gets `aria-disabled`, never `disabled`, which would take the cursor away. `useSubmit` ignores a second press; anything else a button does has to check `pending` itself.
 - `/docs` says exactly what the API does. When `/v1` changes, change `src/copy/docs.ts` and `src/data/codeSamples.ts` with it.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
