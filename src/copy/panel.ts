@@ -56,7 +56,7 @@ export const panelCopy = defineCopy({
     welcomeText: "Your account is ready.",
     account: "Your account",
     kind: "Type",
-    kinds: { OWN_BUSINESS: "My business", SOFTWARE_COMPANY: "Software company" },
+    kinds: { OWN_BUSINESS: "Own business", SOFTWARE_COMPANY: "Software company" },
     phone: "Mobile",
     email: "Email",
     confirmTitle: "Your email is not confirmed yet",
