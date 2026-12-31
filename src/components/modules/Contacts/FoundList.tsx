@@ -5,6 +5,7 @@ import { saveListAction } from "@/app/[lang]/dashboard/contacts/_action";
 import { Field } from "@/components/shared/Field";
 import type { ContactsCopy } from "@/copy/contacts";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import { formatNumber } from "@/lib/format";
@@ -30,6 +31,7 @@ interface FoundListProps {
 export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: FoundListProps) {
   const [name, setName] = useState(() => cleanName(file.replace(/\.[^.]+$/, ""), MAX_LIST_NAME));
   const { pending, failure, submit } = useSubmit();
+  const form = useFocusProblem(failure);
   const count = (value: number) => formatNumber(lang, value);
   const nameTaken = failure?.code === "ALREADY_EXISTS";
   const lines = found.wrongLines.slice(0, LINES_SHOWN).map(count).join(", ") + (found.wrongLines.length > LINES_SHOWN ? " …" : "");
@@ -41,9 +43,9 @@ export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: F
   };
 
   return (
-    <form onSubmit={save} noValidate className="well stack gap-3 md:p-5">
+    <form ref={form} method="post" onSubmit={save} noValidate className="well stack gap-3 md:p-5">
       <div role="status" className="stack gap-3">
-        <strong className="text-lg break-words">{t.found.replace("{file}", file).replace("{rows}", count(found.rows))}</strong>
+        <strong className="text-lg break-words">{t.found.replace("{rows}", count(found.rows)).replace("{file}", () => file)}</strong>
         <div className="row gap-2">
           <span className="chip chip-ink">{t.good.replace("{count}", count(found.people.length))}</span>
           {found.repeated > 0 && <span className="chip chip-line">{t.repeated.replace("{count}", count(found.repeated))}</span>}
@@ -78,10 +80,10 @@ export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: F
         </p>
       )}
       <div className="row gap-2.5">
-        <button type="submit" className="btn btn-black" disabled={pending}>
+        <button type="submit" className="btn btn-black" aria-disabled={pending}>
           {t.save.replace("{count}", count(found.people.length))}
         </button>
-        <button type="button" className="btn btn-white" disabled={pending} onClick={onCancel}>
+        <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => !pending && onCancel()}>
           {t.cancel}
         </button>
       </div>

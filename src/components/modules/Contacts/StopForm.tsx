@@ -6,6 +6,7 @@ import { stopNumberAction } from "@/app/[lang]/dashboard/contacts/_action";
 import { Field } from "@/components/shared/Field";
 import type { ContactsCopy } from "@/copy/contacts";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
@@ -16,6 +17,7 @@ export function StopForm({ lang, t, errors }: { lang: Lang; t: ContactsCopy; err
   const [phone, setPhone] = useState("");
   const [done, setDone] = useState("");
   const { pending, failure, submit, isWrong } = useSubmit();
+  const form = useFocusProblem(failure);
 
   const stop = (event: FormEvent) => {
     event.preventDefault();
@@ -31,7 +33,7 @@ export function StopForm({ lang, t, errors }: { lang: Lang; t: ContactsCopy; err
   };
 
   return (
-    <form onSubmit={stop} noValidate className="stack gap-3.5">
+    <form ref={form} method="post" onSubmit={stop} noValidate className="stack gap-3.5">
       <Field
         label={t.stopField}
         name="stopPhone"
@@ -48,7 +50,7 @@ export function StopForm({ lang, t, errors }: { lang: Lang; t: ContactsCopy; err
           {failureText(lang, errors, failure)}
         </p>
       )}
-      <button type="submit" className="btn btn-white" disabled={pending}>
+      <button type="submit" className="btn btn-white" aria-disabled={pending}>
         {t.stop}
       </button>
       <p role="status" className="text-on-ink">

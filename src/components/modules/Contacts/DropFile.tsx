@@ -24,7 +24,7 @@ export function DropFile({ t, max, busy, onFile }: DropFileProps) {
     const file = event.target.files?.[0];
     // Emptied, so the same file can be picked again after a change
     event.target.value = "";
-    if (file) onFile(file);
+    if (file && !busy) onFile(file);
   };
 
   return (
@@ -38,7 +38,15 @@ export function DropFile({ t, max, busy, onFile }: DropFileProps) {
       onDragLeave={() => setOver(false)}
       onDrop={drop}
     >
-      <input type="file" accept=".xlsx,.csv,.txt" className="sr-only" disabled={busy} onChange={choose} />
+      <input
+        type="file"
+        accept=".xlsx,.csv,.txt"
+        className="sr-only"
+        // Really disabled, it would lose the focus, and people without a mouse would start again at the top of the page
+        aria-disabled={busy}
+        onClick={(event) => busy && event.preventDefault()}
+        onChange={choose}
+      />
       <strong className="text-lg">{t.drop}</strong>
       <span className="text-balance text-muted">{t.dropHint.replace("{max}", max)}</span>
       <span className="btn btn-black" aria-hidden="true">

@@ -33,7 +33,7 @@ export async function PeopleTable({ listId, page, find }: { listId: string; page
         </Form>
         {people.total === 0 ? (
           <p role="status" className="break-words text-muted">
-            {find ? t.noneFound.replace("{find}", find) : t.nobody}
+            {find ? t.noneFound.replace("{find}", () => find) : t.nobody}
           </p>
         ) : (
           <DataTable

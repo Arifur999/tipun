@@ -6,6 +6,7 @@ import { addPersonAction } from "@/app/[lang]/dashboard/contacts/_action";
 import { Field } from "@/components/shared/Field";
 import type { ContactsCopy } from "@/copy/contacts";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
@@ -18,6 +19,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
   const [person, setPerson] = useState(EMPTY);
   const [done, setDone] = useState("");
   const { pending, failure, submit, isWrong } = useSubmit();
+  const form = useFocusProblem(failure);
   const alreadyIn = failure?.code === "ALREADY_EXISTS";
 
   const add = (event: FormEvent) => {
@@ -36,7 +38,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
   return (
     <section className="card stack gap-3">
       <h2 className="t2">{t.addPerson}</h2>
-      <form onSubmit={add} noValidate className="row items-start gap-3">
+      <form ref={form} method="post" onSubmit={add} noValidate className="row items-start gap-3">
         <div className="min-w-0 flex-[1_1_200px]">
           <Field
             label={t.name}
@@ -60,7 +62,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
             problem={(isWrong("phone") && t.phoneProblem) || (alreadyIn && t.alreadyIn)}
           />
         </div>
-        <button type="submit" className="btn btn-black sm:mt-[30px]" disabled={pending}>
+        <button type="submit" className="btn btn-black sm:mt-[30px]" aria-disabled={pending}>
           {t.add}
         </button>
       </form>
