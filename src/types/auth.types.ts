@@ -1,0 +1,19 @@
+export type BusinessKind = "OWN_BUSINESS" | "SOFTWARE_COMPANY";
+
+export interface LoginStep {
+  /** "code": a code is on its way to the phone. "done": this device is remembered, no code needed. */
+  step: "code" | "done";
+  /** Which phone the code went to, for example 017•••••678 */
+  phone?: string;
+}
+
+/** The logged-in person */
+export interface Me {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: "CUSTOMER" | "SUPER_ADMIN";
+  language: "bn" | "en";
+  business: { id: string; name: string; kind: BusinessKind; role: "OWNER" | "STAFF" } | null;
+}
