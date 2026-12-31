@@ -1,0 +1,135 @@
+import type { BusinessKind } from "./auth.types";
+import type { AccountLevel, KycFileKind, KycStep } from "./kyc.types";
+import type { Recharge, WalletEntry } from "./wallet.types";
+
+/** What a Super Admin sees. Amounts are text with both paisa digits, such as "222.00". */
+
+export interface AdminDay {
+  /** 2027-01-31 in Bangladesh */
+  day: string;
+  sms: number;
+  sales: string;
+  cost: string;
+  profit: string;
+}
+
+export interface Today {
+  /** Since when nobody's SMS go out. Null when everything runs. */
+  stoppedAt: string | null;
+  /** The last seven days, today last */
+  days: AdminDay[];
+  /** True until someone filled in what the supplier takes. Then "profit" is only the sales. */
+  costUnknown: boolean;
+  /** Who spent the most today */
+  top: { id: string; name: string; kind: BusinessKind; spent: string }[];
+  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; recharges: number };
+}
+
+/** The lists that need a decision and the ones that had it */
+export const WORK_TABS = ["waiting", "done"] as const;
+export type WorkTab = (typeof WORK_TABS)[number];
+
+export interface Check {
+  id: string;
+  step: KycStep;
+  status: "WAITING" | "APPROVED" | "SENT_BACK";
+  submittedAt: string | null;
+  decidedAt: string | null;
+  business: { id: string; name: string; kind: BusinessKind };
+}
+
+export interface CheckDetail extends Omit<Check, "business"> {
+  reason: string | null;
+  decidedBy: string | null;
+  files: { kind: KycFileKind; type: string }[];
+  business: { id: string; name: string; kind: BusinessKind; level: AccountLevel; createdAt: string };
+  person: { ownerName: string; nidEnding: string; nidLength: number } | null;
+  /** Only for the step with the business papers */
+  papers: { businessName: string; senderName: string | null } | null;
+  /** Other customers with the same NID */
+  sameNid: { id: string; name: string; suspendedAt: string | null }[];
+}
+
+export interface RechargeToCheck extends Recharge {
+  business: { id: string; name: string };
+  /** The payment company's or the bank's own number for it */
+  supplierRef: string | null;
+}
+
+export const RULES = ["PRIZE", "SECRET", "LINK", "MANY"] as const;
+/** What holds a campaign back until one of us has read it */
+export type Rule = (typeof RULES)[number];
+
+export interface CampaignToRead {
+  id: string;
+  business: { id: string; name: string; kind: BusinessKind; createdAt: string };
+  text: string;
+  /** The first few SMS exactly as people would get them */
+  examples: string[];
+  people: number;
+  held: string;
+  doubts: Rule[];
+  startAt: string | null;
+  since: string;
+}
+
+export interface RuleSwitch {
+  rule: Rule;
+  on: boolean;
+}
+
+export const CUSTOMER_TABS = ["all", "shops", "companies", "suspended"] as const;
+export type CustomerTab = (typeof CUSTOMER_TABS)[number];
+
+export interface Customer {
+  id: string;
+  name: string;
+  kind: BusinessKind;
+  level: AccountLevel;
+  balance: string;
+  spentThisMonth: string;
+  /** What one SMS costs them */
+  smsPrice: string;
+  suspendedAt: string | null;
+}
+
+export interface CustomerDetail extends Customer {
+  createdAt: string;
+  /** True when we agreed on a price with them */
+  hasOwnPrice: boolean;
+  /** Since when they stopped their own sending */
+  stoppedAt: string | null;
+  liveKeys: number;
+  owner: { name: string; phone: string; email: string; emailVerified: boolean; appOn: boolean };
+  /** The last changes of the balance */
+  entries: WalletEntry[];
+}
+
+/** What a price list can hold */
+export const SERVICES = ["SMS", "CALL_MINUTE"] as const;
+export type Service = (typeof SERVICES)[number];
+
+export interface Rate {
+  sell: string;
+  buy: string;
+}
+
+export interface Price {
+  service: Service;
+  now: Rate;
+  /** What starts later, usually at midnight */
+  next: (Rate & { startsAt: string }) | null;
+}
+
+export const LOG_TABS = ["all", "team", "login", "kyc", "money", "sending"] as const;
+export type LogTab = (typeof LOG_TABS)[number];
+
+export interface LogEntry {
+  id: string;
+  action: string;
+  note: string | null;
+  who: { name: string; role: "CUSTOMER" | "SUPER_ADMIN" } | null;
+  business: { id: string; name: string } | null;
+  ip: string | null;
+  at: string;
+}
