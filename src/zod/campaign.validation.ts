@@ -1,0 +1,20 @@
+import { z } from "@/lib/zod";
+
+export const MAX_TEXT = 600;
+
+export const campaignSchema = z.object({
+  /** A draft that is saved again */
+  id: z.uuid().optional(),
+  listId: z.uuid(),
+  text: z.string().trim().min(1).max(MAX_TEXT),
+  /** Empty means now */
+  startAt: z.iso.datetime().nullable(),
+});
+export const startSchema = z.object({ id: z.uuid(), maxCost: z.string().max(20) });
+export const moveSchema = z.object({ id: z.uuid(), to: z.enum(["PAUSED", "ACTIVE"]) });
+export const replySchema = z.object({ code: z.string().regex(/^[A-Za-z0-9]{8}$/), answer: z.enum(["CONFIRMED", "CANCELLED", "STOP", "ALLOW"]) });
+
+export type CampaignInput = z.input<typeof campaignSchema>;
+export type StartInput = z.input<typeof startSchema>;
+export type MoveInput = z.input<typeof moveSchema>;
+export type ReplyInput = z.input<typeof replySchema>;
