@@ -25,6 +25,10 @@
   button {
     cursor: pointer;
   }
+  /* === has to look like three signs, because people copy it by eye */
+  :is(code, pre) {
+    font-variant-ligatures: none;
+  }
 
   /* headings: t for the panel, d for the website */
   .t1 {

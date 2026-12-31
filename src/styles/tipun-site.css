@@ -48,6 +48,7 @@
     background: var(--color-ink);
     color: var(--color-page);
     font: 400 14px/1.75 var(--font-mono);
+    font-variant-ligatures: none;
   }
 
   @media (max-width: 860px) {
