@@ -23,7 +23,7 @@ export async function LiveCard() {
   ];
   return (
     <section className="card ink on-dark row gap-x-10 gap-y-5 md:p-7">
-      {campaign.state === "LIVE" && !campaign.sleeping && <KeepLooking />}
+      {campaign.state === "LIVE" && !campaign.waitsFor && <KeepLooking />}
       <div className="stack min-w-0 flex-[2_1_300px] items-start gap-1.5">
         <span className="chip">{t.states[campaign.state]}</span>
         <h2 className="t2 max-w-full text-[26px] break-words">{campaign.name}</h2>

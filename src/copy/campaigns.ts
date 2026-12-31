@@ -96,7 +96,9 @@ export const campaignsCopy = defineCopy({
     status: {
       NEXT: "{time} এ শুরু হবে।",
       LIVE: "SMS যাচ্ছে।",
-      SLEEPING: "এখন রাত। সকাল ৯টায় আবার যাওয়া শুরু হবে।",
+      MORNING: "এখন রাত। সকাল ৯টায় আবার যাওয়া শুরু হবে।",
+      TOMORROW: "আজকের ১,০০০ SMS শেষ। বাকিগুলো কাল সকাল ৯টা থেকে যাবে।",
+      REVIEW: "পাঠানোর আগে আমরা লেখাটা একবার দেখে নিচ্ছি। নতুন লিংক, পুরস্কার বা PIN-এর কথা থাকলে, বা হঠাৎ অনেক বেশি মানুষকে পাঠালে এমন হয়।",
       PAUSED: "থামানো আছে। যেগুলো আগেই চলে গেছে, সেগুলো পৌঁছাবে।",
       FINISHED: "{time} এ শেষ হয়েছে।",
       CANCELLED: "বাতিল করা হয়েছে। বাকি টাকা ব্যালেন্সে ফিরে গেছে।",
@@ -234,7 +236,9 @@ export const campaignsCopy = defineCopy({
     status: {
       NEXT: "It starts on {time}.",
       LIVE: "SMS are going out.",
-      SLEEPING: "It is night. It goes on at 9 AM.",
+      MORNING: "It is night. It goes on at 9 AM.",
+      TOMORROW: "Today's 1,000 SMS are used up. The rest goes out from 9 AM tomorrow.",
+      REVIEW: "We read the text once before it goes out. This happens with a new link, a prize or a PIN in it, or when it suddenly goes to many more people.",
       PAUSED: "Paused. SMS that already left us will still arrive.",
       FINISHED: "Finished on {time}.",
       CANCELLED: "Cancelled. The rest of the money is back in your balance.",

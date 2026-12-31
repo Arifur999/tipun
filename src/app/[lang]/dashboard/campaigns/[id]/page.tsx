@@ -37,7 +37,6 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
 
   const isOver = state === "FINISHED" || state === "CANCELLED";
   const isPaused = state === "PAUSED";
-  const isSleeping = state === "LIVE" && campaign.sleeping;
   const time = state === "NEXT" ? startAt : settledAt;
   return (
     <div className="stack gap-5">
@@ -47,7 +46,9 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
         <div className="min-w-0">
           <h1 className="t1 break-words">{campaign.name}</h1>
           <p role="status" className="text-muted">
-            {t.status[isSleeping ? "SLEEPING" : state].replace("{time}", time ? formatDateTime(lang, time) : "")}
+            {campaign.refusedFor
+              ? t.refused.replace("{reason}", () => campaign.refusedFor ?? "")
+              : t.status[campaign.waitsFor ?? state].replace("{time}", time ? formatDateTime(lang, time) : "")}
           </p>
         </div>
         <div className="row gap-2.5">

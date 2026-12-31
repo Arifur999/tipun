@@ -36,8 +36,8 @@ export interface CampaignDetail extends Campaign {
   text: string;
   hasLink: boolean;
   settledAt: string | null;
-  /** Night in Bangladesh: it goes on at 9 AM */
-  sleeping: boolean;
+  /** Why it does not move right now: it goes on at 9 AM, or tomorrow when today is full */
+  waitsFor: "MORNING" | "TOMORROW" | null;
   spentSoFar: string;
   counts: Record<SmsStatus, number>;
   replies: Record<SmsReply, number>;
