@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { SoundPlayer } from "./SoundPlayer";
 
@@ -18,13 +18,23 @@ export function ListenButton({ src, label, about, failedText }: ListenButtonProp
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
   // Otherwise it would play again by itself when someone comes back to the page
   const [sound, setSound] = useUntilLeave<Blob | null>(null);
+  const timesLeft = useRef(0);
+  useLayoutEffect(
+    () => () => {
+      timesLeft.current += 1;
+    },
+    [],
+  );
 
   const listen = async () => {
     if (state === "loading") return;
     setState("loading");
+    const before = timesLeft.current;
     const loaded = await fetch(src)
       .then((res) => (res.ok ? res.blob() : null))
       .catch(() => null);
+    // Whoever left while it was loading does not want to hear it later
+    if (timesLeft.current !== before) return setState("idle");
     setSound(loaded);
     setState(loaded ? "idle" : "failed");
   };
