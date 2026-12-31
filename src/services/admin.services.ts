@@ -1,0 +1,70 @@
+import { httpClient } from "@/lib/httpClient";
+import type { z } from "@/lib/zod";
+import type {
+  CampaignToRead,
+  Check,
+  CheckDetail,
+  Customer,
+  CustomerDetail,
+  CustomerTab,
+  LogEntry,
+  LogTab,
+  Price,
+  RechargeToCheck,
+  RuleSwitch,
+  Today,
+  WorkTab,
+} from "@/types/admin.types";
+import type {
+  AcceptInput,
+  DecideInput,
+  PricesInput,
+  ReasonInput,
+  RulesInput,
+  WithPasswordInput,
+  balanceSchema,
+  ownPriceSchema,
+  paperSchema,
+} from "@/zod/admin.validation";
+import type { IdInput } from "@/zod/id";
+import type { PasswordOnlyInput } from "@/zod/security.validation";
+
+const at = (list: "kyc" | "recharges" | "campaigns" | "customers", id: string) => `/admin/${list}/${encodeURIComponent(id)}`;
+
+/** Everything only a Super Admin may see or do. The API checks that on every call. */
+export const adminService = {
+  today: () => httpClient.get<Today>("/admin/today"),
+  stopAll: () => httpClient.post<undefined>("/admin/stop"),
+  allowAll: (form: PasswordOnlyInput) => httpClient.post<undefined>("/admin/allow", form),
+
+  checks: (tab: WorkTab, page: number) => httpClient.getPage<Check>("/admin/kyc", { tab, page }),
+  check: (id: string) => httpClient.get<CheckDetail>(at("kyc", id)),
+  /** Both are written in the log before anything is shown */
+  nid: ({ id }: IdInput) => httpClient.post<{ nid: string }>(`${at("kyc", id)}/nid`),
+  paper: ({ id, kind }: z.output<typeof paperSchema>) => httpClient.getFile(`${at("kyc", id)}/files/${kind}`),
+  decide: ({ id, ...decision }: DecideInput) => httpClient.post<undefined>(`${at("kyc", id)}/decide`, decision),
+
+  recharges: (tab: WorkTab, page: number) => httpClient.getPage<RechargeToCheck>("/admin/recharges", { tab, page }),
+  acceptRecharge: ({ id, ...payment }: AcceptInput) => httpClient.post<undefined>(`${at("recharges", id)}/accept`, payment),
+  closeRecharge: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("recharges", id)}/close`, { reason }),
+
+  campaigns: (page: number) => httpClient.getPage<CampaignToRead>("/admin/campaigns", { page }),
+  releaseCampaign: ({ id }: IdInput) => httpClient.post<undefined>(`${at("campaigns", id)}/release`),
+  refuseCampaign: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("campaigns", id)}/refuse`, { reason }),
+  rules: () => httpClient.get<RuleSwitch[]>("/admin/rules"),
+  saveRules: (form: RulesInput) => httpClient.put<undefined>("/admin/rules", form),
+
+  customers: (tab: CustomerTab, find: string, page: number) => httpClient.getPage<Customer>("/admin/customers", { tab, find, page }),
+  customer: (id: string) => httpClient.get<CustomerDetail>(at("customers", id)),
+  suspend: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("customers", id)}/suspend`, { reason }),
+  allow: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("customers", id)}/allow`, { password }),
+  changeBalance: ({ id, form, ...change }: z.output<typeof balanceSchema>) =>
+    httpClient.post<undefined>(`${at("customers", id)}/balance`, { id: form, ...change }),
+  setPrice: ({ id, ...price }: z.output<typeof ownPriceSchema>) => httpClient.put<undefined>(`${at("customers", id)}/price`, price),
+  turnOffApp: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("customers", id)}/app-off`, { password }),
+
+  prices: () => httpClient.get<Price[]>("/admin/prices"),
+  savePrices: (form: PricesInput) => httpClient.put<undefined>("/admin/prices", form),
+
+  log: (tab: LogTab, customer: string, page: number) => httpClient.getPage<LogEntry>("/admin/log", { tab, customer, page }),
+};

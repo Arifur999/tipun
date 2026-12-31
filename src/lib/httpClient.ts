@@ -93,7 +93,7 @@ async function http<T>(method: Method, path: string, body?: unknown): Promise<Ap
 
 export const httpClient = {
   get: async <T>(path: string) => (await http<T>("GET", path)).data as T,
-  getPage: async <T>(path: string, { page, ...query }: { page: number; find?: string; tab?: string }): Promise<Page<T>> => {
+  getPage: async <T>(path: string, { page, ...query }: { page: number; [filter: string]: string | number }): Promise<Page<T>> => {
     const { data, meta } = await http<T[]>("GET", `${path}?${new URLSearchParams({ ...query, page: String(page) })}`);
     return { items: data ?? [], page: meta?.page ?? 1, totalPage: meta?.totalPage ?? 1, total: meta?.total ?? 0 };
   },
