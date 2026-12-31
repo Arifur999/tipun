@@ -6,6 +6,7 @@ import { ExcelButton } from "@/components/modules/Campaign/ExcelButton";
 import { KeepLooking } from "@/components/modules/Campaign/KeepLooking";
 import { Results } from "@/components/modules/Campaign/Results";
 import { SmsTable } from "@/components/modules/Campaign/SmsTable";
+import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
 import { ActionButton } from "@/components/shared/ActionButton";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { readPage } from "@/components/shared/Pager";
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** One campaign: what it is doing now and what came of it. */
 export default async function CampaignPage({ params, searchParams }: PageProps<"/[lang]/dashboard/campaigns/[id]">) {
-  await requireMe();
+  const me = await requireMe();
   const [{ lang, t }, { id }, { tab, page }] = await Promise.all([getCopy(campaignsCopy), params, searchParams]);
   const campaign = await orNotFound(campaignService.get(id));
   const { state, startAt, settledAt } = campaign;
@@ -40,7 +41,8 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
   const time = state === "NEXT" ? startAt : settledAt;
   return (
     <div className="stack gap-5">
-      {state === "LIVE" && !isSleeping && <KeepLooking />}
+      {state === "LIVE" && !campaign.waitsFor && <KeepLooking />}
+      {!isOver && <StoppedNotice me={me} />}
       <div className="row justify-between gap-4">
         <div className="min-w-0">
           <h1 className="t1 break-words">{campaign.name}</h1>
