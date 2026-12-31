@@ -28,17 +28,6 @@ export default async function DashboardPage() {
         {me.business && <BalanceCard />}
         <AccountCard me={me} />
       </div>
-      <section className="card stack gap-3 md:p-7">
-        <div>
-          <h2 className="t2">{t.next}</h2>
-          <p className="text-muted">{t.nextText}</p>
-        </div>
-        <ul className="list-disc space-y-2 pl-5">
-          {t.coming.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

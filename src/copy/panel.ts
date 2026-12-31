@@ -33,9 +33,6 @@ export const panelCopy = defineCopy({
     confirmWrong: "ঠিকানা ভুল হলে বদলান",
     login: "লগইন",
     loginValue: "পাসওয়ার্ড আর মোবাইলের কোড, দুটোই লাগে",
-    next: "এরপর যা আসছে",
-    nextText: "এই অংশগুলো এখন তৈরি হচ্ছে।",
-    coming: ["সাড়া না দিলে অটো কল"],
   },
   en: {
     pageTitle: "Panel",
@@ -68,9 +65,6 @@ export const panelCopy = defineCopy({
     confirmWrong: "Wrong address? Change it",
     login: "Login",
     loginValue: "Needs both the password and a code from your mobile",
-    next: "What comes next",
-    nextText: "We are building these parts now.",
-    coming: ["A call to people who do not reply"],
   },
 });
 
