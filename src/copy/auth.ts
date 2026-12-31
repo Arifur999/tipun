@@ -74,11 +74,11 @@ export const authCopy = defineCopy({
     forgot: {
       pageTitle: "নতুন পাসওয়ার্ড নিন",
       title: "নতুন পাসওয়ার্ড নিন",
-      text: "ইমেইল লিখুন। এই ইমেইলে অ্যাকাউন্ট থাকলে একটা লিংক যাবে, লিংকটা ১৫ মিনিট চলবে।",
+      text: "যে ইমেইল নিশ্চিত করেছিলেন সেটা লিখুন। একটা লিংক যাবে, ১৫ মিনিট চলবে।",
       email: "ইমেইল",
       submit: "লিংক পাঠান",
       sentTitle: "ইমেইল দেখুন",
-      sentText: "এই ইমেইলে অ্যাকাউন্ট থাকলে লিংক চলে গেছে। না পেলে স্প্যাম ফোল্ডার দেখুন।",
+      sentText: "এই ইমেইল আপনার অ্যাকাউন্টে নিশ্চিত করা থাকলে লিংক চলে গেছে। না পেলে স্প্যাম ফোল্ডার দেখুন। নিশ্চিত করা না থাকলে আমাদের সাথে যোগাযোগ করুন।",
       back: "লগইনে ফিরুন",
     },
     reset: {
@@ -174,11 +174,12 @@ export const authCopy = defineCopy({
     forgot: {
       pageTitle: "Get a new password",
       title: "Get a new password",
-      text: "Enter your email. If there is an account, we send a link that works for 15 minutes.",
+      text: "Enter the email you confirmed. We send a link that works for 15 minutes.",
       email: "Email",
       submit: "Send the link",
       sentTitle: "Check your email",
-      sentText: "If this email has an account, the link is on its way. Look in the spam folder if you do not see it.",
+      sentText:
+        "If this email is confirmed on your account, the link is on its way. Look in the spam folder if you do not see it. If you never confirmed it, please contact us.",
       back: "Back to login",
     },
     reset: {
