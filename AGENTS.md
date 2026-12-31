@@ -40,7 +40,10 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()`, which asks the API.
 - The API is told the visitor's address from the last part of `x-forwarded-for`, so the site must run behind a proxy that sets it (Vercel does).
 - Tables in the panel go through `DataTable`, which turns rows into short lists on a phone. A new panel page needs its own `loading.tsx`, and `requireMe()` first.
-- Uploaded files are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
+- Uploaded number lists are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
+- Identity papers are the one kind of file that passes our server. `lib/paperFile` draws photos again first, so they are small and carry no location. Never show a paper or a full NID number back, also not to its owner.
+- Pages that need a checked NID show `KycNotice`. The API decides what is open (`business.level`); the website only explains it.
+- Text boxes with a `value` use `useEarlyText` (`Field` does), so words typed before the page is ready are kept.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.

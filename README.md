@@ -20,6 +20,7 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/confirm-email`                      | Opens from the mail after sign up                                                                  |
 | `/dashboard`                          | The customer panel. The account, the balance and the campaign that is running now. Calls come next |
 | `/dashboard/recharge`                 | Add money to the balance, with a receipt for each payment                                          |
+| `/dashboard/kyc`                      | Hand in the NID and the business papers, and see where they are                                    |
 | `/dashboard/balance`                  | Everything that came in or went out                                                                |
 | `/dashboard/campaigns`                | Every SMS campaign: running, coming up, finished and drafts                                        |
 | `/dashboard/campaigns/new`            | Pick a list, write the SMS, pick a time, see the exact cost and start                              |
