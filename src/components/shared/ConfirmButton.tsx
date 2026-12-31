@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useLayoutEffect, useState, type MouseEvent } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
+import { isSecondClick } from "@/lib/doubleClick";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { ActionResult } from "@/types/api.types";
@@ -33,7 +34,7 @@ export function ConfirmButton({ lang, errors, label, sure, no, about, action, go
 
   const press = (event: MouseEvent) => {
     // The second half of a double click is no answer
-    if (event.detail > 1) return;
+    if (isSecondClick(event)) return;
     if (!asking) return setAsking(true);
     submit(action, () => {
       setAsking(false);
