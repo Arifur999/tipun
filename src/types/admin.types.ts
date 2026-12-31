@@ -93,7 +93,7 @@ export type WatchTab = (typeof WATCH_TABS)[number];
 /** One thing a customer tried to send that is not allowed */
 export interface Flag {
   id: string;
-  kind: "CAMPAIGN" | "API" | "VOICE";
+  kind: "CAMPAIGN" | "API" | "VOICE" | "AREA";
   /** MARKED means one of us said so */
   rule: "HARM" | "SCAM" | "MARKED";
   /** The text, or the name of a recording */

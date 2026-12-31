@@ -31,6 +31,7 @@ export const securityCopy = defineCopy({
         text: "বারবার নিষেধ করা কিছু পাঠানোর চেষ্টা হয়েছে। আবার এমন হলে আপনার অ্যাকাউন্ট ব্যান হতে পারে।",
       },
       tried: {
+        AREA: "{date} তারিখে এলাকার অর্ডারে এই লেখা দেওয়া হয়েছিল:",
         CAMPAIGN: "{date} তারিখে ক্যাম্পেইনে এই লেখা দেওয়া হয়েছিল:",
         API: "{date} তারিখে আপনার API key দিয়ে এই লেখা দেওয়া হয়েছিল:",
         VOICE: "{date} তারিখে কলের এই রেকর্ডিং আটকানো হয়েছে:",
@@ -216,6 +217,7 @@ export const securityCopy = defineCopy({
         text: "There were several tries to send something that is not allowed. If it happens again, your account can be banned.",
       },
       tried: {
+        AREA: "This text was in an order by area on {date}:",
         CAMPAIGN: "This text was in a campaign on {date}:",
         API: "This text came with your API key on {date}:",
         VOICE: "This recording for calls was stopped on {date}:",

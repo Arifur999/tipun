@@ -42,7 +42,7 @@ export interface Safety {
 export interface Warning {
   /** Nothing goes out any more */
   held: boolean;
-  warning: { kind: "CAMPAIGN" | "API" | "VOICE"; text: string; at: string; reason: string | null } | null;
+  warning: { kind: "CAMPAIGN" | "API" | "VOICE" | "AREA"; text: string; at: string; reason: string | null } | null;
 }
 
 export interface Activity {
