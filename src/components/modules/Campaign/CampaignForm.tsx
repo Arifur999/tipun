@@ -132,7 +132,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
   };
 
   const onTest = (event: MouseEvent) => {
-    if (isSecondClick(event) || !isReady()) return;
+    if (pending || isSecondClick(event) || !isReady()) return;
     setTested(false);
     submit(
       async () => {

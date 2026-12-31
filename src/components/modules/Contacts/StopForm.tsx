@@ -21,6 +21,7 @@ export function StopForm({ lang, t, errors }: { lang: Lang; t: ContactsCopy; err
 
   const stop = (event: FormEvent) => {
     event.preventDefault();
+    if (pending) return;
     setDone("");
     submit(
       () => stopNumberAction({ phone }),

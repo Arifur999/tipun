@@ -49,6 +49,7 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
 
   const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (pending) return;
     const password = String(new FormData(event.currentTarget).get("password") ?? "");
     setSaid("");
     submit(
@@ -64,6 +65,7 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
   };
 
   const test = () => {
+    if (pending) return;
     setSaid("");
     submit(testWebhookAction, ({ status }) => {
       setSaid(answerText(t.answers, status));

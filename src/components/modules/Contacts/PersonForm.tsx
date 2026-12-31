@@ -24,6 +24,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
 
   const add = (event: FormEvent) => {
     event.preventDefault();
+    if (pending) return;
     setDone("");
     submit(
       () => addPersonAction({ listId, ...person }),

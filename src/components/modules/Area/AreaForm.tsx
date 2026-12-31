@@ -59,6 +59,7 @@ export function AreaForm({ lang, t, errors, districts, voices, times }: AreaForm
       className="stack min-w-0 flex-[7_1_420px] gap-5"
       onSubmit={(event) => {
         event.preventDefault();
+        if (pending) return;
         const filled = new FormData(event.currentTarget);
         setIsSent(false);
         submit(() => ask(filled), start);

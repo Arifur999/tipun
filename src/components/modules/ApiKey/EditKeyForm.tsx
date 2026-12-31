@@ -26,6 +26,7 @@ export function EditKeyForm({ lang, t, errors, apiKey }: { lang: Lang; t: ApiKey
 
   const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (pending) return;
     const password = String(new FormData(event.currentTarget).get("password") ?? "");
     setSaved(false);
     submit(
