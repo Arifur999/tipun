@@ -10,6 +10,7 @@ import { kycCopy } from "./kyc";
 import { panelCopy } from "./panel";
 import { pricingCopy } from "./pricing";
 import { replyCopy } from "./reply";
+import { securityCopy } from "./security";
 import { siteCopy } from "./site";
 import { walletCopy } from "./wallet";
 
@@ -33,6 +34,7 @@ describe("copy", () => {
       replyCopy,
       apiKeysCopy,
       kycCopy,
+      securityCopy,
     }),
   )("%s says the same things in both languages", (_name, copy) => {
     expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
