@@ -32,16 +32,18 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 
 - **Two languages, one set of pages.** Pages live in `src/app/[lang]`. Bangla is served at the plain address, English under `/en` (`src/proxy.ts`). Build links with `localHref(lang, "/pricing")`, never by hand.
 - **No visible text in components.** Text lives in `src/copy/*.ts` through `defineCopy({ bn, en })`. Server Components read it with `getCopy()`; Client Components get their part as a prop.
-- **Numbers and money go through `src/lib/format.ts`**, so Bangla pages show Bangla digits. Prices come only from `src/data/rates.ts`.
+- **Numbers and money go through `src/lib/format.ts`**, so Bangla pages show Bangla digits. Public pages take prices only from `src/data/rates.ts`, the panel takes them from the API. `/admin/prices` warns when the two differ.
 - **White, black and greys only.** Use the tokens in `globals.css` (`bg-ink`, `text-muted`). Shared pieces (`btn`, `card`, `field`, `tbl`) are in `src/styles/tipun-base.css`.
 - `app/` holds only pages, layouts, `error.tsx`, `global-not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
 - **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
 - **Errors are codes** from the API. Their words are in `src/copy/errors.ts`, and `failureText()` fills in the waiting time.
-- The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()`, which asks the API.
+- The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()` first, which asks the API. Pages under `/admin` call `requireAdmin()`: a Super Admin without an authenticator app only gets to `/admin/security`.
 - The API is told the visitor's address from the last part of `x-forwarded-for`, so the site must run behind a proxy that sets it (Vercel does).
 - Tables in the panel go through `DataTable`, which turns rows into short lists on a phone. A new panel page needs its own `loading.tsx`, and `requireMe()` first.
 - Uploaded number lists are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
-- Identity papers are the one kind of file that passes our server. `lib/paperFile` draws photos again first, so they are small and carry no location. Never show a paper or a full NID number back, also not to its owner.
+- Identity papers are the one kind of file that passes our server. `lib/paperFile` draws photos again first, so they are small and carry no location. Never show a paper or a full NID number back to a customer, also not to its owner.
+- Only a Super Admin sees papers, through `/admin/kyc/[id]/papers/[kind]`. Every look is written in the log, so nothing opens or loads ahead by itself: a button or a plain `<a>`, never `Link`. The headers that keep a paper from running a script are in `lib/securityHeaders`, because `next.config.ts` wins over a route.
+- A Super Admin says no only with a reason (`ReasonForm`). What touches money, prices or access goes through `PasswordForm`.
 - Pages that need a checked NID show `KycNotice`. The API decides what is open (`business.level`); the website only explains it.
 - Text boxes with a `value` use `useEarlyText` (`Field` does), so words typed before the page is ready are kept.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
