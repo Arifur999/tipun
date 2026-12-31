@@ -24,6 +24,8 @@ export interface Recharge {
 
 export interface RechargeDetail extends Recharge {
   bankAccount: string | null;
+  /** What arrived, when that is not the amount of this recharge */
+  paidAmount: string | null;
   /** True while no payment company is connected: our own page then has the buttons to pay or cancel */
   testPayment: boolean;
 }

@@ -6,6 +6,7 @@ import { RechargeNext } from "@/components/modules/Wallet/RechargeNext";
 import { errorsCopy } from "@/copy/errors";
 import { walletCopy } from "@/copy/wallet";
 import { getCopy } from "@/lib/copy";
+import { formatMoney } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import { orNotFound } from "@/lib/orNotFound";
 import { requireMe } from "@/lib/session";
@@ -21,7 +22,9 @@ export default async function RechargeDetailPage({ params }: PageProps<"/[lang]/
   const [{ id }, me] = await Promise.all([params, requireMe()]);
   const { lang, t } = await getCopy(walletCopy);
   const recharge = await orNotFound(walletService.recharge(id));
-  const words = t.detail[recharge.status];
+  const words = recharge.paidAmount
+    ? { title: t.differs.title, text: t.differs.text.replace("{amount}", formatMoney(lang, recharge.paidAmount)) }
+    : t.detail[recharge.status];
   return (
     <div className="stack max-w-[720px] gap-5">
       <div role="status">
