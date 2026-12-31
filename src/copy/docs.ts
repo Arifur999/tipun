@@ -63,7 +63,7 @@ export const docsCopy = defineCopy({
         { code: 404, meaning: "এই id পাওয়া গেল না", fix: "id আর key মিলিয়ে নিন। টেস্ট key শুধু টেস্টের জিনিস দেখে" },
         {
           code: 422,
-          meaning: "নম্বর বা লেখা ঠিক না, লেখাটা প্রতারণার মতো, বা রেকর্ডিংটা অনুমোদিত না",
+          meaning: "নম্বর বা লেখা ঠিক না, লেখাটা প্রতারণার মতো, রেকর্ডিংটা অনুমোদিত না, বা তিনি আর কিছু পেতে চান না",
           fix: "উত্তরের message দেখে ঠিক করুন। ছোট করা লিংক, যেমন bit.ly, পাঠানো যায় না",
         },
         { code: 429, meaning: "সীমার বেশি রিকোয়েস্ট", fix: "`Retry-After` এ লেখা সেকেন্ড থেমে আবার পাঠান" },
@@ -137,7 +137,7 @@ export const docsCopy = defineCopy({
         { code: 404, meaning: "We do not know this id", fix: "Check the id and the key. A test key sees only what test keys made" },
         {
           code: 422,
-          meaning: "The number or text is not right, the text looks like a scam, or the recording is not approved",
+          meaning: "The number or text is not right, the text looks like a scam, the recording is not approved, or the person asked to get nothing more",
           fix: "Read the message in the reply and fix it. Shortened links such as bit.ly are not allowed",
         },
         { code: 429, meaning: "Too many requests", fix: "Wait for the seconds in `Retry-After`, then send again" },
