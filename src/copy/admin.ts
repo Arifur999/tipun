@@ -427,6 +427,7 @@ export const adminCopy = defineCopy({
       actions: {
         "price.changed": "নতুন দাম",
         "log.downloaded": "লগের Excel নামানো",
+        "campaign.released": "আটকে থাকা ক্যাম্পেইন দেখে ছাড়া",
         "watch.fine": "সন্দেহ দেখা হয়েছে, সমস্যা নেই",
         "messages.read": "কাস্টমারের পাঠানো লেখা দেখা",
         "platform.stopped": "সবার পাঠানো বন্ধ",
@@ -866,6 +867,7 @@ export const adminCopy = defineCopy({
       actions: {
         "price.changed": "New prices",
         "log.downloaded": "Log downloaded",
+        "campaign.released": "Campaign looked at and let through",
         "watch.fine": "Looked at a suspicion, nothing wrong",
         "messages.read": "Looked at what a customer sent",
         "platform.stopped": "Everyone's sending stopped",
