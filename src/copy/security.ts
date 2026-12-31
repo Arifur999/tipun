@@ -24,6 +24,18 @@ export const securityCopy = defineCopy({
       byUs: "এখন কারও SMS যাচ্ছে না",
       byUsText: "আমরা কিছুক্ষণের জন্য সবার পাঠানো থামিয়েছি। আপনাকে কিছু করতে হবে না। চালু হলেই অপেক্ষায় থাকা SMS যাবে।",
     },
+    warning: {
+      first: { title: "সতর্কতা: এটা পাঠানো যায় না", text: "আবার এমন হলে আপনার অ্যাকাউন্ট ব্যান হতে পারে।" },
+      held: {
+        title: "আপনার সব পাঠানো বন্ধ করা হয়েছে",
+        text: "বারবার নিষেধ করা কিছু পাঠানোর চেষ্টা হয়েছে। আবার এমন হলে আপনার অ্যাকাউন্ট ব্যান হতে পারে।",
+      },
+      tried: {
+        CAMPAIGN: "{date} তারিখে ক্যাম্পেইনে এই লেখা দেওয়া হয়েছিল:",
+        API: "{date} তারিখে আপনার API key দিয়ে এই লেখা দেওয়া হয়েছিল:",
+        VOICE: "{date} তারিখে কলের এই রেকর্ডিং আটকানো হয়েছে:",
+      },
+    },
     login: {
       title: "লগইন",
       app: "দুই ধাপে লগইন",
@@ -157,6 +169,7 @@ export const securityCopy = defineCopy({
         "kyc.submitted": "যাচাইয়ের কাগজ জমা",
         "kyc.approved": "যাচাইয়ের কাগজ ঠিক আছে",
         "kyc.sent_back": "যাচাইয়ের কাগজ ফেরত",
+        "customer.warned": "নিষেধ করা কিছুর জন্য সতর্কতা",
         "customer.suspended": "অ্যাকাউন্ট বন্ধ",
         "customer.allowed": "অ্যাকাউন্ট আবার চালু",
         "recharge.accepted": "রিচার্জ যোগ",
@@ -189,6 +202,18 @@ export const securityCopy = defineCopy({
       go: "Go to Security",
       byUs: "Nobody's SMS go out right now",
       byUsText: "We paused the sending for everyone for a while. There is nothing you need to do. Waiting SMS go out as soon as it is on again.",
+    },
+    warning: {
+      first: { title: "Warning: this cannot be sent", text: "If something like this happens again, your account can be banned." },
+      held: {
+        title: "All sending is turned off for your account",
+        text: "There were several tries to send something that is not allowed. If it happens again, your account can be banned.",
+      },
+      tried: {
+        CAMPAIGN: "This text was in a campaign on {date}:",
+        API: "This text came with your API key on {date}:",
+        VOICE: "This recording for calls was stopped on {date}:",
+      },
     },
     login: {
       title: "Login",
@@ -323,6 +348,7 @@ export const securityCopy = defineCopy({
         "kyc.submitted": "Papers handed in",
         "kyc.approved": "Papers approved",
         "kyc.sent_back": "Papers sent back",
+        "customer.warned": "Warning about something that is not allowed",
         "customer.suspended": "Account suspended",
         "customer.allowed": "Account works again",
         "recharge.accepted": "Recharge added",

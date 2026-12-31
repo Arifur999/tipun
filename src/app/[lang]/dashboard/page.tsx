@@ -5,6 +5,7 @@ import { Overview } from "@/components/modules/Overview/Overview";
 import { AccountCard } from "@/components/modules/Panel/AccountCard";
 import { ConfirmNotice } from "@/components/modules/Panel/ConfirmNotice";
 import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
+import { WarningNotice } from "@/components/modules/Security/WarningNotice";
 import { PriceNotice } from "@/components/modules/Wallet/PriceNotice";
 import { errorsCopy } from "@/copy/errors";
 import { overviewCopy } from "@/copy/overview";
@@ -32,6 +33,7 @@ export default async function DashboardPage() {
       </div>
       {!me.emailVerified && <ConfirmNotice lang={lang} t={panel.t} errors={errorsCopy[lang]} email={me.email} />}
       <KycNotice me={me} />
+      <WarningNotice me={me} />
       <StoppedNotice me={me} />
       {business && <PriceNotice senderName={business.senderName} />}
       {business && <LiveCard />}

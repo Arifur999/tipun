@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { KycNotice } from "@/components/modules/Kyc/KycNotice";
+import { WarningNotice } from "@/components/modules/Security/WarningNotice";
 import { NewVoice } from "@/components/modules/Voice/NewVoice";
 import { VoiceList } from "@/components/modules/Voice/VoiceList";
 import { errorsCopy } from "@/copy/errors";
@@ -25,6 +26,7 @@ export default async function VoicesPage() {
         <p className="text-muted">{t.text}</p>
       </div>
       <KycNotice me={me} />
+      <WarningNotice me={me} />
       {callsAreOn ? (
         <div className="row items-stretch gap-5">
           {isChecked && <NewVoice lang={lang} t={t} errors={errorsCopy[lang]} />}
@@ -32,6 +34,7 @@ export default async function VoicesPage() {
             <h2 className="t2">{t.say}</h2>
             <p className="text-lg">{t.script.replace("{business}", () => me.business?.name ?? me.name)}</p>
             <p className="mt-auto pt-2 text-muted">{t.keys}</p>
+            <p className="font-medium">{t.rule}</p>
           </aside>
         </div>
       ) : (

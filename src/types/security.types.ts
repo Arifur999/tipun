@@ -38,6 +38,13 @@ export interface Safety {
   spentToday: string;
 }
 
+/** What the customer hears after trying to send something that is not allowed. It never says that we look at the account. */
+export interface Warning {
+  /** Nothing goes out any more */
+  held: boolean;
+  warning: { kind: "CAMPAIGN" | "API" | "VOICE"; text: string; at: string; reason: string | null } | null;
+}
+
 export interface Activity {
   id: string;
   action: string;

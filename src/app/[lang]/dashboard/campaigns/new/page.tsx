@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { CampaignForm } from "@/components/modules/Campaign/CampaignForm";
 import { KycNotice } from "@/components/modules/Kyc/KycNotice";
+import { WarningNotice } from "@/components/modules/Security/WarningNotice";
 import { campaignsCopy } from "@/copy/campaigns";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
@@ -61,6 +62,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
         <p className="text-muted">{t.form.text}</p>
       </div>
       <KycNotice me={me} />
+      <WarningNotice me={me} />
       <CampaignForm
         key={from ?? wanted}
         lang={lang}
