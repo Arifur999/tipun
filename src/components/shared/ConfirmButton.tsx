@@ -1,0 +1,66 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, type MouseEvent } from "react";
+import type { ErrorsCopy } from "@/copy/errors";
+import { useSubmit } from "@/hooks/useSubmit";
+import { failureText } from "@/lib/failureText";
+import type { Lang } from "@/lib/i18n";
+import type { ActionResult } from "@/types/api.types";
+
+interface ConfirmButtonProps {
+  lang: Lang;
+  errors: ErrorsCopy;
+  label: string;
+  /** What the button says once it was pressed, such as "Yes, delete" */
+  sure: string;
+  no: string;
+  /** Which row it belongs to, for people who do not see the row */
+  about?: string;
+  action: () => Promise<ActionResult<void>>;
+  /** Where to go afterwards. Without it the page loads its data again. */
+  goTo?: string;
+}
+
+/** A button for things that cannot be undone: the first press asks, the second one does it. */
+export function ConfirmButton({ lang, errors, label, sure, no, about, action, goTo }: ConfirmButtonProps) {
+  const router = useRouter();
+  const [asking, setAsking] = useState(false);
+  const { pending, failure, submit } = useSubmit();
+
+  const press = (event: MouseEvent) => {
+    // The second half of a double click is no answer
+    if (event.detail > 1) return;
+    if (!asking) return setAsking(true);
+    submit(action, () => {
+      setAsking(false);
+      if (goTo) router.push(goTo);
+      else router.refresh();
+    });
+  };
+
+  const text = asking ? sure : label;
+  return (
+    <span className="row justify-end gap-2 md:justify-start">
+      {failure && (
+        <span role="alert" className="font-medium">
+          {failureText(lang, errors, failure)}
+        </span>
+      )}
+      <button
+        type="button"
+        className={`btn ${asking ? "btn-black" : "btn-white"}`}
+        aria-label={about && `${text}: ${about}`}
+        disabled={pending}
+        onClick={press}
+      >
+        {text}
+      </button>
+      {asking && (
+        <button type="button" className="btn btn-white" disabled={pending} onClick={() => setAsking(false)}>
+          {no}
+        </button>
+      )}
+    </span>
+  );
+}
