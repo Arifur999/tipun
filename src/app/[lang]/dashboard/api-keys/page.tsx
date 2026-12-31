@@ -3,6 +3,7 @@ import Link from "next/link";
 import { KeyTable } from "@/components/modules/ApiKey/KeyTable";
 import { NewKeyCard } from "@/components/modules/ApiKey/NewKeyCard";
 import { WebhookCard } from "@/components/modules/ApiKey/WebhookCard";
+import { KycNotice } from "@/components/modules/Kyc/KycNotice";
 import { apiKeysCopy } from "@/copy/apiKeys";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ApiKeysPage() {
-  await requireMe();
+  const me = await requireMe();
   const { lang, t } = await getCopy(apiKeysCopy);
   return (
     <div className="stack gap-5">
@@ -28,6 +29,7 @@ export default async function ApiKeysPage() {
           {t.docs}
         </Link>
       </div>
+      <KycNotice me={me} />
       <KeyTable />
       <div className="row items-start gap-5">
         <NewKeyCard lang={lang} t={t} errors={errorsCopy[lang]} />
