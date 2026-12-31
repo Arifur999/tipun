@@ -30,6 +30,8 @@ export function LimitCard({ lang, t, errors, safety }: SecurityWords & { safety:
       () => setLimitAction({ dailyLimit: amount, password }),
       () => {
         setSaid(amount.trim() ? t.limit.saved : t.limit.removed);
+        // The password box and the button are gone now
+        form.current?.querySelector<HTMLElement>('[name="dailyLimit"]')?.focus();
         router.refresh();
       },
     );
