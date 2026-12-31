@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { moveCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
+import { ActionButton } from "@/components/shared/ActionButton";
 import { campaignsCopy } from "@/copy/campaigns";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
@@ -6,7 +8,6 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import { campaignService } from "@/services/campaign.services";
 import { KeepLooking } from "./KeepLooking";
-import { MoveButton } from "./MoveButton";
 
 /** The campaign that is running right now. Nothing at all when there is none. */
 export async function LiveCard() {
@@ -14,6 +15,7 @@ export async function LiveCard() {
   const [newest] = (await campaignService.all("live", 1)).items;
   if (!newest) return null;
   const campaign = await campaignService.get(newest.id);
+  const isPaused = campaign.state === "PAUSED";
   const count = (value: number) => formatNumber(lang, value);
   const facts = [
     campaign.hasLink ? { name: t.live.confirmed, value: count(campaign.replies.CONFIRMED) } : { name: t.live.sent, value: count(campaign.counts.SENT) },
@@ -34,7 +36,12 @@ export async function LiveCard() {
         </div>
       ))}
       <div className="row gap-2.5">
-        <MoveButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} paused={campaign.state === "PAUSED"} />
+        <ActionButton
+          lang={lang}
+          errors={errorsCopy[lang]}
+          label={isPaused ? t.resume : t.pause}
+          action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
+        />
         <Link href={localHref(lang, `/dashboard/campaigns/${campaign.id}`)} className="btn btn-line" prefetch={false}>
           {t.live.open}
         </Link>

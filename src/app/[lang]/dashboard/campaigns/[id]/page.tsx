@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { cancelCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
+import { cancelCampaignAction, moveCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
 import { ExcelButton } from "@/components/modules/Campaign/ExcelButton";
 import { KeepLooking } from "@/components/modules/Campaign/KeepLooking";
-import { MoveButton } from "@/components/modules/Campaign/MoveButton";
 import { Results } from "@/components/modules/Campaign/Results";
 import { SmsTable } from "@/components/modules/Campaign/SmsTable";
+import { ActionButton } from "@/components/shared/ActionButton";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { readPage } from "@/components/shared/Pager";
 import { readTab } from "@/components/shared/Tabs";
@@ -35,6 +35,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
   if (state === "DRAFT") redirect(copyHref);
 
   const isOver = state === "FINISHED" || state === "CANCELLED";
+  const isPaused = state === "PAUSED";
   const isSleeping = state === "LIVE" && campaign.sleeping;
   const time = state === "NEXT" ? startAt : settledAt;
   return (
@@ -51,7 +52,14 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
           <Link href={localHref(lang, "/dashboard/campaigns")} className="btn btn-white">
             {t.all}
           </Link>
-          {(state === "LIVE" || state === "PAUSED") && <MoveButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} paused={state === "PAUSED"} />}
+          {(state === "LIVE" || isPaused) && (
+            <ActionButton
+              lang={lang}
+              errors={errorsCopy[lang]}
+              label={isPaused ? t.resume : t.pause}
+              action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
+            />
+          )}
           {isOver ? (
             <>
               <ExcelButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} name={campaign.name} />
