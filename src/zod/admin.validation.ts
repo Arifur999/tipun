@@ -25,6 +25,12 @@ const reason = z
 const id = z.uuid();
 
 export const reasonSchema = z.object({ id, reason });
+/** Harmful makes the SMS about it a warning, and puts the customer on the page with suspicious accounts. */
+export const refuseSchema = reasonSchema.extend({ harmful: z.boolean() });
+const seenAt = z.iso.datetime();
+/** The time says what was on the screen, so a try that came in meanwhile stays open. */
+export const fineSchema = z.object({ id, seenAt });
+export const warnSchema = z.object({ id, seenAt, reason });
 export const withPasswordSchema = z.object({ id, password });
 export const paperSchema = z.object({ id, kind: z.enum(KYC_FILES) });
 /** The time says which papers were looked at. An empty reason approves. */
@@ -63,6 +69,9 @@ export const pricesSchema = z.object({ SMS: rate, BRAND_SMS: rate, CALL_MINUTE: 
 export const rulesSchema = z.object({ off: z.array(z.enum(RULES)), password });
 
 export type ReasonInput = z.input<typeof reasonSchema>;
+export type RefuseInput = z.input<typeof refuseSchema>;
+export type FineInput = z.input<typeof fineSchema>;
+export type WarnInput = z.input<typeof warnSchema>;
 export type WithPasswordInput = z.input<typeof withPasswordSchema>;
 export type DecideInput = z.input<typeof decideSchema>;
 export type AcceptInput = z.input<typeof acceptSchema>;

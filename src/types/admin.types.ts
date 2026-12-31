@@ -24,7 +24,7 @@ export interface Today {
   costUnknown: boolean;
   /** Who spent the most today */
   top: { id: string; name: string; kind: BusinessKind; spent: string }[];
-  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number };
+  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number; watched: number };
 }
 
 /** The lists that need a decision and the ones that had it */
@@ -87,6 +87,49 @@ export interface RuleSwitch {
 export const VOICE_TABS = ["waiting", "approved"] as const;
 export type VoiceTab = (typeof VOICE_TABS)[number];
 
+export const WATCH_TABS = ["open", "done"] as const;
+export type WatchTab = (typeof WATCH_TABS)[number];
+
+/** One thing a customer tried to send that is not allowed */
+export interface Flag {
+  id: string;
+  kind: "CAMPAIGN" | "API" | "VOICE";
+  /** MARKED means one of us said so */
+  rule: "HARM" | "SCAM" | "MARKED";
+  /** The text, or the name of a recording */
+  text: string;
+  times: number;
+  /** The person who pressed the button, or the name of the key */
+  who: string | null;
+  firstAt: string;
+  lastAt: string;
+  ending: "FINE" | "WARNED" | "SUSPENDED" | null;
+  reason: string | null;
+}
+
+/** One customer with what they tried */
+export interface Watched {
+  business: { id: string; name: string; kind: BusinessKind; createdAt: string };
+  owner: { name: string; phone: string };
+  /** Nothing of them goes out, because they tried too often */
+  heldAt: string | null;
+  suspendedAt: string | null;
+  /** All tries together */
+  times: number;
+  /** How often we warned or suspended them before */
+  before: number;
+  /** The newest few */
+  flags: Flag[];
+}
+
+/** One text a customer sent, however many people got it */
+export interface SentText {
+  text: string;
+  campaign: string | null;
+  count: number;
+  lastAt: string;
+}
+
 export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended"] as const;
 export type CustomerTab = (typeof CUSTOMER_TABS)[number];
 
@@ -110,6 +153,8 @@ export interface CustomerDetail extends Customer {
   sender: { on: string | null; asked: string | null };
   /** Since when they stopped their own sending */
   stoppedAt: string | null;
+  /** Since when nothing goes out, because they tried too often to send something that is not allowed */
+  heldAt: string | null;
   liveKeys: number;
   owner: { name: string; phone: string; email: string; emailVerified: boolean; appOn: boolean };
   /** The last changes of the balance */

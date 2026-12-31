@@ -12,18 +12,24 @@ import type {
   Price,
   RechargeToCheck,
   RuleSwitch,
+  SentText,
   Today,
   VoiceTab,
+  Watched,
+  WatchTab,
   WorkTab,
 } from "@/types/admin.types";
 import type { VoiceToHear } from "@/types/voice.types";
 import type {
   AcceptInput,
   DecideInput,
+  FineInput,
   LogInput,
   PricesInput,
   ReasonInput,
+  RefuseInput,
   RulesInput,
+  WarnInput,
   WithPasswordInput,
   balanceSchema,
   ownPricesSchema,
@@ -33,7 +39,7 @@ import type {
 import type { IdInput } from "@/zod/id";
 import type { PasswordOnlyInput } from "@/zod/security.validation";
 
-const at = (list: "kyc" | "recharges" | "campaigns" | "voices" | "customers", id: string) => `/admin/${list}/${encodeURIComponent(id)}`;
+const at = (list: "kyc" | "recharges" | "campaigns" | "voices" | "watch" | "customers", id: string) => `/admin/${list}/${encodeURIComponent(id)}`;
 
 /** Everything only a Super Admin may see or do. The API checks that on every call. */
 export const adminService = {
@@ -54,11 +60,17 @@ export const adminService = {
 
   campaigns: (page: number) => httpClient.getPage<CampaignToRead>("/admin/campaigns", { page }),
   releaseCampaign: ({ id }: IdInput) => httpClient.post<undefined>(`${at("campaigns", id)}/release`),
-  refuseCampaign: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("campaigns", id)}/refuse`, { reason }),
+  refuseCampaign: ({ id, ...refusal }: RefuseInput) => httpClient.post<undefined>(`${at("campaigns", id)}/refuse`, refusal),
   voices: (tab: VoiceTab, page: number) => httpClient.getPage<VoiceToHear>("/admin/voices", { tab, page }),
   voiceSound: ({ id }: IdInput) => httpClient.getFile(`${at("voices", id)}/sound`),
   approveVoice: ({ id }: IdInput) => httpClient.post<undefined>(`${at("voices", id)}/approve`),
-  refuseVoice: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("voices", id)}/refuse`, { reason }),
+  refuseVoice: ({ id, ...refusal }: RefuseInput) => httpClient.post<undefined>(`${at("voices", id)}/refuse`, refusal),
+
+  watched: (tab: WatchTab, page: number) => httpClient.getPage<Watched>("/admin/watch", { tab, page }),
+  watchFine: ({ id, seenAt }: FineInput) => httpClient.post<undefined>(`${at("watch", id)}/fine`, { seenAt }),
+  watchWarn: ({ id, ...warning }: WarnInput) => httpClient.post<undefined>(`${at("watch", id)}/warn`, warning),
+  /** Written in the log once an hour */
+  messages: (id: string, page: number) => httpClient.getPage<SentText>(`${at("customers", id)}/messages`, { page }),
 
   rules: () => httpClient.get<RuleSwitch[]>("/admin/rules"),
   saveRules: (form: RulesInput) => httpClient.put<undefined>("/admin/rules", form),
