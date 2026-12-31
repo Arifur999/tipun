@@ -8,6 +8,7 @@ const PATHS = {
   grid: <path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z" />,
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" />,
   money: <path d="M3 6h18v13H3zM3 10h18M16 15h2" />,
+  people: <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />,
   tag: <path d="M3.5 11V3.5H11l9.5 9.5-7.5 7.5zM7.5 7.5h.01" />,
 } satisfies Record<string, ReactNode>;
 

@@ -13,6 +13,7 @@ export async function PanelNav() {
   const { lang, t } = await getCopy(panelCopy);
   const links: PanelLink[] = [
     { href: "/dashboard", label: t.start, icon: "grid" },
+    { href: "/dashboard/contacts", label: t.contacts, icon: "people" },
     { href: "/dashboard/recharge", label: t.recharge, icon: "money" },
     { href: "/docs", label: t.docs, icon: "code" },
     { href: "/pricing", label: t.pricing, icon: "tag" },
