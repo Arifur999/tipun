@@ -30,6 +30,7 @@ export async function WeekCard({ days, costUnknown }: { days: AdminDay[]; costUn
         columns={[
           { name: t.today.day },
           { name: "SMS", end: true },
+          { name: t.today.calls, end: true },
           { name: t.today.sales, end: true },
           ...(costUnknown
             ? []
@@ -38,11 +39,12 @@ export async function WeekCard({ days, costUnknown }: { days: AdminDay[]; costUn
                 { name: t.today.dayProfit, end: true },
               ]),
         ]}
-        rows={days.toReversed().map(({ day, sms, sales, cost, profit }) => ({
+        rows={days.toReversed().map(({ day, sms, calls, sales, cost, profit }) => ({
           id: day,
           cells: [
             formatDate(lang, day),
             formatNumber(lang, sms),
+            formatNumber(lang, calls),
             formatMoney(lang, sales),
             ...(costUnknown ? [] : [formatMoney(lang, cost), <strong key="profit">{formatMoney(lang, profit)}</strong>]),
           ],
