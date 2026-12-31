@@ -45,7 +45,7 @@ export function EmailRow({ me, ...words }: SecurityWords & { me: Pick<Me, "email
             />
           )}
           action={(read) => changeEmailAction({ email: read("email"), password: read("password") })}
-          onDone={() => done(t.login.emailSaved)}
+          onDone={({ sent }) => done(sent ? t.login.emailSaved : t.login.emailSame)}
         />
       )}
     </SettingRow>

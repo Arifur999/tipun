@@ -9,7 +9,7 @@ import type { appCodeSchema, changeEmailSchema, changePasswordSchema, passwordOn
 export const accountService = {
   mine: () => httpClient.get<Account>("/account"),
   changePassword: (form: z.output<typeof changePasswordSchema>) => httpClient.post<undefined>("/account/password", form),
-  changeEmail: (form: z.output<typeof changeEmailSchema>) => httpClient.post<undefined>("/account/email", form),
+  changeEmail: (form: z.output<typeof changeEmailSchema>) => httpClient.post<{ sent: boolean }>("/account/email", form),
   logOutOthers: () => httpClient.remove("/account/devices"),
   logOutOne: ({ id }: IdInput) => httpClient.remove(`/account/devices/${encodeURIComponent(id)}`),
   startApp: async (form: z.output<typeof passwordOnlySchema>): Promise<AppSetup> => {
