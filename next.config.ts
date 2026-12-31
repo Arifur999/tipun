@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { securityHeaders } from "./src/lib/securityHeaders";
+import { PAPER_HEADERS, PAPER_PATH, securityHeaders } from "./src/lib/securityHeaders";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -23,7 +23,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  headers: async () => [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "production") }],
+  headers: async () => [
+    { source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "production") },
+    { source: PAPER_PATH, headers: PAPER_HEADERS },
+  ],
 };
 
 export default nextConfig;

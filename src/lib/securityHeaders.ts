@@ -1,3 +1,10 @@
+/** Where papers of customers are served. next.config.ts sends these instead of the usual ones, because its headers win over those of a route. */
+export const PAPER_PATH = "/:lang(en)?/admin/kyc/:id/papers/:kind";
+export const PAPER_HEADERS = [
+  { key: "Content-Security-Policy", value: "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+];
+
 /**
  * Sent with every page. Nothing may load from another site, and no other site may put these pages in a frame.
  * Inline scripts stay allowed because Next.js writes its own into pages that are built ahead of time.
