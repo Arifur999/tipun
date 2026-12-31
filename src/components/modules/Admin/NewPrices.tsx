@@ -30,7 +30,7 @@ export function NewPrices({ rates, ...words }: AdminWords & { rates: (Rate & { s
                         inputMode="decimal"
                         autoComplete="off"
                         maxLength={12}
-                        defaultValue={buy}
+                        defaultValue={Number(buy) ? buy : ""}
                         problem={isWrong(`${service}.buy`) && t.buyProblem}
                       />
                       <Field

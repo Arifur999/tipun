@@ -17,9 +17,9 @@ export async function PriceTable({ title, rates }: { title: string; rates: (Rate
           id: service,
           cells: [
             t.services[service],
-            formatFineRate(lang, Number(buy)),
+            Number(buy) ? formatFineRate(lang, Number(buy)) : t.unknown,
             formatFineRate(lang, Number(sell)),
-            <strong key="profit">{formatFineRate(lang, Number(sell) - Number(buy))}</strong>,
+            <strong key="profit">{Number(buy) ? formatFineRate(lang, Number(sell) - Number(buy)) : "-"}</strong>,
           ],
         }))}
       />
