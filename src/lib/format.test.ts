@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTime, formatMoney, formatNumber, formatRate, formatTaka } from "./format";
+import { formatDate, formatDateTime, formatFineRate, formatMoney, formatNumber, formatRate, formatShortTaka, formatTaka, formatWeekday } from "./format";
 
 describe("format", () => {
   it("writes numbers in the digits of the page", () => {
@@ -10,6 +10,21 @@ describe("format", () => {
   it("always shows both paisa digits in a rate", () => {
     expect(formatRate("bn", 0.4)).toBe("৳০.৪০");
     expect(formatRate("en", 0.6)).toBe("৳0.60");
+  });
+
+  it("shows all four digits of a supplier price", () => {
+    expect(formatFineRate("en", 0.2875)).toBe("৳0.2875");
+    expect(formatFineRate("en", 0.4)).toBe("৳0.40");
+    expect(formatFineRate("en", 0.42 - 0.2875)).toBe("৳0.1325");
+  });
+
+  it("shortens large amounts above a bar", () => {
+    expect(formatShortTaka("en", 9_999)).toBe("৳9,999");
+    expect(formatShortTaka("en", 12_340)).toBe("৳12.3K");
+  });
+
+  it("names the day of a date in Bangladesh", () => {
+    expect(formatWeekday("en", "2026-12-31")).toBe("Thu");
   });
 
   it("shows paisa only when there are any", () => {
