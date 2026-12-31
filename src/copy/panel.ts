@@ -1,0 +1,53 @@
+import { defineCopy } from "@/lib/i18n";
+
+/** The customer panel. */
+export const panelCopy = defineCopy({
+  bn: {
+    pageTitle: "প্যানেল",
+    menuLabel: "প্যানেলের মেনু",
+    area: "কাস্টমার প্যানেল",
+    language: "ভাষা",
+    start: "শুরু",
+    docs: "API ডকস",
+    pricing: "দাম",
+    logout: "লগ আউট",
+    loading: "খুলছে",
+    welcome: "স্বাগতম, {name}",
+    welcomeText: "আপনার অ্যাকাউন্ট তৈরি।",
+    account: "আপনার অ্যাকাউন্ট",
+    kind: "ধরন",
+    kinds: { OWN_BUSINESS: "নিজের ব্যবসা", SOFTWARE_COMPANY: "সফটওয়্যার কোম্পানি" },
+    phone: "মোবাইল",
+    email: "ইমেইল",
+    login: "লগইন",
+    loginValue: "পাসওয়ার্ড আর মোবাইলের কোড, দুটোই লাগে",
+    next: "এরপর যা আসছে",
+    nextText: "এই অংশগুলো এখন তৈরি হচ্ছে।",
+    coming: ["টাকা রিচার্জ আর খরচের হিসাব", "নম্বরের তালিকা", "SMS আর কলের ক্যাম্পেইন", "নিজের সফটওয়্যারের জন্য API key"],
+  },
+  en: {
+    pageTitle: "Panel",
+    menuLabel: "Panel menu",
+    area: "Customer panel",
+    language: "Language",
+    start: "Start",
+    docs: "API docs",
+    pricing: "Pricing",
+    logout: "Log out",
+    loading: "Opening",
+    welcome: "Welcome, {name}",
+    welcomeText: "Your account is ready.",
+    account: "Your account",
+    kind: "Type",
+    kinds: { OWN_BUSINESS: "My business", SOFTWARE_COMPANY: "Software company" },
+    phone: "Mobile",
+    email: "Email",
+    login: "Login",
+    loginValue: "Needs both the password and a code from your mobile",
+    next: "What comes next",
+    nextText: "We are building these parts now.",
+    coming: ["Recharge and a list of what you spent", "Lists of numbers", "SMS and call campaigns", "API keys for your own software"],
+  },
+});
+
+export type PanelCopy = (typeof panelCopy)["bn"];
