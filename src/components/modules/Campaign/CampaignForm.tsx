@@ -7,6 +7,7 @@ import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import type { CampaignsCopy } from "@/copy/campaigns";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
+import { ignoreDoubleClick, isSecondClick } from "@/lib/doubleClick";
 import { readTimeField, timeFieldOf, type StartTimes } from "@/lib/dhakaTime";
 import { failureText } from "@/lib/failureText";
 import { formatNumber } from "@/lib/format";
@@ -107,7 +108,7 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
   };
 
   const onTest = (event: MouseEvent) => {
-    if (event.detail > 1 || !isReady()) return;
+    if (isSecondClick(event) || !isReady()) return;
     setTested(false);
     submit(
       async () => {
@@ -124,7 +125,8 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
 
   return (
     <form onSubmit={onStart} noValidate className="row items-start gap-5">
-      <div className="stack min-w-0 flex-[7_1_420px] gap-5">
+      {/* Closed while a draft is on its way, or the cost that comes back would be for an older text */}
+      <fieldset disabled={pending} className="stack min-w-0 flex-[7_1_420px] gap-5">
         <ListPicker
           lang={lang}
           t={t.form}
@@ -143,7 +145,7 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
           onOther={changing(setOther)}
           problem={checked && !timeIsFine && t.form.pickLater}
         />
-      </div>
+      </fieldset>
       <CostCard lang={lang} t={t.form} price={price} estimate={estimate} balance={balance}>
         {price?.people === 0 && <p role="alert">{t.form.nobody}</p>}
         {failure && (
@@ -152,7 +154,7 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
           </p>
         )}
         {isEnough && price?.people !== 0 && (
-          <button type="submit" className="btn btn-big btn-white" disabled={pending}>
+          <button type="submit" className="btn btn-big btn-white" disabled={pending} onClick={ignoreDoubleClick}>
             {price ? t.form.sure.replace("{count}", formatNumber(lang, price.people)) : t.form.go}
           </button>
         )}
