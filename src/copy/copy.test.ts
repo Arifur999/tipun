@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { adminCopy } from "./admin";
 import { apiKeysCopy } from "./apiKeys";
+import { areasCopy } from "./areas";
 import { authCopy } from "./auth";
 import { campaignsCopy } from "./campaigns";
 import { contactsCopy } from "./contacts";
+import { districtsCopy } from "./districts";
 import { docsCopy } from "./docs";
 import { errorsCopy } from "./errors";
 import { homeCopy } from "./home";
@@ -14,6 +16,7 @@ import { pricingCopy } from "./pricing";
 import { replyCopy } from "./reply";
 import { securityCopy } from "./security";
 import { siteCopy } from "./site";
+import { voicesCopy } from "./voices";
 import { walletCopy } from "./wallet";
 
 /** Where every text sits, with list items numbered, so a sentence missing in one language shows up. */
@@ -34,6 +37,9 @@ describe("copy", () => {
       walletCopy,
       contactsCopy,
       campaignsCopy,
+      voicesCopy,
+      areasCopy,
+      districtsCopy,
       replyCopy,
       apiKeysCopy,
       kycCopy,
