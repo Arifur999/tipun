@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useLayoutEffect, useState, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
+import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { isSecondClick } from "@/lib/doubleClick";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
@@ -28,11 +29,8 @@ interface ConfirmButtonProps<T> {
 /** A button for things that cannot be undone: the first press asks, the second one does it. */
 export function ConfirmButton<T>({ lang, errors, label, sure, no, about, action, onDone, goTo }: ConfirmButtonProps<T>) {
   const router = useRouter();
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useUntilLeave(false);
   const { pending, failure, submit } = useSubmit();
-
-  // Next.js keeps a page that was left and shows it again later. By then nobody remembers that they pressed the button.
-  useLayoutEffect(() => () => setAsking(false), []);
 
   const press = (event: MouseEvent) => {
     // The second half of a double click is no answer
