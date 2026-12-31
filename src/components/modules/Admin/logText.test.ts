@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import { logText } from "./logText";
+
+describe("logText", () => {
+  it("puts the short names of the API into words", () => {
+    expect(logText("en", { action: "kyc.opened", note: "TRADE_LICENSE" })).toBe("Paper opened: Trade license");
+    expect(logText("en", { action: "rules.changed", note: "off: LINK, MANY" })).toBe(
+      "Rules for holding campaigns changed: off: An unknown or shortened link, Suddenly many more people",
+    );
+    expect(logText("en", { action: "price.changed", note: "SMS 0.40 (0.2875), CALL_MINUTE 0.60 (0.46)" })).toBe(
+      "New prices: One SMS 0.40 (0.2875), Calls, per minute 0.60 (0.46)",
+    );
+  });
+
+  it("leaves what a person typed alone", () => {
+    expect(logText("en", { action: "kyc.sent_back", note: "PAPERS: The TIN is missing" })).toBe("Papers sent back: Business papers: The TIN is missing");
+    expect(logText("en", { action: "customer.suspended", note: "SMS with a PIN" })).toBe("Account suspended: SMS with a PIN");
+  });
+
+  it("has words for something it does not know yet", () => {
+    expect(logText("en", { action: "constructor", note: null })).toBe("Something else");
+  });
+});
