@@ -28,6 +28,13 @@ async function visitorHeaders() {
   };
 }
 
+/** What goes along to the API: JSON, or a file as it is */
+function bodyOf(body: unknown) {
+  if (body === undefined) return {};
+  if (body instanceof Blob) return { type: body.type, content: body };
+  return { type: "application/json", content: JSON.stringify(body) };
+}
+
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 /** Calls the Tipun API from our server. Anything but a success is thrown as an ApiError. */
@@ -41,12 +48,13 @@ async function http<T>(method: Method, path: string, body?: unknown): Promise<Ap
     throw new ApiError("UNAVAILABLE");
   }
 
+  const { type, content } = bodyOf(body);
   let res: Response;
   try {
     res = await fetch(`${apiUrl}/api/v1${path}`, {
       method,
-      headers: { ...visitor, "x-web-key": webAppKey, ...(body !== undefined && { "content-type": "application/json" }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: { ...visitor, "x-web-key": webAppKey, ...(type && { "content-type": type }) },
+      body: content,
       cache: "no-store",
       signal: AbortSignal.timeout(15_000),
     });
