@@ -8,6 +8,7 @@ import { docsCopy } from "./docs";
 import { errorsCopy } from "./errors";
 import { homeCopy } from "./home";
 import { kycCopy } from "./kyc";
+import { overviewCopy } from "./overview";
 import { panelCopy } from "./panel";
 import { pricingCopy } from "./pricing";
 import { replyCopy } from "./reply";
@@ -29,6 +30,7 @@ describe("copy", () => {
       authCopy,
       errorsCopy,
       panelCopy,
+      overviewCopy,
       walletCopy,
       contactsCopy,
       campaignsCopy,
