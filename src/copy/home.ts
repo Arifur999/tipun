@@ -51,6 +51,14 @@ interface HomeCopy {
   notebook: { heading: string; lines: NotebookLine[]; left: string; leftCount: string; title: string; text: string; button: string };
   followUp: { title: string; titleHand: string; text: string; photoAlt: string; steps: Step[] };
   uses: { title: string; shop: UseCopy; courier: UseCopy; area: UseCopy };
+  area: {
+    title: string;
+    titleHand: string;
+    text: string;
+    honest: string;
+    button: string;
+    sample: { title: string; rows: { name: string; value: string }[]; message: string };
+  };
   developers: { title: string; points: string[]; docs: string; rates: string; tabsLabel: string; tabs: { sms: string; otp: string; call: string } };
   rates: { title: string; button: string; sms: RateCopy; call: RateCopy; brand: RateCopy };
   safety: { title: string; points: string[]; screenAlt: string };
@@ -143,6 +151,23 @@ export const homeCopy = defineCopy<HomeCopy>({
         photoAlt: "পুরান ঢাকার ব্যস্ত রাস্তা, রিকশার সারি",
       },
     },
+    area: {
+      title: "নম্বর নেই? শুধু",
+      titleHand: "এলাকার নাম বলুন",
+      text: "ধরুন সোনাইমুড়ীতে নতুন দোকান খুলেছেন, কিন্তু সেখানকার কারো নম্বর নেই। এলাকা আর লেখা দিন। কতজনের কাছে যাবে আর মোট কত লাগবে, আগে জানাব। রাজি হলে তবেই টাকা কাটবে।",
+      honest: "এলাকার সবার কাছে যাবে, এমন কথা দেওয়া যায় না। যতজনের কাছে সত্যি যাবে, দাম শুধু ততজনের।",
+      button: "এলাকা ধরে পাঠাতে চাই",
+      sample: {
+        title: "নমুনা অর্ডার",
+        rows: [
+          { name: "জেলা", value: "নোয়াখালী" },
+          { name: "উপজেলা", value: "সোনাইমুড়ী, চাটখিল" },
+          { name: "কাদের কাছে", value: "দোকানদার" },
+          { name: "কী যাবে", value: "SMS" },
+        ],
+        message: "সোনাইমুড়ী বাজারে নুসরাত ফ্যাশনের নতুন দোকান। শুক্রবার পর্যন্ত ২০% ছাড়।",
+      },
+    },
     developers: {
       title: "সফটওয়্যার কোম্পানি? এক API-তেই SMS, OTP আর কল",
       points: ["প্রতি ক্লায়েন্টের আলাদা key, আলাদা সীমা, আলাদা হিসাব", "টেস্ট key দিয়ে কাজ মেলান, টাকা কাটবে না", "কে কী চাপল, webhook-এ আপনার সিস্টেমে চলে যাবে"],
@@ -180,6 +205,10 @@ export const homeCopy = defineCopy<HomeCopy>({
         {
           ask: "আমার দোকানের নামে SMS যাবে?",
           answer: "যাবে। ট্রেড লাইসেন্স আর অনুমতিপত্র যাচাইয়ের পর নামটা অনুমোদন হলে নম্বরের বদলে আপনার নাম দেখাবে।",
+        },
+        {
+          ask: "কারো নম্বর নেই, শুধু এলাকা জানি। পাঠানো যাবে?",
+          answer: "যাবে। জেলা, উপজেলা আর লেখা দিন। কতজনের কাছে যাবে আর কত লাগবে, আগে জানাব। রাজি হলে তবেই টাকা কাটবে। কারো নম্বর আপনাকে দেওয়া হবে না।",
         },
         { ask: "কেউ কল না ধরলে টাকা কাটে?", answer: `না। ধরলে ${callRate("bn")} কাটে। একটা কল সর্বোচ্চ ১ মিনিট চলে।` },
         {
@@ -273,6 +302,23 @@ export const homeCopy = defineCopy<HomeCopy>({
         photoAlt: "A busy street in Old Dhaka with a row of rickshaws",
       },
     },
+    area: {
+      title: "No numbers? Just",
+      titleHand: "name the area",
+      text: "Say you opened a shop in Sonaimuri and have nobody's number there. Give us the area and the message. We tell you first how many people it can reach and what it costs in all. You pay only once you say yes.",
+      honest: "Nobody can promise that everyone in an area gets it. You pay only for the people it really reached.",
+      button: "I want to send by area",
+      sample: {
+        title: "A sample order",
+        rows: [
+          { name: "District", value: "Noakhali" },
+          { name: "Upazila", value: "Sonaimuri, Chatkhil" },
+          { name: "Who should get it", value: "Shop owners" },
+          { name: "What goes out", value: "SMS" },
+        ],
+        message: "Nusrat Fashion has a new shop at Sonaimuri Bazar. 20% off until Friday.",
+      },
+    },
     developers: {
       title: "Software company? SMS, OTP and calls in one API",
       points: [
@@ -314,6 +360,11 @@ export const homeCopy = defineCopy<HomeCopy>({
         {
           ask: "Can SMS go out in my shop's name?",
           answer: "Yes. We check your trade license and authorization letter. Once the name is approved, people see your name instead of a number.",
+        },
+        {
+          ask: "I have no numbers, only an area. Can I send to it?",
+          answer:
+            "Yes. Give us the district, the upazila and the message. We tell you first how many people it can reach and what it costs, and you pay only once you say yes. You are not given anyone's number.",
         },
         { ask: "Do I pay if nobody answers the call?", answer: `No. An answered call costs ${callRate("en")} and lasts 1 minute at most.` },
         {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/tipun-home.css";
+import { Area } from "@/components/modules/Home/Area";
 import { Developers } from "@/components/modules/Home/Developers";
 import { FollowUp } from "@/components/modules/Home/FollowUp";
 import { Hero } from "@/components/modules/Home/Hero";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <Notebook />
       <FollowUp />
       <Uses />
+      <Area />
       <Developers />
       <Rates />
       <Safety />
