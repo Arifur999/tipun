@@ -1,0 +1,19 @@
+import type { ReactNode } from "react";
+
+/** Stroke icons drawn in the design, so the line weight matches it exactly. */
+const PATHS = {
+  check: <path d="M5 12.5 10 17.5 19.5 7" />,
+  mail: <path d="M4 6h16v12H4zM4.5 7 12 13l7.5-6" />,
+  phone: <path d="M6 3.5h3.2l1.6 4.3-2.1 1.6a12 12 0 0 0 5.9 5.9l1.6-2.1 4.3 1.6V18a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z" />,
+  grid: <path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z" />,
+} satisfies Record<string, ReactNode>;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, className = "" }: { name: IconName; className?: string }) {
+  return (
+    <svg className={`icon ${className}`.trim()} viewBox="0 0 24 24" aria-hidden="true">
+      {PATHS[name]}
+    </svg>
+  );
+}
