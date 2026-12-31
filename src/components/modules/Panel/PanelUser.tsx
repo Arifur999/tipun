@@ -1,13 +1,13 @@
 import { errorsCopy } from "@/copy/errors";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
-import { requireMe } from "@/lib/session";
+import { requireLogin } from "@/lib/session";
 import { LogoutButton } from "./LogoutButton";
 
 /** Who is logged in, with the way out. */
 export async function PanelUser() {
   const { lang, t } = await getCopy(panelCopy);
-  const me = await requireMe();
+  const me = await requireLogin();
   // A Bangla letter with its sign, such as নু, is more than one character
   const [first] = new Intl.Segmenter(lang).segment(me.name);
   return (

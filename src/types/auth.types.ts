@@ -19,6 +19,8 @@ export interface Me {
   /** Takes the place of a confirmed email as soon as the link in the mail is opened */
   newEmail: string | null;
   phone: string;
+  /** Logs in with an authenticator app instead of a code by SMS */
+  appOn: boolean;
   role: "CUSTOMER" | "SUPER_ADMIN";
   language: "bn" | "en";
   business: { id: string; name: string; kind: BusinessKind; level: AccountLevel; role: "OWNER" | "STAFF" } | null;
