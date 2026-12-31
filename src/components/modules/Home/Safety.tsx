@@ -19,7 +19,7 @@ export async function Safety() {
             src={`/images/product/security-${lang}.webp`}
             width={2160}
             height={1500}
-            sizes="(max-width: 980px) 100vw, 1000px"
+            sizes="(max-width: 560px) 860px, (max-width: 980px) 100vw, 1000px"
             alt={t.screenAlt}
           />
         </div>
