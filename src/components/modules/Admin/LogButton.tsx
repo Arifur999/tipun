@@ -19,7 +19,7 @@ export function LogButton({ lang, t, errors, tab, customer }: AdminWords & { tab
 
   return (
     <div className="stack items-end gap-1">
-      <button type="button" className="btn btn-white" disabled={pending} onClick={() => submit(() => logFileAction({ tab, customer }), download)}>
+      <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => submit(() => logFileAction({ tab, customer }), download)}>
         {t.log.download}
       </button>
       {failure && (

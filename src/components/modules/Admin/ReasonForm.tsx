@@ -50,7 +50,7 @@ export function ReasonForm({ lang, t, errors, label, hint, submitLabel, mark, ac
           {failureText(lang, errors, failure)}
         </p>
       )}
-      <button type="submit" className="btn btn-white self-start" disabled={pending}>
+      <button type="submit" className="btn btn-white self-start" aria-disabled={pending}>
         {submitLabel}
       </button>
     </form>

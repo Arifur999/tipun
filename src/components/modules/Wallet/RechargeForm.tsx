@@ -42,7 +42,7 @@ export function RechargeForm({ lang, t, errors, wallet }: { lang: Lang; t: Walle
   };
 
   return (
-    <form onSubmit={pay} noValidate className="row items-start gap-5">
+    <form method="post" onSubmit={pay} noValidate className="row items-start gap-5">
       <section className="card stack min-w-0 flex-[7_1_420px] gap-[18px] md:p-7">
         <h2 className="t2">{t.howMuch}</h2>
         <div className="seg self-start" role="group" aria-label={t.amounts}>
@@ -95,7 +95,7 @@ export function RechargeForm({ lang, t, errors, wallet }: { lang: Lang; t: Walle
             {failureText(lang, errors, failure)}
           </p>
         )}
-        <button type="submit" className="btn btn-big btn-white" disabled={pending}>
+        <button type="submit" className="btn btn-big btn-white" aria-disabled={pending}>
           {t.pay[method]}
         </button>
       </section>

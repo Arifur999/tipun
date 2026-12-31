@@ -49,7 +49,7 @@ export function PasswordForm<T>({ lang, t, errors, submitLabel, before, after, a
           {failureText(lang, errors, failure)}
         </p>
       )}
-      <button type="submit" className="btn btn-black self-start" disabled={pending}>
+      <button type="submit" className="btn btn-black self-start" aria-disabled={pending}>
         {submitLabel}
       </button>
     </form>

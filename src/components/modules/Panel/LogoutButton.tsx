@@ -11,7 +11,7 @@ export function LogoutButton({ lang, label, errors }: { lang: Lang; label: strin
   const { pending, failure, submit } = useSubmit();
   return (
     <>
-      <button type="button" className="panel-logout" disabled={pending} onClick={() => submit(logoutAction, () => leaveTo(localHref(lang, "/login")))}>
+      <button type="button" className="panel-logout" aria-disabled={pending} onClick={() => submit(logoutAction, () => leaveTo(localHref(lang, "/login")))}>
         {label}
       </button>
       {failure && (

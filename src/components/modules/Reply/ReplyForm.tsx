@@ -38,10 +38,10 @@ export function ReplyForm({ lang, t, errors, code, page }: ReplyFormProps) {
         {page.reply && <p className="text-muted">{t.told.replace("{business}", () => page.business)}</p>}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <button type="button" className="btn btn-big btn-black" aria-pressed={page.reply === "CONFIRMED"} disabled={pending} onClick={answer("CONFIRMED")}>
+        <button type="button" className="btn btn-big btn-black" aria-pressed={page.reply === "CONFIRMED"} aria-disabled={pending} onClick={answer("CONFIRMED")}>
           {t.yes}
         </button>
-        <button type="button" className="btn btn-big btn-line" aria-pressed={page.reply === "CANCELLED"} disabled={pending} onClick={answer("CANCELLED")}>
+        <button type="button" className="btn btn-big btn-line" aria-pressed={page.reply === "CANCELLED"} aria-disabled={pending} onClick={answer("CANCELLED")}>
           {t.no}
         </button>
       </div>
@@ -52,7 +52,7 @@ export function ReplyForm({ lang, t, errors, code, page }: ReplyFormProps) {
       )}
       <div className="row justify-between gap-3 border-t border-line pt-4">
         <p className="min-w-0 flex-[1_1_200px]">{page.stopped ? t.stopped.replace("{business}", () => page.business) : t.stopTitle}</p>
-        <button type="button" className="btn btn-white" disabled={pending} onClick={answer(page.stopped ? "ALLOW" : "STOP")}>
+        <button type="button" className="btn btn-white" aria-disabled={pending} onClick={answer(page.stopped ? "ALLOW" : "STOP")}>
           {page.stopped ? t.allow : t.stop}
         </button>
       </div>

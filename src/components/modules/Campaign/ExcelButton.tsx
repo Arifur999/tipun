@@ -42,7 +42,7 @@ export function ExcelButton({ lang, t, errors, id, hasCalls, name }: ExcelButton
 
   return (
     <>
-      <button type="button" className="btn btn-white" disabled={pending} onClick={() => submit(() => everyoneAction({ id }), download)}>
+      <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => submit(() => everyoneAction({ id }), download)}>
         {t.download}
       </button>
       {failure && (

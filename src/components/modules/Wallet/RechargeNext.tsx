@@ -32,10 +32,10 @@ export function RechargeNext({ lang, t, errors, recharge }: { lang: Lang; t: Wal
           </p>
         )}
         <div className="row gap-3">
-          <button type="button" className="btn btn-black" disabled={pending} onClick={() => press("PAID")}>
+          <button type="button" className="btn btn-black" aria-disabled={pending} onClick={() => press("PAID")}>
             {t.test.pay}
           </button>
-          <button type="button" className="btn btn-white" disabled={pending} onClick={() => press("CANCELLED")}>
+          <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => press("CANCELLED")}>
             {t.test.cancel}
           </button>
         </div>
@@ -51,7 +51,7 @@ export function RechargeNext({ lang, t, errors, recharge }: { lang: Lang; t: Wal
 
   if (recharge.status === "PENDING")
     return (
-      <button type="button" className="btn btn-black" disabled={looking} onClick={() => startLooking(() => router.refresh())}>
+      <button type="button" className="btn btn-black" aria-disabled={looking} onClick={() => !looking && startLooking(() => router.refresh())}>
         {t.checkAgain}
       </button>
     );

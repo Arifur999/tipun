@@ -59,7 +59,7 @@ function WaitingEmail({ lang, t, errors, email }: SecurityWords & { email: strin
   return (
     <div className="stack mt-2 items-start gap-2">
       <p>{t.login.emailWaiting.replace("{email}", () => email)}</p>
-      <button type="button" className="btn btn-white" disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
+      <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
         {t.login.resend}
       </button>
       <p role="status" className="font-medium text-text empty:sr-only">

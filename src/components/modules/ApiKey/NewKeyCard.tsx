@@ -81,7 +81,7 @@ export function NewKeyCard({ lang, t, errors }: { lang: Lang; t: ApiKeysCopy; er
             {failureText(lang, errors, failure)}
           </p>
         )}
-        <button type="submit" className="btn btn-big btn-black self-start" disabled={pending}>
+        <button type="submit" className="btn btn-big btn-black self-start" aria-disabled={pending}>
           {t.form.create}
         </button>
       </form>

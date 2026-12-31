@@ -26,7 +26,7 @@ export function ConfirmNotice({ lang, t, errors, email }: { lang: Lang; t: Panel
         <Link href={localHref(lang, "/dashboard/security")} className="btn btn-white">
           {t.confirmWrong}
         </Link>
-        <button type="button" className="btn btn-black" disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
+        <button type="button" className="btn btn-black" aria-disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
           {t.confirmResend}
         </button>
       </div>

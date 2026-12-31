@@ -61,7 +61,7 @@ export function EditKeyForm({ lang, t, errors, apiKey }: { lang: Lang; t: ApiKey
         </p>
       )}
       <div className="row gap-3">
-        <button type="submit" className="btn btn-big btn-black" disabled={pending}>
+        <button type="submit" className="btn btn-big btn-black" aria-disabled={pending}>
           {t.one.save}
         </button>
         <p role="status">{saved && t.one.saved}</p>

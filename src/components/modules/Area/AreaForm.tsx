@@ -108,7 +108,7 @@ export function AreaForm({ lang, t, errors, districts, voices, times }: AreaForm
         </p>
       )}
       <div className="row gap-3">
-        <button type="submit" className="btn btn-big btn-black" disabled={pending}>
+        <button type="submit" className="btn btn-big btn-black" aria-disabled={pending}>
           {t.submit}
         </button>
         <p role="status" className="font-medium">

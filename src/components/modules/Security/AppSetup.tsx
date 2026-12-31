@@ -63,7 +63,7 @@ export function AppSetup({ onDone, ...words }: SecurityWords & { onDone: () => v
         <h4 className="font-semibold">{t.setup.codes}</h4>
         <BackupCodes t={t} codes={setup.backupCodes} />
       </section>
-      <form ref={form} onSubmit={confirm} noValidate className="stack gap-3">
+      <form ref={form} method="post" onSubmit={confirm} noValidate className="stack gap-3">
         <h4 className="font-semibold">{t.setup.first}</h4>
         <Field
           label={t.setup.firstLabel}
@@ -79,7 +79,7 @@ export function AppSetup({ onDone, ...words }: SecurityWords & { onDone: () => v
             {failureText(lang, errors, failure)}
           </p>
         )}
-        <button type="submit" className="btn btn-black self-start" disabled={pending}>
+        <button type="submit" className="btn btn-black self-start" aria-disabled={pending}>
           {t.setup.confirm}
         </button>
       </form>
