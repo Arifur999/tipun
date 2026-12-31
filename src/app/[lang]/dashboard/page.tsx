@@ -33,7 +33,7 @@ export default async function DashboardPage() {
       {!me.emailVerified && <ConfirmNotice lang={lang} t={panel.t} errors={errorsCopy[lang]} email={me.email} />}
       <KycNotice me={me} />
       <StoppedNotice me={me} />
-      {business && <PriceNotice />}
+      {business && <PriceNotice senderName={business.senderName} />}
       {business && <LiveCard />}
       {business ? <Overview me={me} level={business.level} /> : <AccountCard me={me} />}
     </div>

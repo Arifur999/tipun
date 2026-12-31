@@ -25,8 +25,8 @@ export function RechargeForm({ lang, t, errors, wallet }: { lang: Lang; t: Walle
   const fits = amount >= wallet.minRecharge && amount <= wallet.maxRecharge;
   const limits = t.limits.replace("{min}", formatTaka(lang, wallet.minRecharge)).replace("{max}", formatTaka(lang, wallet.maxRecharge));
   const buys = [
-    { name: t.onlySms, value: t.smsCount.replace("{count}", formatNumber(lang, Math.floor(amount / Number(wallet.prices.sms)))) },
-    { name: t.onlyCalls, value: t.minutes.replace("{count}", formatNumber(lang, Math.floor(amount / Number(wallet.prices.callMinute)))) },
+    { name: t.onlySms, value: t.smsCount.replace("{count}", formatNumber(lang, Math.floor(amount / Number(wallet.prices.SMS.now)))) },
+    { name: t.onlyCalls, value: t.minutes.replace("{count}", formatNumber(lang, Math.floor(amount / Number(wallet.prices.CALL_MINUTE.now)))) },
     { name: t.after, value: formatMoney(lang, (Number(wallet.balance) + amount).toFixed(2)) },
   ];
 

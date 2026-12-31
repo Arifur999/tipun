@@ -8,9 +8,11 @@ import { todosOf } from "./todos";
 const t = overviewCopy.en;
 const day = (spent: string) => ({ day: "2027-01-15", sms: 0, calls: 0, spent });
 const papers = (status: "OPEN" | "WAITING" | "SENT_BACK", reason: string | null = null) => ({ status, reason, files: [], submittedAt: null, details: null });
+const free = { now: "0.40", next: null };
+const prices = { SMS: free, BRAND_SMS: free, CALL_MINUTE: free };
 const facts = (change: Partial<Parameters<typeof todosOf>[2]> = {}) => ({
   overview: { answers: [], days: [day("0.00")] },
-  wallet: { balance: "500.00", prices: { sms: "0.40", callMinute: "0.60" } },
+  wallet: { balance: "500.00", prices },
   level: "FULL" as const,
   papers: null,
   ...change,
@@ -32,7 +34,7 @@ describe("what needs doing", () => {
   });
 
   it("says when the money does not last for a busy day", () => {
-    const low = { balance: "90.00", prices: { sms: "0.40", callMinute: "0.60" } };
+    const low = { balance: "90.00", prices };
     expect(titles({ wallet: low })).toEqual([]);
     expect(todosOf("en", t.todo, facts({ wallet: low, overview: { answers: [], days: [day("100.00"), day("0.00")] } }))[0]?.text).toBe(
       "Enough for about 225 SMS.",

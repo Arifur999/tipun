@@ -25,5 +25,13 @@ export interface Me {
   appOn: boolean;
   role: "CUSTOMER" | "SUPER_ADMIN";
   language: "bn" | "en";
-  business: { id: string; name: string; kind: BusinessKind; level: AccountLevel; role: "OWNER" | "STAFF" } | null;
+  business: {
+    id: string;
+    name: string;
+    kind: BusinessKind;
+    level: AccountLevel;
+    role: "OWNER" | "STAFF";
+    /** The name their SMS may go out under, once we have turned it on */
+    senderName: string | null;
+  } | null;
 }

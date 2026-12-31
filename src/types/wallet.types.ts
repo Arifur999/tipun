@@ -3,13 +3,15 @@ export type PaymentMethod = (typeof METHODS)[number];
 export type RechargeStatus = "PENDING" | "PAID" | "FAILED" | "CANCELLED";
 export type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "REFUND" | "ADJUSTMENT";
 
+/** What has a price of its own. BRAND_SMS is an SMS that shows the name of the business in place of a number. */
+export const SERVICES = ["SMS", "BRAND_SMS", "CALL_MINUTE"] as const;
+export type Service = (typeof SERVICES)[number];
+
 /** Amounts arrive as text with both paisa digits, such as "1000.00". */
 export interface Wallet {
   balance: string;
-  /** What one SMS and one minute of calling cost */
-  prices: { sms: string; callMinute: string };
-  /** A price for one SMS that starts later */
-  nextPrice: { sms: string; from: string } | null;
+  /** What one SMS and one minute of calling cost, and a price that starts later */
+  prices: Record<Service, { now: string; next: { price: string; from: string } | null }>;
   minRecharge: number;
   maxRecharge: number;
   methods: PaymentMethod[];

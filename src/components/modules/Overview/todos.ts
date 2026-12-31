@@ -38,7 +38,7 @@ export function todosOf(lang: Lang, t: OverviewCopy["todo"], { overview: { answe
 
   const balance = Number(wallet.balance);
   const busiestDay = Math.max(...days.map(({ spent }) => Number(spent)));
-  const left = Math.max(0, Math.floor(balance / Number(wallet.prices.sms)));
+  const left = Math.max(0, Math.floor(balance / Number(wallet.prices.SMS.now)));
   const money = { href: "/dashboard/recharge", go: t.recharge };
   const isLow = level !== "STARTER" && balance < Math.max(LITTLE, busiestDay);
 

@@ -60,7 +60,8 @@ export const walletCopy = defineCopy({
     },
     balance: "ব্যালেন্স",
     recharge: "রিচার্জ করুন",
-    nextPrice: "{date} থেকে একটা SMS-এর দাম {price} হবে, এখন {now}।",
+    nextPrices: { title: "{date} থেকে নতুন দাম", line: "{service} {price}, এখন {now}" },
+    services: { SMS: "একটা SMS", BRAND_SMS: "নিজের নামে একটা SMS", CALL_MINUTE: "এক মিনিট কল" },
     asked: "যত টাকার রিচার্জ ছিল",
   },
   en: {
@@ -124,7 +125,8 @@ export const walletCopy = defineCopy({
     },
     balance: "Balance",
     recharge: "Recharge",
-    nextPrice: "From {date} one SMS costs {price}. Now it is {now}.",
+    nextPrices: { title: "New prices from {date}", line: "{service} {price}, now {now}" },
+    services: { SMS: "One SMS", BRAND_SMS: "One SMS under your name", CALL_MINUTE: "One minute of calling" },
     asked: "The recharge was for",
   },
 });
