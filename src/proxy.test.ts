@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { config, proxy } from "./proxy";
 
-const visit = (path: string) => proxy(new NextRequest(new URL(`http://tipun.test${path}`)));
+const visit = (path: string, cookie = "") => proxy(new NextRequest(new URL(`http://tipun.test${path}`), { headers: { cookie } }));
 const rewrittenTo = (path: string) => visit(path).headers.get("x-middleware-rewrite");
 const runsOn = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path);
 
@@ -21,6 +21,21 @@ describe("proxy", () => {
   it("leaves English pages alone", () => {
     expect(rewrittenTo("/en/pricing")).toBeNull();
     expect(visit("/en").status).toBe(200);
+  });
+
+  it("sends the panel to the login page without a login cookie", () => {
+    for (const path of ["/dashboard", "/dashboard/recharge?page=2", "/bn/dashboard"]) {
+      const response = visit(path);
+      expect([response.status, response.headers.get("location")]).toEqual([307, "http://tipun.test/login"]);
+    }
+    expect(visit("/en/dashboard/recharge").headers.get("location")).toBe("http://tipun.test/en/login");
+    expect(visit("/dashboards").headers.get("location")).toBeNull();
+  });
+
+  it("lets the panel through with a login cookie, and with no other", () => {
+    expect(visit("/dashboard", "tipun.session_token=x").headers.get("x-middleware-rewrite")).toBe("http://tipun.test/bn/dashboard");
+    expect(visit("/dashboard", "__Secure-tipun.session_token=x").headers.get("x-middleware-rewrite")).toBe("http://tipun.test/bn/dashboard");
+    expect(visit("/dashboard", "session_token=x; theme=dark").headers.get("location")).toBe("http://tipun.test/login");
   });
 
   it("never leaves this site", () => {
