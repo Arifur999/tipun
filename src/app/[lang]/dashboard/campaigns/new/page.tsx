@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { CampaignForm } from "@/components/modules/Campaign/CampaignForm";
+import { KycNotice } from "@/components/modules/Kyc/KycNotice";
 import { campaignsCopy } from "@/copy/campaigns";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
@@ -28,7 +29,7 @@ const orNull = <T,>(answer: Promise<T>) =>
 
 /** ?list= picks a list, ?from= goes on with a draft or copies an older campaign. */
 export default async function NewCampaignPage({ searchParams }: PageProps<"/[lang]/dashboard/campaigns/new">) {
-  await requireMe();
+  const me = await requireMe();
   await connection();
   const [{ lang, t }, query] = await Promise.all([getCopy(campaignsCopy), searchParams]);
   const from = readId(query.from);
@@ -51,6 +52,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
         <h1 className="t1">{isDraft ? t.form.editTitle : t.form.title}</h1>
         <p className="text-muted">{t.form.text}</p>
       </div>
+      <KycNotice me={me} />
       <CampaignForm
         key={from ?? wanted}
         lang={lang}
