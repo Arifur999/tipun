@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+ * Tipun design tokens: white, black and greys only.
+ * Black is the main action. On a black surface white is. Components use these tokens, never raw hex.
+ */
+@theme {
+  /* surfaces */
+  --color-paper: #ffffff;
+  --color-page: #f0f0f0;
+  --color-soft: #efefef;
+  --color-mist: #ededed;
+  --color-ink: #0c0c0c;
+  --color-ink-2: #262626;
+
+  /* text */
+  --color-text: #111111;
+  --color-text-2: #333333;
+  --color-muted: #555555;
+  --color-on-ink: #cfcfcf;
+  --color-on-ink-2: #e0e0e0;
+
+  /* lines */
+  --color-line: #e0e0e0;
+  --color-line-2: #d0d0d0;
+  --color-line-ink: #3a3a3a;
+  --color-edge: #7a7a7a;
+  --color-edge-ink: #8a8a8a;
+
+  /* type */
+  --font-sans: var(--font-hind), system-ui, sans-serif;
+  --font-head: var(--font-anek), var(--font-hind), system-ui, sans-serif;
+  --font-hand: var(--font-tiro), serif;
+  --font-note: var(--font-atma), var(--font-hind), cursive;
+  --font-mono: var(--font-jetbrains), var(--font-hind), ui-monospace, monospace;
+
+  /* corners */
+  --radius-well: 14px;
+  --radius-card: 22px;
+  --radius-panel: 32px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font: 400 16px/1.6 var(--font-sans);
+}
+
+/* The home page is the only one on plain white. */
+body:has(.hero) {
+  background: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
