@@ -20,6 +20,7 @@ export const campaignsCopy = defineCopy({
     upTo: "{amount} পর্যন্ত",
     states: {
       DRAFT: "খসড়া",
+      REVIEW: "দেখা হচ্ছে",
       NEXT: "সময় ঠিক করা",
       LIVE: "এখন চলছে",
       PAUSED: "থামানো আছে",
@@ -160,6 +161,7 @@ export const campaignsCopy = defineCopy({
     upTo: "up to {amount}",
     states: {
       DRAFT: "Draft",
+      REVIEW: "Being checked",
       NEXT: "Scheduled",
       LIVE: "Running now",
       PAUSED: "Paused",

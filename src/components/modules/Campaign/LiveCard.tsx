@@ -36,12 +36,14 @@ export async function LiveCard() {
         </div>
       ))}
       <div className="row gap-2.5">
-        <ActionButton
-          lang={lang}
-          errors={errorsCopy[lang]}
-          label={isPaused ? t.resume : t.pause}
-          action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
-        />
+        {campaign.state !== "REVIEW" && (
+          <ActionButton
+            lang={lang}
+            errors={errorsCopy[lang]}
+            label={isPaused ? t.resume : t.pause}
+            action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
+          />
+        )}
         <Link href={localHref(lang, `/dashboard/campaigns/${campaign.id}`)} className="btn btn-line" prefetch={false}>
           {t.live.open}
         </Link>

@@ -1,4 +1,5 @@
-export type CampaignState = "DRAFT" | "NEXT" | "LIVE" | "PAUSED" | "FINISHED" | "CANCELLED";
+/** REVIEW waits until one of us has read it. */
+export type CampaignState = "DRAFT" | "REVIEW" | "NEXT" | "LIVE" | "PAUSED" | "FINISHED" | "CANCELLED";
 export type SmsStatus = "QUEUED" | "SENDING" | "SENT" | "REFUSED" | "STOPPED" | "CANCELLED";
 export type SmsReply = "CONFIRMED" | "CANCELLED";
 
