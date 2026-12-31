@@ -10,3 +10,8 @@ export const formatRate = (lang: Lang, value: number) => `৳${value.toLocaleStr
 
 /** Taka rounded to a whole number: ৳১,০০০ or ৳1,000. */
 export const formatTaka = (lang: Lang, value: number) => `৳${formatNumber(lang, value)}`;
+
+const BANGLA_DIGITS = "০১২৩৪৫৬৭৮৯";
+
+/** ০১৭ typed on a Bangla keyboard means 017. */
+export const toEnglishDigits = (text: string) => text.replace(/[০-৯]/g, (digit) => String(BANGLA_DIGITS.indexOf(digit)));
