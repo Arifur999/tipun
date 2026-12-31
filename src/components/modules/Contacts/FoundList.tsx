@@ -14,6 +14,7 @@ import type { SavedList } from "@/types/contacts.types";
 import { MAX_LIST_NAME } from "@/zod/contacts.validation";
 
 const LINES_SHOWN = 10;
+const PEOPLE_SHOWN = 3;
 
 interface FoundListProps {
   lang: Lang;
@@ -48,6 +49,17 @@ export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: F
           {found.repeated > 0 && <span className="chip chip-line">{t.repeated.replace("{count}", count(found.repeated))}</span>}
           {found.wrongLines.length > 0 && <span className="chip chip-line">{t.wrong.replace("{count}", count(found.wrongLines.length))}</span>}
         </div>
+      </div>
+      <div className="stack gap-2">
+        <p className="text-muted">{t.firstOnes}</p>
+        <ul className="stack gap-1">
+          {found.people.slice(0, PEOPLE_SHOWN).map((person) => (
+            <li key={person.phone} className="row gap-x-4 gap-y-0">
+              <span className="num">{person.phone}</span>
+              <strong className="min-w-0 break-words">{person.name || t.noName}</strong>
+            </li>
+          ))}
+        </ul>
       </div>
       {lines && <p>{t.wrongLines.replace("{lines}", lines)}</p>}
       <p className="text-muted">{t.leftOut}</p>
