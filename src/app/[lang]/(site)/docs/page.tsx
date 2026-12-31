@@ -35,17 +35,36 @@ export default async function DocsPage() {
             <strong className="font-semibold">{t.start.warningTitle}</strong> {t.start.warning}
           </p>
         </section>
-        <DocsSection id="sms" title={t.menu.sms} endpoints={["POST /v1/sms"]}>
+        <DocsSection id="sms" title={t.menu.sms} endpoints={["POST /v1/sms", "GET /v1/sms/{id}"]}>
           <CodeBlock code={samples.sms} />
           <h3 className="text-[17px] font-semibold">{t.sms.reply}</h3>
           <CodeBlock code={samples.smsReply} />
           <p className="text-muted">
             <CodeText>{t.sms.repeat}</CodeText>
           </p>
+          <p>
+            <CodeText>{t.sms.status}</CodeText>
+          </p>
+          <CodeBlock code={samples.smsGet} />
+          <p className="text-muted">
+            <CodeText>{t.sms.test}</CodeText>
+          </p>
+          <p className="well text-text-2">{t.sms.offers}</p>
         </DocsSection>
         <DocsSection id="otp" title={t.menu.otp} endpoints={["POST /v1/otp", "POST /v1/otp/verify"]}>
-          <p>{t.otp}</p>
+          <p>
+            <CodeText>{t.otp.text}</CodeText>
+          </p>
           <CodeBlock code={samples.otp} />
+          <CodeBlock code={samples.otpReply} />
+          <h3 className="text-[17px] font-semibold">{t.otp.check}</h3>
+          <CodeBlock code={samples.verify} />
+          <CodeBlock code={samples.verifyReply} />
+          <p className="text-muted">{t.otp.rules}</p>
+        </DocsSection>
+        <DocsSection id="balance" title={t.menu.balance} endpoints={["GET /v1/balance"]}>
+          <p>{t.balance}</p>
+          <CodeBlock code={samples.balance} />
         </DocsSection>
         <DocsSection id="call" title={t.menu.call} endpoints={["POST /v1/calls"]}>
           <p>
@@ -55,11 +74,35 @@ export default async function DocsPage() {
         </DocsSection>
         <DocsSection id="webhook" title={t.menu.webhook}>
           <p>
-            <CodeText>{t.webhook}</CodeText>
+            <CodeText>{t.webhook.text}</CodeText>
           </p>
           <CodeBlock code={samples.webhook} />
+          <dl className="stack gap-3">
+            {t.webhook.events.map((event) => (
+              <div key={event.name} className="row items-baseline gap-x-4 gap-y-1">
+                <dt className="flex-[0_0_110px]">
+                  <code>{event.name}</code>
+                </dt>
+                <dd className="min-w-0 flex-[1_1_260px]">
+                  <CodeText>{event.meaning}</CodeText>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="text-[17px] font-semibold">{t.webhook.check}</h3>
+          <p>
+            <CodeText>{t.webhook.checkText}</CodeText>
+          </p>
+          <CodeBlock code={samples.checkSignature} />
+          <p className="text-muted">
+            <CodeText>{t.webhook.again}</CodeText>
+          </p>
         </DocsSection>
         <DocsSection id="errors" title={t.menu.errors}>
+          <p>
+            <CodeText>{t.errors.sample}</CodeText>
+          </p>
+          <CodeBlock code={samples.error} />
           <ErrorTable />
         </DocsSection>
       </div>
