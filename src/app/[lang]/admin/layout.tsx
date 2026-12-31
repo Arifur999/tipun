@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     { href: "/admin/kyc", label: t.menu.kyc, icon: "id" },
     { href: "/admin/recharges", label: t.menu.recharges, icon: "money" },
     { href: "/admin/campaigns", label: t.menu.campaigns, icon: "eye" },
+    { href: "/admin/voices", label: t.menu.voices, icon: "phone" },
     { href: "/admin/customers", label: t.menu.customers, icon: "people" },
     { href: "/admin/prices", label: t.menu.prices, icon: "tag" },
     { href: "/admin/log", label: t.menu.log, icon: "list" },
