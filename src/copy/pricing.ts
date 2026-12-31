@@ -32,7 +32,7 @@ export const pricingCopy = defineCopy({
     self: { title: "নিজের জন্য", items: ["প্যানেল থেকে SMS, কল আর ক্যাম্পেইন", "API key আর webhook", "দৈনিক খরচের সীমা"] },
     company: {
       title: "সফটওয়্যার কোম্পানির জন্য",
-      items: ["কম রেট, নিজের দামে ক্লায়েন্টকে বিক্রি", "প্রতি ক্লায়েন্টের আলাদা key, limit আর হিসাব", "প্রতি ক্লায়েন্টের আলাদা রিপোর্ট"],
+      items: ["কম রেট, নিজের দামে ক্লায়েন্টকে বিক্রি", "প্রতি ক্লায়েন্টের আলাদা key আর সীমা", "প্রতি ক্লায়েন্টের মাসে মাসে আলাদা হিসাব"],
     },
   },
   en: {
@@ -66,7 +66,7 @@ export const pricingCopy = defineCopy({
     self: { title: "For yourself", items: ["SMS, calls and campaigns from the panel", "API keys and webhooks", "A daily spending limit"] },
     company: {
       title: "For software companies",
-      items: ["Lower rates, sell to clients at your own price", "A separate key, limit and account for every client", "A separate report for every client"],
+      items: ["Lower rates, sell to clients at your own price", "A separate key and limit for every client", "A report for every client, month by month"],
     },
   },
 });

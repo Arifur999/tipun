@@ -276,7 +276,7 @@ export const homeCopy = defineCopy<HomeCopy>({
     developers: {
       title: "Software company? SMS, OTP and calls in one API",
       points: [
-        "A separate key, limit and account for every client",
+        "A separate key, limit and report for every client",
         "Connect with a test key first, no money is taken",
         "When someone presses a button, your system gets it by webhook",
       ],
