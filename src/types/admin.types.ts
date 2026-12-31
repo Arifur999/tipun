@@ -78,7 +78,7 @@ export interface RuleSwitch {
   on: boolean;
 }
 
-export const CUSTOMER_TABS = ["all", "shops", "companies", "suspended"] as const;
+export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended"] as const;
 export type CustomerTab = (typeof CUSTOMER_TABS)[number];
 
 export interface Customer {
