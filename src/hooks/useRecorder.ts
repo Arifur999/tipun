@@ -39,8 +39,9 @@ export function useRecorder({ maxSeconds, onSound, onProblem }: RecorderOptions)
 
   const start = async () => {
     setAsking(true);
+    let stream: MediaStream | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       // They may have left while the browser was still asking them
       if (!isHere.current) return stopAll(stream);
       const machine = new MediaRecorder(stream);
@@ -54,6 +55,7 @@ export function useRecorder({ maxSeconds, onSound, onProblem }: RecorderOptions)
       setSeconds(0);
       setRecorder(machine);
     } catch {
+      if (stream) stopAll(stream);
       onProblem();
     } finally {
       setAsking(false);
