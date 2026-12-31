@@ -1,33 +1,41 @@
+import Link from "next/link";
 import { LiveCard } from "@/components/modules/Campaign/LiveCard";
 import { KycNotice } from "@/components/modules/Kyc/KycNotice";
+import { Overview } from "@/components/modules/Overview/Overview";
 import { AccountCard } from "@/components/modules/Panel/AccountCard";
 import { ConfirmNotice } from "@/components/modules/Panel/ConfirmNotice";
 import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
-import { BalanceCard } from "@/components/modules/Wallet/BalanceCard";
 import { PriceNotice } from "@/components/modules/Wallet/PriceNotice";
 import { errorsCopy } from "@/copy/errors";
+import { overviewCopy } from "@/copy/overview";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
+import { formatDate } from "@/lib/format";
+import { localHref } from "@/lib/i18n";
 import { requireMe } from "@/lib/session";
 
 export default async function DashboardPage() {
   const me = await requireMe();
-  const { lang, t } = await getCopy(panelCopy);
+  const [{ lang, t }, panel] = await Promise.all([getCopy(overviewCopy), getCopy(panelCopy)]);
+  const { business } = me;
+  const about = t.text.replace("{date}", formatDate(lang, new Date().toISOString())).replace("{name}", () => business?.name ?? me.name);
   return (
     <div className="stack gap-5">
-      <div>
-        <h1 className="t1 break-words">{t.welcome.replace("{name}", () => me.business?.name ?? me.name)}</h1>
-        <p className="text-muted">{t.welcomeText}</p>
+      <div className="row justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="t1">{t.title}</h1>
+          <p className="break-words text-muted">{about}</p>
+        </div>
+        <Link href={localHref(lang, "/dashboard/campaigns/new")} className="btn btn-black">
+          {t.create}
+        </Link>
       </div>
-      {!me.emailVerified && <ConfirmNotice lang={lang} t={t} errors={errorsCopy[lang]} email={me.email} />}
+      {!me.emailVerified && <ConfirmNotice lang={lang} t={panel.t} errors={errorsCopy[lang]} email={me.email} />}
       <KycNotice me={me} />
       <StoppedNotice me={me} />
-      {me.business && <PriceNotice />}
-      {me.business && <LiveCard />}
-      <div className="row items-stretch gap-5">
-        {me.business && <BalanceCard />}
-        <AccountCard me={me} />
-      </div>
+      {business && <PriceNotice />}
+      {business && <LiveCard />}
+      {business ? <Overview me={me} level={business.level} /> : <AccountCard me={me} />}
     </div>
   );
 }
