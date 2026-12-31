@@ -4,6 +4,7 @@ import { FollowUp } from "@/components/modules/Home/FollowUp";
 import { Hero } from "@/components/modules/Home/Hero";
 import { Notebook } from "@/components/modules/Home/Notebook";
 import { Overview } from "@/components/modules/Home/Overview";
+import { Uses } from "@/components/modules/Home/Uses";
 import { getLang } from "@/lib/copy";
 import { pageAddresses } from "@/lib/site";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Overview />
       <Notebook />
       <FollowUp />
+      <Uses />
     </>
   );
 }
