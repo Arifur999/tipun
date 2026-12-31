@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { resendConfirmMailAction } from "@/app/[lang]/dashboard/_action";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { PanelCopy } from "@/copy/panel";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
-import type { Lang } from "@/lib/i18n";
+import { localHref, type Lang } from "@/lib/i18n";
 
 /** Reminds the person that their email is not confirmed, until it is. */
 export function ConfirmNotice({ lang, t, errors, email }: { lang: Lang; t: PanelCopy; errors: ErrorsCopy; email: string }) {
@@ -21,9 +22,14 @@ export function ConfirmNotice({ lang, t, errors, email }: { lang: Lang; t: Panel
           {failure ? failureText(lang, errors, failure) : sent && t.confirmSent}
         </p>
       </div>
-      <button type="button" className="btn btn-black" disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
-        {t.confirmResend}
-      </button>
+      <div className="row gap-2">
+        <Link href={localHref(lang, "/dashboard/security")} className="btn btn-white">
+          {t.confirmWrong}
+        </Link>
+        <button type="button" className="btn btn-black" disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
+          {t.confirmResend}
+        </button>
+      </div>
     </section>
   );
 }
