@@ -3,10 +3,11 @@ import { ActivityCard } from "@/components/modules/Security/ActivityCard";
 import { DevicesCard } from "@/components/modules/Security/DevicesCard";
 import { LimitCard } from "@/components/modules/Security/LimitCard";
 import { LoginCard } from "@/components/modules/Security/LoginCard";
+import { StoppedByUs } from "@/components/modules/Security/StoppedByUs";
 import { StoppedCard } from "@/components/modules/Security/StoppedCard";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
-import { readPage } from "@/components/shared/Pager";
 import { FocusOnChange } from "@/components/shared/FocusOnChange";
+import { readPage } from "@/components/shared/Pager";
 import { errorsCopy } from "@/copy/errors";
 import { securityCopy } from "@/copy/security";
 import { getCopy } from "@/lib/copy";
@@ -51,7 +52,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/
         <LoginCard me={me} account={account} />
         {safety && <LimitCard {...words} safety={safety} />}
       </div>
-      <DevicesCard devices={account.devices} />
+      <DevicesCard account={account} />
       {me.business && <ActivityCard page={readPage(page)} />}
     </div>
   );

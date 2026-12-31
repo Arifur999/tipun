@@ -15,6 +15,8 @@ export interface Account {
   /** The authenticator app. `backupCodes` is how many codes for a lost phone are left. */
   app: { on: boolean; backupCodes: number };
   devices: Device[];
+  /** Other browsers that log in without a code, also ones that are logged out now */
+  remembered: number;
 }
 
 /** Seen once, while the app is being set up */

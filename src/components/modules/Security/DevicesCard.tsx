@@ -4,11 +4,12 @@ import { errorsCopy } from "@/copy/errors";
 import { securityCopy } from "@/copy/security";
 import { getCopy } from "@/lib/copy";
 import { deviceName } from "@/lib/deviceName";
-import { formatDateTime } from "@/lib/format";
-import type { Device } from "@/types/security.types";
+import { formatDateTime, formatNumber } from "@/lib/format";
+import type { Account } from "@/types/security.types";
 
-export async function DevicesCard({ devices }: { devices: Device[] }) {
+export async function DevicesCard({ account: { devices, remembered } }: { account: Account }) {
   const { lang, t } = await getCopy(securityCopy);
+  const isAlone = devices.length === 1;
   const shared = { lang, errors: errorsCopy[lang], no: t.no };
   return (
     <section className="card stack min-w-0 gap-4 md:p-7">
@@ -33,10 +34,17 @@ export async function DevicesCard({ devices }: { devices: Device[] }) {
           );
         })}
       </ul>
-      {devices.length > 1 && (
+      {(!isAlone || remembered > 0) && (
         <div className="row justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
-          <p className="min-w-0 flex-[1_1_240px] text-muted">{t.devices.odd}</p>
-          <ConfirmButton {...shared} label={t.devices.outAll} sure={t.devices.outAllSure} action={logOutOthersAction} />
+          <p className="min-w-0 flex-[1_1_240px] text-muted">
+            {!isAlone && t.devices.odd} {remembered > 0 && t.devices.remembered.replace("{count}", formatNumber(lang, remembered))}
+          </p>
+          <ConfirmButton
+            {...shared}
+            label={isAlone ? t.devices.forget : t.devices.outAll}
+            sure={isAlone ? t.devices.forgetSure : t.devices.outAllSure}
+            action={logOutOthersAction}
+          />
         </div>
       )}
     </section>

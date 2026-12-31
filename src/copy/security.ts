@@ -103,6 +103,9 @@ export const securityCopy = defineCopy({
       outAllSure: "হ্যাঁ, বাকি সব",
       odd: "কোনোটা চেনেন না? সেটা লগ আউট করে সাথে সাথে পাসওয়ার্ড বদলান।",
     },
+      remembered: "অন্য {count}টা ব্রাউজার মনে রাখা আছে, সেখানে লগইনে কোড লাগে না।",
+      forget: "সেগুলো ভুলে যান",
+      forgetSure: "হ্যাঁ, ভুলে যান",
     activity: {
       title: "সাম্প্রতিক কাজ",
       what: "কী হয়েছে",
@@ -258,6 +261,9 @@ export const securityCopy = defineCopy({
       by: { YOU: "You", TIPUN: "Tipun", UNKNOWN: "Someone unknown" },
       none: "Nothing yet.",
       other: "Something else changed",
+      remembered: "Other browsers that log in without a code: {count}.",
+      forget: "Forget them",
+      forgetSure: "Yes, forget them",
       actions: {
         "account.created": "Account opened",
         login: "Logged in",
