@@ -19,11 +19,11 @@ export class ApiError extends Error {
 }
 
 /** Tells the API who is on the other side: their login, address and browser. */
-async function visitorHeaders() {
+async function visitorHeaders(knowsVisitor: boolean) {
   const incoming = await headers();
   return {
     cookie: cookiesForApi(incoming.get("cookie")),
-    "x-client-ip": lastAddress(incoming.get("x-forwarded-for")),
+    ...(knowsVisitor && { "x-client-ip": lastAddress(incoming.get("x-forwarded-for")) }),
     "user-agent": incoming.get("user-agent") ?? "",
   };
 }
@@ -51,10 +51,10 @@ async function problemIn(res: Response, call: string) {
 
 /** Calls the Tipun API from our server. Anything but a success is thrown as an ApiError. */
 async function send(method: Method, path: string, body?: unknown): Promise<Response> {
-  const visitor = await visitorHeaders();
+  const { apiUrl, webAppKey, knowsVisitor } = getEnv();
+  const visitor = await visitorHeaders(knowsVisitor);
   // What someone searched for can be a phone number, and those do not belong in our log
   const call = `${method} ${path.split("?")[0]}`;
-  const { apiUrl, webAppKey } = getEnv();
   if (!apiUrl || !webAppKey) {
     logger.error("API_URL or WEB_APP_KEY is not set, see .env.example");
     throw new ApiError("UNAVAILABLE");
@@ -87,7 +87,10 @@ async function http<T>(method: Method, path: string, body?: unknown): Promise<Ap
   const newCookies = res.headers.getSetCookie();
   if (newCookies.length > 0) {
     const jar = await cookies();
-    for (const line of newCookies) jar.set(readSetCookie(line));
+    for (const line of newCookies) {
+      const cookie = readSetCookie(line);
+      if (cookie) jar.set(cookie);
+    }
   }
   return json;
 }
