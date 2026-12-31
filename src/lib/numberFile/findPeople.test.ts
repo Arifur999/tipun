@@ -49,11 +49,32 @@ describe("findPeople", () => {
     expect(read("name,phone\n,01711000001\nRahima,01711000001").people).toEqual([{ name: "Rahima", phone: "01711000001" }]);
   });
 
+  it("takes the column called mobile, not the one with NID numbers", () => {
+    const text = "Name,NID,Mobile\nRahima,1532481907,01711000001\nKarim,1998877665,1711000002\nSalma,1765000123,\n";
+    expect(read(text)).toMatchObject({ people: [{ phone: "01711000001" }, { phone: "01711000002" }], wrongLines: [4] });
+  });
+
+  it("trusts numbers written with 0 or 880 when no column has a name", () => {
+    const text = "1532481907,1767225600,01711000001\n1998877665,1767225601,+8801711000002\n1765000123,1767225602,\n";
+    expect(read(text).people.map((person) => person.phone)).toEqual(["01711000001", "01711000002"]);
+    expect(read("1532481907,০১৭১১০০০০০১").people[0]?.phone).toBe("01711000001");
+  });
+
+  it.each([
+    ["ক্রমিক নাম্বার,নাম,মোবাইল", "১,রহিমা,01711000001"],
+    ["SL,Father name,Customer name,Mobile", "1,Karim,রহিমা,01711000001"],
+    ["Product name,Name,Phone", "Shirt,রহিমা,01711000001"],
+    ["SL,Mobile,Buyer", "1,01711000001,রহিমা"],
+  ])("finds the person's own name under %s", (titles, row) => {
+    expect(read(`${titles}\n${row}`).people).toEqual([{ name: "রহিমা", phone: "01711000001" }]);
+  });
+
   it("says why a file is no use", () => {
     expect(() => read("name,phone\nRahima,no number")).toThrow("NO_NUMBERS");
     expect(() => read("")).toThrow("NO_NUMBERS");
     const tooMany = Array.from({ length: 10_001 }, (_, n) => `018${String(n).padStart(8, "0")}`).join("\n");
     expect(() => read(tooMany)).toThrow("TOO_MANY");
+    expect(() => read(`${tooMany}\n`.repeat(20))).toThrow("TOO_MANY");
   });
 });
 

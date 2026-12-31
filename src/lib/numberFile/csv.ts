@@ -1,4 +1,4 @@
-import type { Row } from "./types";
+import { MAX_COLUMNS, RowCollector } from "./types";
 
 /** Excel writes a comma, a semicolon or a tab, depending on the computer's settings. */
 function separatorOf(text: string) {
@@ -8,16 +8,20 @@ function separatorOf(text: string) {
 }
 
 /** Reads a CSV or plain text file. Quoted cells may hold separators, line breaks and doubled quotes. */
-export function readCsv(text: string): Row[] {
+export function readCsv(text: string) {
   const separator = separatorOf(text);
-  const rows: Row[] = [];
+  const found = new RowCollector();
+  let line = 0;
   let cells: string[] = [];
   let cell = "";
   let quoted = false;
 
   const endRow = () => {
     // ="01712345678" is how people keep Excel from dropping the first 0
-    rows.push({ line: rows.length + 1, cells: [...cells, cell].map((value) => value.replace(/^="?(.*?)"?$/, "$1").trim()) });
+    found.add(
+      ++line,
+      [...cells, cell].slice(0, MAX_COLUMNS).map((value) => value.replace(/^="?(.*?)"?$/, "$1").trim()),
+    );
     cells = [];
     cell = "";
   };
@@ -30,7 +34,7 @@ export function readCsv(text: string): Row[] {
       else quoted = false;
     } else if (sign === '"' && cell === "") quoted = true;
     else if (sign === separator) {
-      cells.push(cell);
+      if (cells.length < MAX_COLUMNS) cells.push(cell);
       cell = "";
     } else if (sign === "\n" || sign === "\r") {
       if (sign === "\r" && text[at + 1] === "\n") at++;
@@ -38,7 +42,7 @@ export function readCsv(text: string): Row[] {
     } else cell += sign;
   }
   if (cell !== "" || cells.length > 0) endRow();
-  return rows;
+  return found.rows;
 }
 
 /** The text of a file in the encodings Excel saves in. */
