@@ -16,7 +16,10 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
   const router = useRouter();
   const [isRefusing, setRefusing] = useUntilLeave(false);
   const { lang, t, errors } = words;
-  const { id, business, text, examples, people, held, doubts, startAt, since } = campaign;
+  const { id, business, text, people, held, doubts, startAt, since } = campaign;
+  // Without a name in it, everyone gets the same text
+  const examples = [...new Set(campaign.examples)].filter((example) => example !== text);
+  const isPlanned = startAt && startAt > since;
   return (
     <section className="card stack gap-5 md:p-7" aria-label={business.name}>
       <h2 className="text-xl">
@@ -28,16 +31,18 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
             <h3 className="mb-1.5 text-muted">{t.campaigns.sms}</h3>
             <p className="well break-words whitespace-pre-wrap">{text}</p>
           </div>
-          <div>
-            <h3 className="mb-1.5 text-muted">{t.campaigns.examples}</h3>
-            <ul className="stack gap-2">
-              {examples.map((example, index) => (
-                <li key={index} className="rounded-[14px] border border-line px-4 py-3 break-words whitespace-pre-wrap">
-                  {example}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {examples.length > 0 && (
+            <div>
+              <h3 className="mb-1.5 text-muted">{t.campaigns.examples}</h3>
+              <ul className="stack gap-2">
+                {examples.map((example, index) => (
+                  <li key={index} className="rounded-[14px] border border-line px-4 py-3 break-words whitespace-pre-wrap">
+                    {example}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div className="stack min-w-0 flex-[2_1_280px] gap-4">
           <div>
@@ -52,7 +57,7 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
             rows={[
               { name: t.campaigns.people, value: formatNumber(lang, people) },
               { name: t.campaigns.held, value: formatMoney(lang, held) },
-              { name: t.campaigns.start, value: startAt ? formatDateTime(lang, startAt) : t.campaigns.now },
+              { name: t.campaigns.start, value: isPlanned ? formatDateTime(lang, startAt) : t.campaigns.now },
               { name: t.campaigns.since, value: formatDateTime(lang, since) },
               { name: t.campaigns.opened, value: formatDate(lang, business.createdAt) },
             ]}
