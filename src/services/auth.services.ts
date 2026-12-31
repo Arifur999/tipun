@@ -1,0 +1,16 @@
+import { httpClient } from "@/lib/httpClient";
+import type { LoginStep, Me } from "@/types/auth.types";
+import type { LoginCodeInput, LoginInput, NewPasswordInput, SignupCodeInput, SignupInput } from "@/zod/auth.validation";
+
+export const authService = {
+  startSignup: (form: SignupInput) => httpClient.post<{ signupId: string }>("/auth/signup", form),
+  resendSignupCode: (signupId: string) => httpClient.post<undefined>("/auth/signup/resend", { signupId }),
+  finishSignup: (form: SignupCodeInput) => httpClient.post<undefined>("/auth/signup/verify", form),
+  login: (form: LoginInput) => httpClient.post<LoginStep>("/auth/login", form),
+  resendLoginCode: () => httpClient.post<undefined>("/auth/login/resend"),
+  finishLogin: (form: LoginCodeInput) => httpClient.post<undefined>("/auth/login/verify", form),
+  me: () => httpClient.get<Me>("/auth/me"),
+  logout: () => httpClient.post<undefined>("/auth/logout"),
+  forgotPassword: (email: string) => httpClient.post<undefined>("/auth/password/forgot", { email }),
+  resetPassword: (form: NewPasswordInput) => httpClient.post<undefined>("/auth/password/reset", form),
+};
