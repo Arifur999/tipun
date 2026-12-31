@@ -179,7 +179,7 @@ export const homeCopy = defineCopy<HomeCopy>({
     rates: {
       title: "চিঠির মতোই, যতটা পাঠাবেন ততটার দাম",
       button: "নিজের খরচ হিসাব করুন",
-      sms: { name: "SMS ও OTP", unit: "প্রতি SMS, বাংলায় ৭০ বা ইংরেজিতে ১৬০ অক্ষর পর্যন্ত" },
+      sms: { name: "SMS ও OTP", unit: "প্রতি SMS, ৭০ বাংলা বা ১৬০ ইংরেজি অক্ষর" },
       call: { name: "ভয়েস কল", unit: "প্রতি মিনিট, না ধরলে ৳০" },
       brand: { name: "নিজের নামে SMS", unit: "প্রতি SMS, কাগজ যাচাইয়ের পর" },
     },
@@ -334,7 +334,7 @@ export const homeCopy = defineCopy<HomeCopy>({
     rates: {
       title: "Like post, you pay for what you send",
       button: "Work out your cost",
-      sms: { name: "SMS and OTP", unit: "per SMS, up to 70 Bangla or 160 English characters" },
+      sms: { name: "SMS and OTP", unit: "per SMS, 70 Bangla or 160 English letters" },
       call: { name: "Voice call", unit: "per minute, ৳0 if not answered" },
       brand: { name: "SMS in your name", unit: "per SMS, after your papers are checked" },
     },
