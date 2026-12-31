@@ -37,8 +37,19 @@ function bodyOf(body: unknown) {
 
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
+/** What the API says when something did not work */
+async function problemIn(res: Response, call: string) {
+  const json = (await res.json().catch(() => null)) as ApiResponse<never> | null;
+  const code = isErrorCode(json?.code) ? json.code : "SOMETHING_WRONG";
+  if (code === "SOMETHING_WRONG" || res.status >= 500) logger.error(`${call} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
+  return new ApiError(code, {
+    retryAfter: Number(res.headers.get("retry-after")) || undefined,
+    fields: json?.errorSource?.map((source) => source.path),
+  });
+}
+
 /** Calls the Tipun API from our server. Anything but a success is thrown as an ApiError. */
-async function http<T>(method: Method, path: string, body?: unknown): Promise<ApiResponse<T>> {
+async function send(method: Method, path: string, body?: unknown): Promise<Response> {
   const visitor = await visitorHeaders();
   // What someone searched for can be a phone number, and those do not belong in our log
   const call = `${method} ${path.split("?")[0]}`;
@@ -65,16 +76,13 @@ async function http<T>(method: Method, path: string, body?: unknown): Promise<Ap
     throw new ApiError("UNAVAILABLE");
   }
 
-  const json = (await res.json().catch(() => null)) as ApiResponse<T> | null;
-  if (!res.ok || !json?.success) {
-    const known = isErrorCode(json?.code);
-    if (!known || res.status >= 500) logger.error(`${call} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
-    throw new ApiError(known ? (json?.code as ErrorCode) : "SOMETHING_WRONG", {
-      retryAfter: Number(res.headers.get("retry-after")) || undefined,
-      fields: json?.errorSource?.map((source) => source.path),
-    });
-  }
+  if (!res.ok) throw await problemIn(res, call);
+  return res;
+}
 
+async function http<T>(method: Method, path: string, body?: unknown): Promise<ApiResponse<T>> {
+  const res = await send(method, path, body);
+  const json = (await res.json()) as ApiResponse<T>;
   const newCookies = res.headers.getSetCookie();
   if (newCookies.length > 0) {
     const jar = await cookies();
@@ -88,6 +96,11 @@ export const httpClient = {
   getPage: async <T>(path: string, { page, ...query }: { page: number; find?: string; tab?: string }): Promise<Page<T>> => {
     const { data, meta } = await http<T[]>("GET", `${path}?${new URLSearchParams({ ...query, page: String(page) })}`);
     return { items: data ?? [], page: meta?.page ?? 1, totalPage: meta?.totalPage ?? 1, total: meta?.total ?? 0 };
+  },
+  /** A file as it is, passed on while it still arrives */
+  getFile: async (path: string) => {
+    const { headers, body } = await send("GET", path);
+    return { type: headers.get("content-type") ?? "application/octet-stream", body };
   },
   post: async <T>(path: string, body?: unknown) => (await http<T>("POST", path, body ?? {})).data as T,
   put: async <T>(path: string, body: unknown) => (await http<T>("PUT", path, body)).data as T,
