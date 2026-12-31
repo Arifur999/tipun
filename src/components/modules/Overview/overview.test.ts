@@ -40,8 +40,10 @@ describe("what needs doing", () => {
       "Enough for about 225 SMS.",
     );
     expect(titles({ wallet: { ...low, balance: "0.00" } })).toEqual(["Your balance is empty"]);
-    // Recharging is not open yet
-    expect(titles({ wallet: { ...low, balance: "0.00" }, level: "STARTER" })).toEqual([]);
+  });
+
+  it("is what they can prepare while the NID is not checked, and never paying", () => {
+    expect(titles({ wallet: { balance: "0.00", prices }, level: "STARTER" })).toEqual(["Try the API for free", "Add your numbers"]);
   });
 
   it("asks for the business papers until they are handed in", () => {

@@ -23,8 +23,14 @@ interface Facts {
   papers: Kyc["PAPERS"] | null;
 }
 
-/** What a customer should look at now, the most urgent first. Before the NID is checked there is nothing to pay for yet, so then only that notice counts. */
+/** What a customer should look at now, the most urgent first. Before the NID is checked nobody can recharge or send, so then it is what they can already prepare. */
 export function todosOf(lang: Lang, t: OverviewCopy["todo"], { overview: { answers, days }, wallet, level, papers }: Facts): Todo[] {
+  if (level === "STARTER") {
+    return [
+      { title: t.tryKey, text: t.tryKeyText, href: "/dashboard/api-keys", go: t.goKey },
+      { title: t.addList, text: t.addListText, href: "/dashboard/contacts", go: t.goList },
+    ];
+  }
   const count = (value: number) => formatNumber(lang, value);
   const people = (key: "cancelled" | "callMe", tab: string) =>
     answers
@@ -40,7 +46,7 @@ export function todosOf(lang: Lang, t: OverviewCopy["todo"], { overview: { answe
   const busiestDay = Math.max(...days.map(({ spent }) => Number(spent)));
   const left = Math.max(0, Math.floor(balance / Number(wallet.prices.SMS.now)));
   const money = { href: "/dashboard/recharge", go: t.recharge };
-  const isLow = level !== "STARTER" && balance < Math.max(LITTLE, busiestDay);
+  const isLow = balance < Math.max(LITTLE, busiestDay);
 
   const paper = { href: "/dashboard/kyc", go: t.goPapers };
   return [

@@ -9,6 +9,12 @@ export const overviewCopy = defineCopy({
     todo: {
       title: "এখন যা করা দরকার",
       nothing: "এখন কিছু বাকি নেই।",
+      tryKey: "API ফ্রি চালিয়ে দেখুন",
+      tryKeyText: "টেস্ট key দিয়ে যাচাইয়ের আগেই আপনার সফটওয়্যার যুক্ত করা যায়। কোনো SMS যায় না, টাকাও কাটে না।",
+      goKey: "টেস্ট key বানান",
+      addList: "নম্বরের তালিকা তুলুন",
+      addListText: "যাচাই শেষ হলেই যেন প্রথম ক্যাম্পেইন পাঠাতে পারেন।",
+      goList: "তালিকা তুলুন",
       see: "তালিকা দেখুন",
       cancelled: "{count} জন বাতিল করেছেন",
       cancelledText: "{name}: পার্সেল পাঠানোর আগে তালিকাটা দেখে নিন।",
@@ -34,7 +40,7 @@ export const overviewCopy = defineCopy({
       callMe: "ফোন চেয়েছেন",
       callMeHint: "কলে ৩ চেপেছেন",
     },
-    week: { title: "গত ৭ দিনের খরচ", day: "দিন", calls: "কল", spent: "খরচ" },
+    week: { title: "গত ৭ দিনের খরচ", none: "এই ৭ দিনে কিছু যায়নি।", day: "দিন", calls: "কল", spent: "খরচ" },
     latest: {
       title: "সবশেষ",
       phone: "মোবাইল",
@@ -57,6 +63,12 @@ export const overviewCopy = defineCopy({
     todo: {
       title: "What needs doing now",
       nothing: "Nothing is waiting right now.",
+      tryKey: "Try the API for free",
+      tryKeyText: "With a test key you can connect your software before we check your NID. No SMS goes out and nothing is charged.",
+      goKey: "Make a test key",
+      addList: "Add your numbers",
+      addListText: "Then your first campaign can go out as soon as your NID is checked.",
+      goList: "Upload a list",
       see: "See the list",
       cancelled: "People who cancelled: {count}",
       cancelledText: "{name}: look at the list before you send the parcels.",
@@ -82,7 +94,7 @@ export const overviewCopy = defineCopy({
       callMe: "Want your call",
       callMeHint: "Pressed 3 in a call today",
     },
-    week: { title: "Spending, last 7 days", day: "Day", calls: "Calls", spent: "Spent" },
+    week: { title: "Spending, last 7 days", none: "Nothing went out in these 7 days.", day: "Day", calls: "Calls", spent: "Spent" },
     latest: {
       title: "Latest",
       phone: "Mobile",
