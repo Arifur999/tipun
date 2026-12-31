@@ -11,6 +11,8 @@ export const authService = {
   finishLogin: (form: LoginCodeInput) => httpClient.post<undefined>("/auth/login/verify", form),
   me: () => httpClient.get<Me>("/auth/me"),
   logout: () => httpClient.post<undefined>("/auth/logout"),
+  resendConfirmMail: () => httpClient.post<undefined>("/auth/email/resend"),
+  confirmEmail: (token: string) => httpClient.post<undefined>("/auth/email/confirm", { token }),
   forgotPassword: (email: string) => httpClient.post<undefined>("/auth/password/forgot", { email }),
   resetPassword: (form: NewPasswordInput) => httpClient.post<undefined>("/auth/password/reset", form),
 };

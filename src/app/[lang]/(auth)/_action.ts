@@ -11,6 +11,7 @@ import {
   signupCodeSchema,
   signupIdSchema,
   signupSchema,
+  tokenSchema,
   type LoginCodeInput,
   type LoginInput,
   type NewPasswordInput,
@@ -29,6 +30,8 @@ export const loginAction = async (form: LoginInput) => attempt(loginSchema, form
 export const resendLoginCodeAction = async () => attempt(nothingSchema, undefined, authService.resendLoginCode);
 
 export const finishLoginAction = async (form: LoginCodeInput) => attempt(loginCodeSchema, form, authService.finishLogin);
+
+export const confirmEmailAction = async (token: string) => attempt(tokenSchema, { token }, (data) => authService.confirmEmail(data.token));
 
 export const forgotPasswordAction = async (email: string) => attempt(emailSchema, { email }, (data) => authService.forgotPassword(data.email));
 

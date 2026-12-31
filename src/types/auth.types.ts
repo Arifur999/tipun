@@ -12,6 +12,8 @@ export interface Me {
   id: string;
   name: string;
   email: string;
+  /** Until this is true the email does not work for login or password links */
+  emailVerified: boolean;
   phone: string;
   role: "CUSTOMER" | "SUPER_ADMIN";
   language: "bn" | "en";
