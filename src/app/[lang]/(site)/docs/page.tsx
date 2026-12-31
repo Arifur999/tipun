@@ -49,6 +49,9 @@ export default async function DocsPage() {
           <p className="text-muted">
             <CodeText>{t.sms.test}</CodeText>
           </p>
+          <p>
+            <CodeText>{t.sms.sender}</CodeText>
+          </p>
           <p className="well text-text-2">{t.sms.offers}</p>
         </DocsSection>
         <DocsSection id="otp" title={t.menu.otp} endpoints={["POST /v1/otp", "POST /v1/otp/verify"]}>

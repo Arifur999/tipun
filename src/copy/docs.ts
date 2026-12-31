@@ -18,6 +18,8 @@ export const docsCopy = defineCopy({
       status: "SMS টার কী হলো, `id` দিয়ে জেনে নিন। `status` হয় `queued`, `sent` বা `failed`। না গেলে টাকা ফেরত আসে।",
       offers:
         "অর্ডার, ডেলিভারি বা কোডের মতো দরকারি খবর যেকোনো সময় যায়। অফারের SMS প্যানেলের ক্যাম্পেইন থেকে পাঠান: সেটা শুধু সকাল ৯টা থেকে রাত ৯টায় যায়, আর যাঁরা SMS বন্ধ করেছেন তাঁদের কাছে যায় না।",
+      sender:
+        "ফোনে নম্বরের জায়গায় নিজের নাম দেখাতে `sender` এ নামটা দিন, যেমন `NUSRAT`। নামটা আগে আমরা চালু করি, ব্যবসার কাগজ যাচাইয়ের পর। না দিলে আমাদের নম্বর থেকে যায়।",
       test: "টেস্ট key দিয়ে 0000 এ শেষ হওয়া নম্বরে পাঠালে `failed` পাবেন। এভাবে সেই অবস্থাও মিলিয়ে নিতে পারবেন।",
     },
     otp: {
@@ -57,7 +59,7 @@ export const docsCopy = defineCopy({
         { code: 402, meaning: "ব্যালেন্স নেই, বা আজকের সীমা শেষ", fix: "রিচার্জ করুন, key-এর বা অ্যাকাউন্টের দিনের সীমা বাড়ান, বা ব্যবসার কাগজ যাচাই করান" },
         {
           code: 403,
-          meaning: "এই IP অনুমোদিত না, পরিচয় যাচাই হয়নি, সব পাঠানো বন্ধ করা আছে, বা রাতে কল করতে চেয়েছেন",
+          meaning: "এই IP অনুমোদিত না, পরিচয় যাচাই হয়নি, নামটা (sender) চালু নেই, সব পাঠানো বন্ধ করা আছে, বা রাতে কল করতে চেয়েছেন",
           fix: "key-এর IP তালিকায় সার্ভারের IP যোগ করুন, NID যাচাই করান, বা “নিরাপত্তা” পেজে পাঠানো চালু করুন। রাতে হলে `Retry-After` এ সকাল পর্যন্ত কত সেকেন্ড, লেখা থাকে",
         },
         { code: 404, meaning: "এই id পাওয়া গেল না", fix: "id আর key মিলিয়ে নিন। টেস্ট key শুধু টেস্টের জিনিস দেখে" },
@@ -88,6 +90,8 @@ export const docsCopy = defineCopy({
       status: "Use the `id` to see what became of the SMS. The `status` is `queued`, `sent` or `failed`. When it failed, you get your money back.",
       offers:
         "News someone waits for, such as an order, a delivery or a code, goes out at any time. Send offers as a campaign from your panel: those go out only from 9 AM to 9 PM, and not to people who asked to stop.",
+      sender:
+        "To show your own name in place of a number, write it in `sender`, for example `NUSRAT`. We turn the name on first, once your business papers are checked. Without it, the SMS goes out from our number.",
       test: "With a test key, an SMS to a number that ends in 0000 becomes `failed`, so you can try that too.",
     },
     otp: {
@@ -131,7 +135,8 @@ export const docsCopy = defineCopy({
         },
         {
           code: 403,
-          meaning: "This IP is not allowed, your identity is not checked, you stopped all sending, or you tried to call at night",
+          meaning:
+            "This IP is not allowed, your identity is not checked, the sender name is not turned on, you stopped all sending, or you tried to call at night",
           fix: "Add your server's IP to the key's IP list, have your NID checked, or turn sending on again on the “Security” page. At night, `Retry-After` says how many seconds are left until morning",
         },
         { code: 404, meaning: "We do not know this id", fix: "Check the id and the key. A test key sees only what test keys made" },
