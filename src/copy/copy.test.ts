@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { adminCopy } from "./admin";
 import { apiKeysCopy } from "./apiKeys";
 import { authCopy } from "./auth";
 import { campaignsCopy } from "./campaigns";
@@ -35,6 +36,7 @@ describe("copy", () => {
       apiKeysCopy,
       kycCopy,
       securityCopy,
+      adminCopy,
     }),
   )("%s says the same things in both languages", (_name, copy) => {
     expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
