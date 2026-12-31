@@ -36,7 +36,7 @@ export function PaperRow({ lang, t, errors, step, kind, needed, added, onAdded }
     const chosen = event.target.files?.[0];
     // Emptied, so the same file can be picked again
     event.target.value = "";
-    if (!chosen) return;
+    if (!chosen || busy) return;
     setProblem("");
     setReading(true);
     const paper = await readPaper(chosen);
@@ -58,9 +58,10 @@ export function PaperRow({ lang, t, errors, step, kind, needed, added, onAdded }
           <span className="text-[15px] text-muted">{note}</span>
         </span>
         <span role="status" className={`chip ${added ? "chip-ink" : "chip-line"}`}>
+          <span className="sr-only">{name}: </span>
           {added ? t.file.added : needed ? t.file.missing : t.file.optional}
         </span>
-        <label className="btn btn-white cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-disabled:cursor-progress has-disabled:opacity-55">
+        <label className="btn btn-white cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-aria-disabled:cursor-progress has-aria-disabled:opacity-55">
           <input
             type="file"
             accept={isSelfie ? "image/jpeg,image/png" : FILE_TYPES.join(",")}
@@ -68,7 +69,9 @@ export function PaperRow({ lang, t, errors, step, kind, needed, added, onAdded }
             capture={isSelfie ? "user" : undefined}
             className="sr-only"
             aria-label={`${name}: ${button}`}
-            disabled={busy}
+            // Really disabled, it would lose the focus, and people without a mouse would start again at the top of the page
+            aria-disabled={busy}
+            onClick={(event) => busy && event.preventDefault()}
             onChange={choose}
           />
           <span aria-hidden="true">{button}</span>
