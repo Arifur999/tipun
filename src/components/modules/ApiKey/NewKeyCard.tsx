@@ -7,6 +7,7 @@ import { CopyBox } from "@/components/shared/CopyBox";
 import type { ApiKeysCopy } from "@/copy/apiKeys";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
+import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { KeyKind } from "@/types/apikey.types";
@@ -19,7 +20,7 @@ export function NewKeyCard({ lang, t, errors }: { lang: Lang; t: ApiKeysCopy; er
   const router = useRouter();
   const [kind, setKind] = useState<KeyKind>("LIVE");
   const [values, setValues] = useState(EMPTY);
-  const [newKey, setNewKey] = useState("");
+  const [newKey, setNewKey] = useUntilLeave("");
   const title = useRef<HTMLHeadingElement>(null);
   const { pending, failure, submit, isWrong } = useSubmit();
 
