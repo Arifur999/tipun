@@ -19,6 +19,7 @@ describe("logText", () => {
 
   it("leaves what a person typed alone", () => {
     expect(logText("en", { action: "kyc.sent_back", note: "PAPERS: The TIN is missing" })).toBe("Papers sent back: Business papers: The TIN is missing");
+    expect(logText("en", { action: "voice.refused", note: "order: Says BANK" })).toBe("Recording not accepted: order: Says BANK");
     expect(logText("en", { action: "customer.suspended", note: "SMS with a PIN" })).toBe("Account suspended: SMS with a PIN");
   });
 
