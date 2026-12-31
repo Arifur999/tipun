@@ -45,15 +45,25 @@ describe("readXlsx", () => {
     });
   });
 
+  it("leaves out hidden rows and columns, and numbers that have lost their last digits", () => {
+    const filtered = `<worksheet xmlns="${MAIN}"><cols><col min="1" max="1"/><col min="2" max="3" hidden="1"/></cols><sheetData>
+      <row r="1"><c r="B1"><v>1811000001</v></c><c r="D1"><v>1711000001</v></c></row>
+      <row r="2" hidden="1"><c r="D2"><v>1711000002</v></c></row>
+      <row r="3" hidden="0"><c r="D3"><v>8801711000003</v></c></row>
+      <row r="4"><c r="D4"><v>8801710000000</v></c></row>
+    </sheetData></worksheet>`;
+    expect(findPeople(readXlsx(workbook(filtered)))).toMatchObject({ people: [{ phone: "01711000001" }, { phone: "01711000003" }], wrongLines: [4] });
+  });
+
   it("reads files from other programs, with prefixes and full addresses", () => {
     const prefixed = `<x:worksheet xmlns:x="${MAIN}"><x:sheetData><x:row><x:c t="inlineStr"><x:is><x:t>Rahima</x:t></x:is></x:c><x:c><x:v>1711000001</x:v></x:c></x:row></x:sheetData></x:worksheet>`;
     expect(readXlsx(workbook(prefixed, [], "/xl/worksheets/sheet2.xml"))).toEqual([{ line: 1, cells: ["Rahima", "1711000001"] }]);
   });
 
   it("refuses a file that unpacks into something huge, and a zip that is no workbook", () => {
-    const huge = zipSync({ "xl/workbook.xml": new Uint8Array(61_000_000) }, { level: 1 });
+    const huge = zipSync({ "xl/workbook.xml": new Uint8Array(21_000_000) }, { level: 1 });
     expect(huge.length).toBeLessThan(1_000_000);
-    expect(() => readXlsx(huge)).toThrow("TOO_BIG");
+    expect(() => readXlsx(huge)).toThrow("TOO_MANY");
     expect(() => readXlsx(zipSync({ "word/document.xml": strToU8("<w/>") }))).toThrow("UNREADABLE");
   });
 });
