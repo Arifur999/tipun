@@ -9,7 +9,7 @@ import { walletService } from "@/services/wallet.services";
 export async function EntryTable({ page }: { page: number }) {
   const { lang, t } = await getCopy(walletCopy);
   const entries = await walletService.entries(page);
-  if (entries.items.length === 0) return <p className="card text-muted">{t.entries.none}</p>;
+  if (entries.total === 0) return <p className="card text-muted">{t.entries.none}</p>;
   return (
     <section className="card min-w-0">
       <DataTable

@@ -6,7 +6,7 @@ export interface ApiResponse<T> {
   message: string;
   data?: T;
   /** Only on lists */
-  meta?: { page: number; totalPage: number };
+  meta?: { page: number; totalPage: number; total: number };
   code?: string;
   errorSource?: { path: string; message: string }[];
   requestId?: string;
@@ -17,6 +17,8 @@ export interface Page<T> {
   items: T[];
   page: number;
   totalPage: number;
+  /** On all pages together */
+  total: number;
 }
 
 /** What went wrong, for the page to put into words. */

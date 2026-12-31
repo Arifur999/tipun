@@ -36,7 +36,7 @@ export async function RechargeTable({ page }: { page: number }) {
   return (
     <section className="card min-w-0">
       <h2 className="t2 mb-2">{t.past}</h2>
-      {rows.length === 0 ? (
+      {recharges.total === 0 ? (
         <p className="text-muted">{t.noPast}</p>
       ) : (
         <DataTable

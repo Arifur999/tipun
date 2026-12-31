@@ -33,6 +33,8 @@ type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 /** Calls the Tipun API from our server. Anything but a success is thrown as an ApiError. */
 async function http<T>(method: Method, path: string, body?: unknown): Promise<ApiResponse<T>> {
   const visitor = await visitorHeaders();
+  // What someone searched for can be a phone number, and those do not belong in our log
+  const call = `${method} ${path.split("?")[0]}`;
   const { apiUrl, webAppKey } = getEnv();
   if (!apiUrl || !webAppKey) {
     logger.error("API_URL or WEB_APP_KEY is not set, see .env.example");
@@ -51,14 +53,14 @@ async function http<T>(method: Method, path: string, body?: unknown): Promise<Ap
   } catch (error) {
     // While it prepares a page, Next.js stops a request with an error of its own. That one is not an outage.
     unstable_rethrow(error);
-    logger.error(`${method} ${path} got no answer`, error);
+    logger.error(`${call} got no answer`, error);
     throw new ApiError("UNAVAILABLE");
   }
 
   const json = (await res.json().catch(() => null)) as ApiResponse<T> | null;
   if (!res.ok || !json?.success) {
     const known = isErrorCode(json?.code);
-    if (!known || res.status >= 500) logger.error(`${method} ${path} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
+    if (!known || res.status >= 500) logger.error(`${call} answered ${res.status} ${json?.code ?? ""}, request ${json?.requestId ?? "-"}`);
     throw new ApiError(known ? (json?.code as ErrorCode) : "SOMETHING_WRONG", {
       retryAfter: Number(res.headers.get("retry-after")) || undefined,
       fields: json?.errorSource?.map((source) => source.path),
@@ -75,9 +77,12 @@ async function http<T>(method: Method, path: string, body?: unknown): Promise<Ap
 
 export const httpClient = {
   get: async <T>(path: string) => (await http<T>("GET", path)).data as T,
-  getPage: async <T>(path: string, page: number): Promise<Page<T>> => {
-    const { data, meta } = await http<T[]>("GET", `${path}?page=${page}`);
-    return { items: data ?? [], page: meta?.page ?? 1, totalPage: meta?.totalPage ?? 1 };
+  getPage: async <T>(path: string, { page, find = "" }: { page: number; find?: string }): Promise<Page<T>> => {
+    const { data, meta } = await http<T[]>("GET", `${path}?${new URLSearchParams({ page: String(page), find })}`);
+    return { items: data ?? [], page: meta?.page ?? 1, totalPage: meta?.totalPage ?? 1, total: meta?.total ?? 0 };
   },
   post: async <T>(path: string, body?: unknown) => (await http<T>("POST", path, body ?? {})).data as T,
+  remove: async (path: string) => {
+    await http("DELETE", path);
+  },
 };
