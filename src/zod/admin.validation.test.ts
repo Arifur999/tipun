@@ -32,6 +32,7 @@ describe("admin forms", () => {
       reference: "FT24-597/210",
     });
     expect(wrong(acceptSchema.safeParse({ id, bank: { amount: "", reference: "FT<1>" }, password }))).toEqual(["bank.amount", "bank.reference"]);
+    expect(wrong(acceptSchema.safeParse({ id, bank: { amount: "500", reference: "- - -" }, password }))).toEqual(["bank.reference"]);
   });
 
   it("wants a reason in words, on one line", () => {

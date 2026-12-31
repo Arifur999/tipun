@@ -38,7 +38,8 @@ export const acceptSchema = z.object({
         .trim()
         .min(4)
         .max(60)
-        .regex(/^[\w\-./ ]+$/),
+        .regex(/^[\w\-./ ]+$/)
+        .refine((reference) => reference.replace(/[^a-z0-9]/gi, "").length >= 4),
     })
     .nullable(),
   password,
