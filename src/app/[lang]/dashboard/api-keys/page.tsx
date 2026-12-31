@@ -4,6 +4,7 @@ import { KeyTable } from "@/components/modules/ApiKey/KeyTable";
 import { NewKeyCard } from "@/components/modules/ApiKey/NewKeyCard";
 import { WebhookCard } from "@/components/modules/ApiKey/WebhookCard";
 import { KycNotice } from "@/components/modules/Kyc/KycNotice";
+import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
 import { apiKeysCopy } from "@/copy/apiKeys";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
@@ -30,6 +31,7 @@ export default async function ApiKeysPage() {
         </Link>
       </div>
       <KycNotice me={me} />
+      <StoppedNotice me={me} />
       <KeyTable />
       <div className="row items-start gap-5">
         <NewKeyCard lang={lang} t={t} errors={errorsCopy[lang]} />

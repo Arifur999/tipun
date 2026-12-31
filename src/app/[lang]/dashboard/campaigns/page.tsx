@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CampaignTable } from "@/components/modules/Campaign/CampaignTable";
 import { LiveCard } from "@/components/modules/Campaign/LiveCard";
+import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
 import { readPage } from "@/components/shared/Pager";
 import { readTab } from "@/components/shared/Tabs";
 import { campaignsCopy } from "@/copy/campaigns";
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CampaignsPage({ searchParams }: PageProps<"/[lang]/dashboard/campaigns">) {
-  await requireMe();
+  const me = await requireMe();
   const [{ lang, t }, { tab, page }] = await Promise.all([getCopy(campaignsCopy), searchParams]);
   return (
     <div className="stack gap-5">
@@ -29,6 +30,7 @@ export default async function CampaignsPage({ searchParams }: PageProps<"/[lang]
           {t.create}
         </Link>
       </div>
+      <StoppedNotice me={me} />
       <LiveCard />
       <CampaignTable tab={readTab(CAMPAIGN_TABS, tab)} page={readPage(page)} />
     </div>
