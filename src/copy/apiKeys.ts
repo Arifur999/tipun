@@ -64,7 +64,7 @@ export const apiKeysCopy = defineCopy({
     },
     webhook: {
       title: "Webhook",
-      text: "আপনার সফটওয়্যারের SMS গেলে বা না গেলে, আর কেউ SMS এর লিংকে উত্তর দিলে এই ঠিকানায় জানাব।",
+      text: "আপনার সফটওয়্যারের SMS বা কলের কী হলো, আর ক্যাম্পেইনে কে কী উত্তর দিলেন, এই ঠিকানায় জানাব।",
       url: "আপনার URL",
       urlProblem: "https:// দিয়ে শুরু পুরো ঠিকানা দিন, যেটা ইন্টারনেট থেকে খোলা যায়।",
       save: "ঠিকানা সেভ করুন",
@@ -149,7 +149,7 @@ export const apiKeysCopy = defineCopy({
     },
     webhook: {
       title: "Webhook",
-      text: "We tell this address when an SMS from your software went out or failed, and when someone answers through the link in an SMS.",
+      text: "We tell this address what became of the SMS and calls from your software, and what people answered to a campaign.",
       url: "Your URL",
       urlProblem: "Write the whole address, starting with https://. It has to be open to the internet.",
       save: "Save address",
