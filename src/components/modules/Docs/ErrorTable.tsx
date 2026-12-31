@@ -23,7 +23,9 @@ export async function ErrorTable() {
           {t.rows.map((row) => (
             <tr key={row.code}>
               <th scope="row">{row.code}</th>
-              <td>{row.meaning}</td>
+              <td>
+                <CodeText>{row.meaning}</CodeText>
+              </td>
               <td>
                 <CodeText>{row.fix}</CodeText>
               </td>

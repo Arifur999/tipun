@@ -59,14 +59,15 @@ export const docsCopy = defineCopy({
         { code: 402, meaning: "ব্যালেন্স নেই, বা আজকের সীমা শেষ", fix: "রিচার্জ করুন, key-এর বা অ্যাকাউন্টের দিনের সীমা বাড়ান, বা ব্যবসার কাগজ যাচাই করান" },
         {
           code: 403,
-          meaning: "এই IP অনুমোদিত না, পরিচয় যাচাই হয়নি, নামটা (sender) চালু নেই, সব পাঠানো বন্ধ করা আছে, বা রাতে কল করতে চেয়েছেন",
+          meaning:
+            "এই IP অনুমোদিত না, পরিচয় যাচাই হয়নি, নামটা (sender) চালু নেই, সব পাঠানো বন্ধ করা আছে (`sending_stopped` হলে আপনি নিজে, `sending_held` হলে নিষেধ করা লেখার জন্য), বা রাতে কল করতে চেয়েছেন",
           fix: "key-এর IP তালিকায় সার্ভারের IP যোগ করুন, NID যাচাই করান, বা “নিরাপত্তা” পেজে পাঠানো চালু করুন। রাতে হলে `Retry-After` এ সকাল পর্যন্ত কত সেকেন্ড, লেখা থাকে",
         },
         { code: 404, meaning: "এই id পাওয়া গেল না", fix: "id আর key মিলিয়ে নিন। টেস্ট key শুধু টেস্টের জিনিস দেখে" },
         {
           code: 422,
-          meaning: "নম্বর বা লেখা ঠিক না, লেখাটা প্রতারণার মতো, রেকর্ডিংটা অনুমোদিত না, বা তিনি আর কিছু পেতে চান না",
-          fix: "উত্তরের message দেখে ঠিক করুন। ছোট করা লিংক, যেমন bit.ly, পাঠানো যায় না",
+          meaning: "নম্বর বা লেখা ঠিক না, লেখাটা প্রতারণা বা হুমকির মতো, রেকর্ডিংটা অনুমোদিত না, বা তিনি আর কিছু পেতে চান না",
+          fix: "উত্তরের message দেখে ঠিক করুন। ছোট করা লিংক, যেমন bit.ly, পাঠানো যায় না। `text_harmful` মানে হুমকি বা গালি আছে: এমন লেখা বারবার এলে অ্যাকাউন্ট ব্যান হতে পারে",
         },
         { code: 429, meaning: "সীমার বেশি রিকোয়েস্ট", fix: "`Retry-After` এ লেখা সেকেন্ড থেমে আবার পাঠান" },
         { code: 502, meaning: "OTP এর SMS পাঠানো গেল না, টাকা কাটেনি", fix: "একটু পরে আবার পাঠান" },
@@ -136,14 +137,15 @@ export const docsCopy = defineCopy({
         {
           code: 403,
           meaning:
-            "This IP is not allowed, your identity is not checked, the sender name is not turned on, you stopped all sending, or you tried to call at night",
+            "This IP is not allowed, your identity is not checked, the sender name is not turned on, all sending is stopped (`sending_stopped` when you did it, `sending_held` when it was for texts that are not allowed), or you tried to call at night",
           fix: "Add your server's IP to the key's IP list, have your NID checked, or turn sending on again on the “Security” page. At night, `Retry-After` says how many seconds are left until morning",
         },
         { code: 404, meaning: "We do not know this id", fix: "Check the id and the key. A test key sees only what test keys made" },
         {
           code: 422,
-          meaning: "The number or text is not right, the text looks like a scam, the recording is not approved, or the person asked to get nothing more",
-          fix: "Read the message in the reply and fix it. Shortened links such as bit.ly are not allowed",
+          meaning:
+            "The number or text is not right, the text looks like a scam or a threat, the recording is not approved, or the person asked to get nothing more",
+          fix: "Read the message in the reply and fix it. Shortened links such as bit.ly are not allowed. `text_harmful` means a threat or abuse: if such texts keep coming, the account can be banned",
         },
         { code: 429, meaning: "Too many requests", fix: "Wait for the seconds in `Retry-After`, then send again" },
         { code: 502, meaning: "The SMS with the code could not be sent and cost nothing", fix: "Send again in a moment" },
