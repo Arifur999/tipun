@@ -1,12 +1,13 @@
 "use client";
 
 import { newBackupCodesAction } from "@/app/[lang]/dashboard/security/_action";
+import { PasswordForm } from "@/components/shared/PasswordForm";
+import { SettingRow } from "@/components/shared/SettingRow";
 import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { formatNumber } from "@/lib/format";
 import { BackupCodes } from "./BackupCodes";
 import { CodeField } from "./CodeField";
-import { PasswordForm, type SecurityWords } from "./PasswordForm";
-import { SettingRow } from "./SettingRow";
+import type { SecurityWords } from "./securityWords";
 
 /** How many codes for a lost phone are left, and ten new ones. */
 export function BackupRow({ left, ...words }: SecurityWords & { left: number }) {

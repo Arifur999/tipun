@@ -4,11 +4,12 @@ import { useState } from "react";
 import { resendConfirmMailAction } from "@/app/[lang]/dashboard/_action";
 import { changeEmailAction } from "@/app/[lang]/dashboard/security/_action";
 import { Field } from "@/components/shared/Field";
+import { PasswordForm } from "@/components/shared/PasswordForm";
+import { SettingRow } from "@/components/shared/SettingRow";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { Me } from "@/types/auth.types";
-import { PasswordForm, type SecurityWords } from "./PasswordForm";
-import { SettingRow } from "./SettingRow";
+import type { SecurityWords } from "./securityWords";
 
 /** The email that works, and the one that waits for its link to be opened. */
 export function EmailRow({ me, ...words }: SecurityWords & { me: Pick<Me, "email" | "emailVerified" | "newEmail"> }) {

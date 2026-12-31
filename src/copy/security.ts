@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { passwordWords } from "./password";
 
 /** The security page: the stop button, login, the limit for a day, devices and what happened. */
 export const securityCopy = defineCopy({
@@ -11,10 +12,7 @@ export const securityCopy = defineCopy({
     copy: "কপি করুন",
     copied: "কপি হয়েছে",
     copyFailed: "কপি হলো না। লেখাটা ধরে নিজে কপি করুন।",
-    password: "আপনার পাসওয়ার্ড",
-    showPassword: "পাসওয়ার্ড দেখান",
-    passwordProblem: "পাসওয়ার্ড লিখুন।",
-    passwordWrong: "পাসওয়ার্ডটা ঠিক নেই।",
+    ...passwordWords.bn,
     sending: {
       stop: "সব পাঠানো বন্ধ করুন",
       sure: "হ্যাঁ, এখনই বন্ধ করুন",
@@ -169,10 +167,7 @@ export const securityCopy = defineCopy({
     copy: "Copy",
     copied: "Copied",
     copyFailed: "That did not copy. Select the text and copy it yourself.",
-    password: "Your password",
-    showPassword: "Show password",
-    passwordProblem: "Write your password.",
-    passwordWrong: "The password is not right.",
+    ...passwordWords.en,
     sending: {
       stop: "Stop all sending",
       sure: "Yes, stop it now",

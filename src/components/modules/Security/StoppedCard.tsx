@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { allowSendingAction } from "@/app/[lang]/dashboard/security/_action";
+import { PasswordForm } from "@/components/shared/PasswordForm";
 import { formatDateTime } from "@/lib/format";
-import { PasswordForm, type SecurityWords } from "./PasswordForm";
+import type { SecurityWords } from "./securityWords";
 
 /** Says that nothing goes out, and turns it on again with the password. */
 export function StoppedCard({ stoppedAt, ...words }: SecurityWords & { stoppedAt: string }) {

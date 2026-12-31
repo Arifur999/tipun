@@ -10,7 +10,7 @@ import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import { formatMoney } from "@/lib/format";
 import type { Safety } from "@/types/security.types";
-import type { SecurityWords } from "./PasswordForm";
+import type { SecurityWords } from "./securityWords";
 
 /** The most this customer spends in a day. The password is asked for only once the amount was changed. */
 export function LimitCard({ lang, t, errors, safety }: SecurityWords & { safety: Safety }) {

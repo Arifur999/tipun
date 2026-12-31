@@ -1,10 +1,11 @@
 "use client";
 
 import { turnOffAppAction } from "@/app/[lang]/dashboard/security/_action";
+import { PasswordForm } from "@/components/shared/PasswordForm";
+import { SettingRow } from "@/components/shared/SettingRow";
 import { AppSetup } from "./AppSetup";
 import { CodeField } from "./CodeField";
-import { PasswordForm, type SecurityWords } from "./PasswordForm";
-import { SettingRow } from "./SettingRow";
+import type { SecurityWords } from "./securityWords";
 
 /** The second step of login: by SMS or with an authenticator app. */
 export function AppRow({ isOn, phone, ...words }: SecurityWords & { isOn: boolean; phone: string }) {

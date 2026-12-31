@@ -2,9 +2,10 @@
 
 import { changePasswordAction } from "@/app/[lang]/dashboard/security/_action";
 import { PasswordField } from "@/components/shared/PasswordField";
+import { PasswordForm } from "@/components/shared/PasswordForm";
+import { SettingRow } from "@/components/shared/SettingRow";
 import { formatDate } from "@/lib/format";
-import { PasswordForm, type SecurityWords } from "./PasswordForm";
-import { SettingRow } from "./SettingRow";
+import type { SecurityWords } from "./securityWords";
 
 export function PasswordRow({ changedAt, phone, ...words }: SecurityWords & { changedAt: string; phone: string }) {
   const { lang, t } = words;

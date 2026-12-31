@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { confirmAppAction, startAppAction } from "@/app/[lang]/dashboard/security/_action";
 import { CopyBox } from "@/components/shared/CopyBox";
 import { Field } from "@/components/shared/Field";
+import { PasswordForm } from "@/components/shared/PasswordForm";
 import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { AppSetup as Setup } from "@/types/security.types";
 import { BackupCodes } from "./BackupCodes";
-import { PasswordForm, type SecurityWords } from "./PasswordForm";
+import type { SecurityWords } from "./securityWords";
 
 /** First the password, then the code to scan, the backup codes and the first code from the app. Only that last one turns it on. */
 export function AppSetup({ onDone, ...words }: SecurityWords & { onDone: () => void }) {

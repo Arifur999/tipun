@@ -1,24 +1,21 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { PasswordField } from "@/components/shared/PasswordField";
 import type { ErrorsCopy } from "@/copy/errors";
-import type { SecurityCopy } from "@/copy/security";
+import type { PasswordWords } from "@/copy/password";
 import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { ActionResult } from "@/types/api.types";
-
-export interface SecurityWords {
-  lang: Lang;
-  t: SecurityCopy;
-  errors: ErrorsCopy;
-}
+import { PasswordField } from "./PasswordField";
 
 type Fields = (isWrong: (field: string) => boolean) => ReactNode;
 
-interface PasswordFormProps<T> extends SecurityWords {
+interface PasswordFormProps<T> {
+  lang: Lang;
+  t: PasswordWords;
+  errors: ErrorsCopy;
   submitLabel: string;
   /** The other fields, above and below the password */
   before?: Fields;
