@@ -58,6 +58,12 @@ export const securityCopy = defineCopy({
       code: "অ্যাপের কোড বা একটা ব্যাকআপ কোড",
       codeProblem: "অ্যাপের ৬ সংখ্যা লিখুন, বা একটা ব্যাকআপ কোড যেমন abcde-FGHIJ।",
     },
+    /** Said instead of the words in `login` to someone who may not go without the app */
+    adminLogin: {
+      appOn: "প্রতিবার লগইনে অথেনটিকেটর অ্যাপের কোড লাগে। নতুন ফোন নিলে এখানে অ্যাপ বন্ধ করে নতুন ফোনে আবার চালু করুন। তার আগে প্যানেলের বাকি পেজ খুলবে না।",
+      stopApp: "অন্য ফোনে নিন",
+      appIsOff: "আগের ফোনের অ্যাপ বন্ধ। এখন নতুন ফোনে চালু করুন।",
+    },
     setup: {
       start: "পরের ধাপ",
       startText: "ফোনে একটা অথেনটিকেটর অ্যাপ লাগবে, যেমন Google Authenticator বা Microsoft Authenticator।",
@@ -212,6 +218,12 @@ export const securityCopy = defineCopy({
       emailSame: "This is the email you already use, so there was no need for a new link.",
       code: "Code from the app, or a backup code",
       codeProblem: "Write the 6 digits from the app, or a backup code such as abcde-FGHIJ.",
+    },
+    adminLogin: {
+      appOn:
+        "Every login needs a code from your authenticator app. For a new phone, turn the app off here and set it up again on the new one. Until then the other pages of the panel stay closed.",
+      stopApp: "Move to another phone",
+      appIsOff: "The app on the old phone is off. Now set it up on the new one.",
     },
     setup: {
       start: "Next step",

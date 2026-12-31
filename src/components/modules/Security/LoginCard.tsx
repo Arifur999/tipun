@@ -9,7 +9,8 @@ import { EmailRow } from "./EmailRow";
 import { PasswordRow } from "./PasswordRow";
 
 export async function LoginCard({ me, account }: { me: Me; account: Account }) {
-  const { lang, t } = await getCopy(securityCopy);
+  const { lang, t: copy } = await getCopy(securityCopy);
+  const t = me.role === "SUPER_ADMIN" ? { ...copy, login: { ...copy.login, ...copy.adminLogin } } : copy;
   const words = { lang, t, errors: errorsCopy[lang] };
   return (
     <section className="card stack min-w-0 flex-[7_1_420px] gap-4 md:p-7">
