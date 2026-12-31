@@ -1,23 +1,22 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
-import { Icon, type IconName } from "@/components/shared/Icon";
+import { Suspense } from "react";
 import { LangSwitch } from "@/components/shared/LangSwitch";
 import { LogoMark } from "@/components/shared/Logo";
-import type { PanelCopy } from "@/copy/panel";
-import { localHref, splitPath, type Lang } from "@/lib/i18n";
+import { panelCopy } from "@/copy/panel";
+import { getCopy } from "@/lib/copy";
+import { localHref } from "@/lib/i18n";
+import { PanelLinks, type PanelLink } from "./PanelLinks";
+import { PanelUser } from "./PanelUser";
 
-/** The black menu of the panel. It lists only what works today. */
-export function PanelNav({ lang, t, children }: { lang: Lang; t: PanelCopy; children: ReactNode }) {
-  const { path } = splitPath(usePathname());
-  const links: { href: string; label: string; icon: IconName }[] = [
+/** The black menu of the panel. It lists only what works today. The parts that depend on the address or the person arrive a moment later. */
+export async function PanelNav() {
+  const { lang, t } = await getCopy(panelCopy);
+  const links: PanelLink[] = [
     { href: "/dashboard", label: t.start, icon: "grid" },
+    { href: "/dashboard/recharge", label: t.recharge, icon: "money" },
     { href: "/docs", label: t.docs, icon: "code" },
     { href: "/pricing", label: t.pricing, icon: "tag" },
   ];
-
   return (
     <nav aria-label={t.menuLabel} className="panel-nav on-dark">
       <Link href={localHref(lang, "/")} className="panel-brand">
@@ -29,15 +28,24 @@ export function PanelNav({ lang, t, children }: { lang: Lang; t: PanelCopy; chil
         </span>
       </Link>
       <div className="panel-links">
-        {links.map((link) => (
-          <Link key={link.href} href={localHref(lang, link.href)} className="nav-item" aria-current={path === link.href ? "page" : undefined}>
-            <Icon name={link.icon} />
-            {link.label}
-          </Link>
-        ))}
+        <Suspense
+          fallback={links.map((link) => (
+            <span key={link.href} className="nav-item">
+              {link.label}
+            </span>
+          ))}
+        >
+          <PanelLinks lang={lang} links={links} />
+        </Suspense>
       </div>
-      <LangSwitch lang={lang} label={t.language} className="panel-lang" />
-      <div className="panel-user">{children}</div>
+      <Suspense>
+        <LangSwitch lang={lang} label={t.language} className="panel-lang" />
+      </Suspense>
+      <div className="panel-user">
+        <Suspense>
+          <PanelUser />
+        </Suspense>
+      </div>
     </nav>
   );
 }

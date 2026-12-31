@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import "@/styles/tipun-panel.css";
 import { PanelNav } from "@/components/modules/Panel/PanelNav";
-import { PanelUser } from "@/components/modules/Panel/PanelUser";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
 
@@ -11,15 +10,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.pageTitle, robots: { index: false } };
 }
 
-export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const { lang, t } = await getCopy(panelCopy);
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <div className="panel">
-      <PanelNav lang={lang} t={t}>
-        <Suspense>
-          <PanelUser />
-        </Suspense>
-      </PanelNav>
+      <PanelNav />
       <main id="main" className="panel-main">
         {children}
       </main>

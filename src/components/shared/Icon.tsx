@@ -7,6 +7,7 @@ const PATHS = {
   phone: <path d="M6 3.5h3.2l1.6 4.3-2.1 1.6a12 12 0 0 0 5.9 5.9l1.6-2.1 4.3 1.6V18a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z" />,
   grid: <path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z" />,
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" />,
+  money: <path d="M3 6h18v13H3zM3 10h18M16 15h2" />,
   tag: <path d="M3.5 11V3.5H11l9.5 9.5-7.5 7.5zM7.5 7.5h.01" />,
 } satisfies Record<string, ReactNode>;
 
