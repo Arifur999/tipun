@@ -4,16 +4,15 @@ import { attempt } from "@/lib/action";
 import { contactsService } from "@/services/contacts.services";
 import {
   addPersonSchema,
-  idSchema,
   removePersonSchema,
   saveListSchema,
   stopNumberSchema,
   type AddPersonInput,
-  type IdInput,
   type RemovePersonInput,
   type SaveListInput,
   type StopNumberInput,
 } from "@/zod/contacts.validation";
+import { idSchema, type IdInput } from "@/zod/id";
 
 export const saveListAction = async (form: SaveListInput) => attempt(saveListSchema, form, contactsService.saveList);
 export const deleteListAction = async (form: IdInput) => attempt(idSchema, form, contactsService.deleteList);

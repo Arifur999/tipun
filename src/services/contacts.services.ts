@@ -1,6 +1,7 @@
 import { httpClient } from "@/lib/httpClient";
 import type { NumberList, Person, SavedList, StoppedNumber } from "@/types/contacts.types";
-import type { AddPersonInput, IdInput, RemovePersonInput, SaveListInput, StopNumberInput } from "@/zod/contacts.validation";
+import type { AddPersonInput, RemovePersonInput, SaveListInput, StopNumberInput } from "@/zod/contacts.validation";
+import type { IdInput } from "@/zod/id";
 
 const listPath = (id: string) => `/contacts/lists/${encodeURIComponent(id)}`;
 

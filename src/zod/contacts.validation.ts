@@ -14,13 +14,11 @@ export const saveListSchema = z.object({
     .min(1)
     .max(MAX_PEOPLE),
 });
-export const idSchema = z.object({ id: z.uuid() });
 export const addPersonSchema = z.object({ listId: z.uuid(), name: personName, phone: phoneSchema });
 export const removePersonSchema = z.object({ listId: z.uuid(), id: z.uuid() });
 export const stopNumberSchema = z.object({ phone: phoneSchema });
 
 export type SaveListInput = z.input<typeof saveListSchema>;
-export type IdInput = z.input<typeof idSchema>;
 export type AddPersonInput = z.input<typeof addPersonSchema>;
 export type RemovePersonInput = z.input<typeof removePersonSchema>;
 export type StopNumberInput = z.input<typeof stopNumberSchema>;
