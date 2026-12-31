@@ -6,6 +6,7 @@ import { addVoiceAction } from "@/app/[lang]/dashboard/voices/_action";
 import { Field } from "@/components/shared/Field";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { VoicesCopy } from "@/copy/voices";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useRecorder } from "@/hooks/useRecorder";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
@@ -26,6 +27,7 @@ export function NewVoice({ lang, t, errors }: { lang: Lang; t: VoicesCopy; error
   const [reading, setReading] = useState(false);
   const [said, setSaid] = useState("");
   const { pending, failure, submit, isWrong } = useSubmit();
+  const form = useFocusProblem(failure);
   const count = (value: number) => formatNumber(lang, value);
   const withLimits = (text: string) => text.replace("{min}", count(MIN_SECONDS)).replace("{max}", count(MAX_SECONDS));
 
@@ -64,11 +66,11 @@ export function NewVoice({ lang, t, errors }: { lang: Lang; t: VoicesCopy; error
     event.preventDefault();
     if (busy || recorder.recording) return;
     if (!sound) return setProblem("nothing");
-    const form = new FormData();
-    form.set("name", name);
-    form.set("file", sound);
+    const filled = new FormData();
+    filled.set("name", name);
+    filled.set("file", sound);
     submit(
-      () => addVoiceAction(form),
+      () => addVoiceAction(filled),
       () => {
         startOver();
         setName("");
@@ -79,7 +81,7 @@ export function NewVoice({ lang, t, errors }: { lang: Lang; t: VoicesCopy; error
   };
 
   return (
-    <form onSubmit={handIn} noValidate className="card stack min-w-0 flex-[7_1_400px] gap-4 md:p-7">
+    <form ref={form} method="post" onSubmit={handIn} noValidate className="card stack min-w-0 flex-[7_1_400px] gap-4 md:p-7">
       <h2 className="t2">{t.create}</h2>
       <Field
         label={t.name}
@@ -98,7 +100,7 @@ export function NewVoice({ lang, t, errors }: { lang: Lang; t: VoicesCopy; error
           </button>
           {recorder.recording ? (
             <p className="row gap-2.5 font-medium">
-              <span aria-hidden="true" className="size-2.5 animate-pulse rounded-full bg-ink" />
+              <span aria-hidden="true" className="size-2.5 rounded-full bg-ink motion-safe:animate-pulse" />
               <span role="status">{t.recording}</span>
               <span className="num">{t.seconds.replace("{count}", count(recorder.seconds))}</span>
             </p>
@@ -117,6 +119,9 @@ export function NewVoice({ lang, t, errors }: { lang: Lang; t: VoicesCopy; error
               <span aria-hidden="true">{reading ? t.reading : t.choose}</span>
             </label>
           )}
+          <span role="status" className="sr-only">
+            {reading && t.reading}
+          </span>
         </div>
         {sound && (
           <div className="stack gap-2">
