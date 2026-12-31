@@ -66,11 +66,24 @@ export default async function DocsPage() {
           <p>{t.balance}</p>
           <CodeBlock code={samples.balance} />
         </DocsSection>
-        <DocsSection id="call" title={t.menu.call} endpoints={["POST /v1/calls"]}>
+        <DocsSection id="call" title={t.menu.call} endpoints={["POST /v1/calls", "GET /v1/calls/{id}"]}>
           <p>
-            <CodeText>{t.call}</CodeText>
+            <CodeText>{t.call.text}</CodeText>
           </p>
           <CodeBlock code={samples.call} />
+          <CodeBlock code={samples.callReply} />
+          <p>
+            <CodeText>{t.call.status}</CodeText>
+          </p>
+          <CodeBlock code={samples.callGet} />
+          <p>
+            <CodeText>{t.call.ended}</CodeText>
+          </p>
+          <CodeBlock code={samples.callEnded} />
+          <p className="text-muted">
+            <CodeText>{t.call.test}</CodeText>
+          </p>
+          <p className="well text-text-2">{t.call.rules}</p>
         </DocsSection>
         <DocsSection id="webhook" title={t.menu.webhook}>
           <p>
