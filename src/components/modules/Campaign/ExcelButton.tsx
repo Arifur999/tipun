@@ -7,6 +7,7 @@ import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import { formatDateTime } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
+import { saveExcel } from "@/lib/saveExcel";
 import type { CampaignSms } from "@/types/campaign.types";
 import { callText } from "./callText";
 
@@ -37,14 +38,7 @@ export function ExcelButton({ lang, t, errors, id, hasCalls, name }: ExcelButton
 
   const titles = [t.file.name, t.file.phone, t.file.sms, t.file.sentAt, t.file.reply, t.file.repliedAt, ...(hasCalls ? [t.file.call] : [])];
 
-  const download = async (everyone: CampaignSms[]) => {
-    const { writeExcel } = await import("@/lib/excelFile");
-    const file = writeExcel([titles, ...everyone.map(rowOf)]);
-    const address = URL.createObjectURL(new Blob([new Uint8Array(file)]));
-    Object.assign(document.createElement("a"), { href: address, download: `${name}.xlsx` }).click();
-    // Some browsers read the file only a moment after the click
-    setTimeout(() => URL.revokeObjectURL(address), 60_000);
-  };
+  const download = (everyone: CampaignSms[]) => saveExcel(name, [titles, ...everyone.map(rowOf)]);
 
   return (
     <>
