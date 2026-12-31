@@ -25,7 +25,7 @@ export const docsCopy = defineCopy({
       check: "মানুষটা যে কোড লিখলেন, সেটা মেলান",
       rules: "একটা কোড ৫ মিনিট চলে, একবারই কাজ করে, আর ৫ বার ভুল হলে বন্ধ হয়ে যায়। টেস্ট key দিয়ে কোড সবসময় 123456।",
     },
-    balance: "রিচার্জ করার সময় হলো কি না, নিজের সফটওয়্যার থেকেই দেখে নিন।",
+    balance: "রিচার্জ করার সময় হলো কি না, নিজের সফটওয়্যার থেকেই দেখে নিন। টেস্ট key দিয়ে সবসময় 100.00 আসে।",
     call: "কল এখনো চালু হয়নি, এভাবে আসছে। প্যানেলে অনুমোদিত অডিওর নাম দিন। কাস্টমার কোন বাটন চাপলে কী হবে, `keys`-এ লিখুন।",
     webhook: {
       text: "ঘটনা ঘটলেই আপনার URL-এ একটা POST যাবে। URL টা প্যানেলের “API key” পেজে দিন।",
@@ -36,7 +36,8 @@ export const docsCopy = defineCopy({
       ],
       check: "আমরাই পাঠিয়েছি কি না, মিলিয়ে নিন",
       checkText: "`X-Signature` এ সময় আর সই থাকে। `body` হবে রিকোয়েস্টের হুবহু লেখাটা, JSON খোলার আগে।",
-      again: "২০০ থেকে ২৯৯ এর মধ্যে উত্তর না পেলে আমরা ১ দিন ধরে আরও ৬ বার পাঠাই। তাই একই বার্তা দুবার আসতে পারে। `X-Event-Id` একই থাকলে দ্বিতীয়টা বাদ দিন।",
+      again:
+        "২০০ থেকে ২৯৯ এর মধ্যে উত্তর না পেলে আমরা ১ দিন ধরে আরও ৬ বার পাঠাই। তাই একই বার্তা দুবার আসতে পারে। `X-Event-Id` একই থাকলে দ্বিতীয়টা বাদ দিন। বার্তা আগে পরে আসতে পারে, কোনটা আগের তা `at` দেখে বুঝবেন।",
     },
     errors: {
       code: "কোড",
@@ -77,7 +78,7 @@ export const docsCopy = defineCopy({
       check: "Check the code the person typed",
       rules: "A code works for 5 minutes, works once, and closes after 5 wrong tries. With a test key the code is always 123456.",
     },
-    balance: "Let your own software see when it is time to recharge.",
+    balance: "Let your own software see when it is time to recharge. With a test key it is always 100.00.",
     call: "Calls are not on yet, this is how they will work. Use the name of an audio file approved in your panel. Say what each button does in `keys`.",
     webhook: {
       text: "When something happens, we send a POST to your URL. Set the URL on the “API keys” page in your panel.",
@@ -89,7 +90,7 @@ export const docsCopy = defineCopy({
       check: "Make sure it came from us",
       checkText: "`X-Signature` holds the time and the signature. `body` is the exact text of the request, before you read the JSON.",
       again:
-        "Without an answer from 200 to 299 we send it up to 6 more times within a day. So the same message can arrive twice. When the `X-Event-Id` is the same, skip the second one.",
+        "Without an answer from 200 to 299 we send it up to 6 more times within a day. So the same message can arrive twice. When the `X-Event-Id` is the same, skip the second one. Messages can arrive in another order, so go by the `at`.",
     },
     errors: {
       code: "Code",
