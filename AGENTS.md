@@ -36,6 +36,9 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - **White, black and greys only.** Use the tokens in `globals.css` (`bg-ink`, `text-muted`). Shared pieces (`btn`, `card`, `field`, `tbl`) are in `src/styles/tipun-base.css`.
 - `app/` holds only pages, layouts, `error.tsx`, `global-not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
 - **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
+- **Errors are codes** from the API. Their words are in `src/copy/errors.ts`, and `failureText()` fills in the waiting time.
+- The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()`, which asks the API.
+- The API is told the visitor's address from the last part of `x-forwarded-for`, so the site must run behind a proxy that sets it (Vercel does).
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
 - A flex item that holds a table or a code sample needs `min-w-0`, or the whole page scrolls sideways on a phone.
