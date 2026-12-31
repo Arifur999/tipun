@@ -21,10 +21,10 @@ export async function Area() {
             {t.button}
           </Link>
         </div>
-        <figure className="card min-w-0 flex-[5_1_340px] md:p-9">
+        <figure className="card min-w-0 flex-[5_1_340px] bg-mist md:p-9">
           <figcaption className="t2 mb-3">{t.sample.title}</figcaption>
           <Facts rows={t.sample.rows} />
-          <p className="well mt-2">{t.sample.message}</p>
+          <p className="mt-2 rounded-well bg-paper p-4">{t.sample.message}</p>
         </figure>
       </div>
     </section>
