@@ -53,7 +53,7 @@ export function SettingRow({ title, text, change, close, children }: SettingRowP
         </button>
       </div>
       {open && <div className="well md:p-5">{children(done)}</div>}
-      <p role="status" className="font-medium empty:hidden">
+      <p role="status" className="font-medium empty:sr-only">
         {said}
       </p>
     </li>

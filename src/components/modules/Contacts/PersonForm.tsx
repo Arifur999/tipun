@@ -69,7 +69,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
           {failureText(lang, errors, failure)}
         </p>
       )}
-      <p role="status" className="empty:hidden">
+      <p role="status" className="empty:sr-only">
         {done}
       </p>
     </section>

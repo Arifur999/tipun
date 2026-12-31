@@ -127,7 +127,7 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
           {failureText(lang, errors, failure)}
         </p>
       )}
-      <p role="status" className="empty:hidden">
+      <p role="status" className="empty:sr-only">
         {said}
       </p>
     </div>

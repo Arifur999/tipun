@@ -61,7 +61,7 @@ function WaitingEmail({ lang, t, errors, email }: SecurityWords & { email: strin
       <button type="button" className="btn btn-white" disabled={pending} onClick={() => submit(resendConfirmMailAction, () => setSent(true))}>
         {t.login.resend}
       </button>
-      <p role="status" className="font-medium text-text empty:hidden">
+      <p role="status" className="font-medium text-text empty:sr-only">
         {failure ? failureText(lang, errors, failure) : sent && t.login.resent}
       </p>
     </div>

@@ -78,7 +78,7 @@ export function LimitCard({ lang, t, errors, safety }: SecurityWords & { safety:
           </>
         )}
       </form>
-      <p role="status" className="font-medium empty:hidden">
+      <p role="status" className="font-medium empty:sr-only">
         {said}
       </p>
       <p className="text-on-ink">{t.limit.text}</p>

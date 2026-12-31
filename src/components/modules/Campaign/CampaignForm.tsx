@@ -161,7 +161,7 @@ export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, b
         <button type="button" className="btn btn-line" disabled={pending} onClick={onTest}>
           {t.form.test}
         </button>
-        <p role="status" className="text-on-ink empty:hidden">
+        <p role="status" className="text-on-ink empty:sr-only">
           {tested ? t.form.tested : price && isEnough && price.people > 0 ? t.form.again : ""}
         </p>
         {first.id && (
