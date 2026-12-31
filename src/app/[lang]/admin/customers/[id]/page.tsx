@@ -40,6 +40,10 @@ export default async function CustomerPage({ params }: PageProps<"/[lang]/admin/
             <p className="text-muted">{since}</p>
           </div>
           <div className="row gap-2.5">
+            {/* Plain, because opening it is written in the log */}
+            <a href={localHref(lang, `/admin/customers/${customer.id}/messages`)} className="btn btn-white">
+              {t.sent.title}
+            </a>
             <Link href={localHref(lang, `/admin/log?customer=${customer.id}`)} className="btn btn-white" prefetch={false}>
               {t.customers.log}
             </Link>

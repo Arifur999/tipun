@@ -7,7 +7,7 @@ import type { CustomerDetail } from "@/types/admin.types";
 export async function CustomerFacts({ customer }: { customer: CustomerDetail }) {
   const { lang, t: copy } = await getCopy(adminCopy);
   const t = copy.customers;
-  const { owner, stoppedAt, sender } = customer;
+  const { owner, stoppedAt, heldAt, sender } = customer;
   return (
     <section className="card min-w-0 flex-[5_1_340px] md:p-7">
       <h2 className="t2 mb-3">{t.details}</h2>
@@ -23,6 +23,7 @@ export async function CustomerFacts({ customer }: { customer: CustomerDetail }) 
           { name: t.level, value: t.levels[customer.level] },
           { name: t.liveKeys, value: formatNumber(lang, customer.liveKeys) },
           ...(stoppedAt ? [{ name: t.stoppedOwn, value: t.stoppedSince.replace("{date}", formatDateTime(lang, stoppedAt)) }] : []),
+          ...(heldAt ? [{ name: t.heldByUs, value: t.stoppedSince.replace("{date}", formatDateTime(lang, heldAt)) }] : []),
           { name: t.owner, value: owner.name },
           { name: t.phone, value: owner.phone },
           { name: t.email, value: owner.emailVerified ? owner.email : [owner.email, t.notConfirmed].filter(Boolean).join(", ") },
