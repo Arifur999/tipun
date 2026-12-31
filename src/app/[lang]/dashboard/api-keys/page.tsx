@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { KeyTable } from "@/components/modules/ApiKey/KeyTable";
+import { NewKeyCard } from "@/components/modules/ApiKey/NewKeyCard";
+import { WebhookCard } from "@/components/modules/ApiKey/WebhookCard";
+import { apiKeysCopy } from "@/copy/apiKeys";
+import { errorsCopy } from "@/copy/errors";
+import { getCopy } from "@/lib/copy";
+import { localHref } from "@/lib/i18n";
+import { requireMe } from "@/lib/session";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getCopy(apiKeysCopy);
+  return { title: t.title };
+}
+
+export default async function ApiKeysPage() {
+  await requireMe();
+  const { lang, t } = await getCopy(apiKeysCopy);
+  return (
+    <div className="stack gap-5">
+      <div className="row justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="t1">{t.title}</h1>
+          <p className="text-muted">{t.text}</p>
+        </div>
+        <Link href={localHref(lang, "/docs")} className="btn btn-white">
+          {t.docs}
+        </Link>
+      </div>
+      <KeyTable />
+      <div className="row items-start gap-5">
+        <NewKeyCard lang={lang} t={t} errors={errorsCopy[lang]} />
+        <WebhookCard />
+      </div>
+    </div>
+  );
+}
