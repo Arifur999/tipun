@@ -32,10 +32,10 @@ export interface AppSetup {
 export interface Safety {
   /** Since when nothing goes out. Null when everything runs. */
   stoppedAt: string | null;
-  dailyLimit: string | null;
-  spentToday: string;
   /** We stopped the sending of every customer, so theirs waits as well */
   stoppedByUs: boolean;
+  dailyLimit: string | null;
+  spentToday: string;
 }
 
 export interface Activity {
