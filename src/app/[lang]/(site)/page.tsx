@@ -6,6 +6,7 @@ import { Hero } from "@/components/modules/Home/Hero";
 import { Notebook } from "@/components/modules/Home/Notebook";
 import { Overview } from "@/components/modules/Home/Overview";
 import { Rates } from "@/components/modules/Home/Rates";
+import { Safety } from "@/components/modules/Home/Safety";
 import { Uses } from "@/components/modules/Home/Uses";
 import { getLang } from "@/lib/copy";
 import { pageAddresses } from "@/lib/site";
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Uses />
       <Developers />
       <Rates />
+      <Safety />
     </>
   );
 }
