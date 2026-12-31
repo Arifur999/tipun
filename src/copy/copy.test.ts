@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { authCopy } from "./auth";
 import { docsCopy } from "./docs";
+import { errorsCopy } from "./errors";
 import { homeCopy } from "./home";
+import { panelCopy } from "./panel";
 import { pricingCopy } from "./pricing";
 import { siteCopy } from "./site";
 
@@ -9,9 +12,12 @@ const paths = (value: unknown, at = ""): string[] =>
   typeof value === "object" && value !== null ? Object.entries(value).flatMap(([key, child]) => paths(child, `${at}.${key}`)) : [at];
 
 describe("copy", () => {
-  it.each(Object.entries({ siteCopy, homeCopy, pricingCopy, docsCopy }))("%s says the same things in both languages", (_name, copy) => {
-    expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
-  });
+  it.each(Object.entries({ siteCopy, homeCopy, pricingCopy, docsCopy, authCopy, errorsCopy, panelCopy }))(
+    "%s says the same things in both languages",
+    (_name, copy) => {
+      expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
+    },
+  );
 
   it("works out the sample campaign from the real rates", () => {
     const end = homeCopy.en.followUp.steps.at(-1);
