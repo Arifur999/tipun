@@ -172,6 +172,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sms
             onPick={changing(setVoiceId)}
             hasLink={hasLink(text)}
             problem={checked && !voiceId && t.form.pickVoice}
+            hadCalls={first.call !== null}
           />
         )}
       </fieldset>

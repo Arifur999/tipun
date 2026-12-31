@@ -18,10 +18,12 @@ interface CallPickerProps {
   /** Whether people can answer the SMS at all */
   hasLink: boolean;
   problem?: string | false;
+  /** The draft, or the campaign it was copied from, called people */
+  hadCalls: boolean;
 }
 
 /** Whether people who do not answer get a call, after how long, and what they hear. */
-export function CallPicker({ lang, t, voices, after, onAfter, picked, onPick, hasLink, problem }: CallPickerProps) {
+export function CallPicker({ lang, t, voices, after, onAfter, picked, onPick, hasLink, problem, hadCalls }: CallPickerProps) {
   const choices = [null, ...CALL_AFTER];
   const toVoices = (
     <Link href={localHref(lang, "/dashboard/voices")} className="btn btn-white self-start">
@@ -35,6 +37,7 @@ export function CallPicker({ lang, t, voices, after, onAfter, picked, onPick, ha
       </h2>
       {voices.length === 0 && (
         <>
+          {hadCalls && <p className="font-semibold">{t.callsLost}</p>}
           <p>{t.noVoices}</p>
           {toVoices}
         </>
