@@ -14,6 +14,7 @@ export async function LookNow({ waiting }: { waiting: Today["waiting"] }) {
     { count: waiting.kyc, title: t.today.kyc, text: oldest, href: "/admin/kyc" },
     { count: waiting.campaigns, title: t.today.campaigns, text: t.today.campaignsText, href: "/admin/campaigns" },
     { count: waiting.voices, title: t.today.voices, text: t.today.voicesText, href: "/admin/voices" },
+    { count: waiting.areas, title: t.today.areas, text: t.today.areasText, href: "/admin/areas" },
     { count: waiting.recharges, title: t.today.recharges, text: t.today.rechargesText, href: "/admin/recharges" },
   ].filter(({ count }) => count > 0);
   return (
