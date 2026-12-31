@@ -23,10 +23,10 @@ export function CodeTabs({ label, tabs }: { label: string; tabs: [CodeTab, ...Co
           ))}
         </div>
       </div>
-      <pre className="min-h-[250px] overflow-x-auto p-6 text-sm/[1.75]" tabIndex={0}>
+      <pre className="min-h-[250px] overflow-x-auto p-6 text-sm/[1.75] -outline-offset-4" tabIndex={0}>
         {current.request}
       </pre>
-      <pre className="overflow-x-auto bg-ink-2 px-6 py-[18px] text-sm/[1.75] text-on-ink" tabIndex={0}>
+      <pre className="overflow-x-auto bg-ink-2 px-6 py-[18px] text-sm/[1.75] text-on-ink -outline-offset-4" tabIndex={0}>
         {current.reply}
       </pre>
     </div>
