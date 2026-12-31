@@ -36,6 +36,8 @@ export interface CampaignDetail extends Campaign {
   listId: string | null;
   text: string;
   hasLink: boolean;
+  /** Why we did not let it go out */
+  refusedFor: string | null;
   settledAt: string | null;
   /** Why it does not move right now: it goes on at 9 AM, or tomorrow when today is full */
   waitsFor: "MORNING" | "TOMORROW" | null;
