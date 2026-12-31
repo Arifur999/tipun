@@ -5,14 +5,14 @@ import { DEFAULT_LANG, localHref, splitPath } from "@/lib/i18n";
 /**
  * Pages live in app/[lang]. Bangla has no prefix in the address, so /pricing is served from /bn/pricing,
  * and /bn/pricing sends the visitor back to /pricing to keep one address per page.
- * Someone without a login cookie goes from the panel to the login page. Whether the cookie is real, the API decides on every page.
+ * Someone without a login cookie goes from a panel to the login page. Whether the cookie is real, the API decides on every page.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const { lang, path } = splitPath(pathname);
   const url = request.nextUrl.clone();
 
-  const isPanel = path === "/dashboard" || path.startsWith("/dashboard/");
+  const isPanel = /^\/(dashboard|admin)(\/|$)/.test(path);
   if (isPanel && !request.cookies.getAll().some((cookie) => isSessionCookie(cookie.name))) {
     url.pathname = localHref(lang, "/login");
     url.search = "";
