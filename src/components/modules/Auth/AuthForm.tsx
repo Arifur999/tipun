@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { Failure } from "@/types/api.types";
@@ -21,12 +22,7 @@ interface AuthFormProps {
 
 /** A form that says what went wrong right above its button and puts the cursor in the first one that needs another look. */
 export function AuthForm({ lang, errors, failure, hidden, pending, submitLabel, onSubmit, children, footer }: AuthFormProps) {
-  const form = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (failure) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-  }, [failure]);
-
+  const form = useFocusProblem(failure);
   return (
     // method="post" matters when someone submits before the script is ready: a password must not end up in the address
     <form
