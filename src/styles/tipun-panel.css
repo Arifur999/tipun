@@ -89,6 +89,9 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .panel-logout[aria-disabled="true"] {
+    opacity: 0.55;
+  }
   .panel-logout:hover {
     color: var(--color-paper);
   }
@@ -112,7 +115,7 @@
       gap: 6px;
       padding: 8px 6px;
     }
-    /* one line that scrolls sideways, with the current page first */
+    /* one line that scrolls sideways, see PanelLinks */
     .panel-links {
       flex-direction: row;
       order: 1;
@@ -126,8 +129,12 @@
       padding-inline: 14px;
       white-space: nowrap;
     }
-    .panel-links .nav-item[aria-current="page"] {
-      order: -1;
+    /* inside the link, because the line cuts off what is around it */
+    .panel-links .nav-item:focus-visible {
+      outline-offset: -4px;
+    }
+    .panel-links .nav-item[aria-current="page"]:focus-visible {
+      outline-color: var(--color-text);
     }
     .panel-lang {
       align-self: center;
