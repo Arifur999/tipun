@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KycNotice } from "@/components/modules/Kyc/KycNotice";
 import { RechargeForm } from "@/components/modules/Wallet/RechargeForm";
 import { RechargeTable } from "@/components/modules/Wallet/RechargeTable";
 import { readPage } from "@/components/shared/Pager";
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RechargePage({ searchParams }: PageProps<"/[lang]/dashboard/recharge">) {
-  await requireMe();
+  const me = await requireMe();
   const { lang, t } = await getCopy(walletCopy);
   const [wallet, { page }] = await Promise.all([walletService.get(), searchParams]);
   return (
@@ -31,7 +32,8 @@ export default async function RechargePage({ searchParams }: PageProps<"/[lang]/
           {t.seeAll}
         </Link>
       </div>
-      <RechargeForm lang={lang} t={t} errors={errorsCopy[lang]} wallet={wallet} />
+      <KycNotice me={me} />
+      {me.business?.level !== "STARTER" && <RechargeForm lang={lang} t={t} errors={errorsCopy[lang]} wallet={wallet} />}
       <RechargeTable page={readPage(page)} />
     </div>
   );
