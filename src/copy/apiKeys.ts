@@ -72,7 +72,7 @@ export const apiKeysCopy = defineCopy({
       secret: "সই মেলানোর গোপন কোড",
       madeTitle: "সই মেলানোর গোপন কোড",
       madeText: "এই পেজ ছাড়লে পুরো কোড আর দেখানো হবে না।",
-      oldUntil: "আগের কোডটাও {date} পর্যন্ত চলবে।",
+      oldUntil: "আগের কোডটাও {date} পর্যন্ত চলবে, তারপর আবার বদলানো যাবে। আগেরটা এখনই বন্ধ করতে চাইলে webhook মুছে আবার দিন।",
       test: "টেস্ট পাঠান",
       answers: {
         fine: "পাঠানো হয়েছে। আপনার সার্ভার {status} উত্তর দিয়েছে।",
@@ -157,7 +157,8 @@ export const apiKeysCopy = defineCopy({
       secret: "Signing secret",
       madeTitle: "Your signing secret",
       madeText: "Once you leave this page, the full secret is never shown again.",
-      oldUntil: "The old secret works until {date} too.",
+      oldUntil:
+        "The old secret works until {date} too, and after that you can change it again. To stop the old one right now, remove the webhook and add it again.",
       test: "Send a test",
       answers: {
         fine: "Sent. Your server answered {status}.",

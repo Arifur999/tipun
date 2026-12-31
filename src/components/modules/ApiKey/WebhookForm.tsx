@@ -102,7 +102,9 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
             <button type="button" className="btn btn-black" disabled={pending || url.trim() !== webhook.url} onClick={test}>
               {t.test}
             </button>
-            <ConfirmButton lang={lang} errors={errors} label={t.change} sure={t.changeSure} no={copy.no} action={changeSecretAction} onDone={showSecret} />
+            {!webhook.oldSecretUntil && (
+              <ConfirmButton lang={lang} errors={errors} label={t.change} sure={t.changeSure} no={copy.no} action={changeSecretAction} onDone={showSecret} />
+            )}
             <ConfirmButton
               lang={lang}
               errors={errors}
