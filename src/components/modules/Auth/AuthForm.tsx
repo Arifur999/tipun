@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
-import { formatNumber } from "@/lib/format";
+import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { Failure } from "@/types/api.types";
 
@@ -27,7 +27,6 @@ export function AuthForm({ lang, errors, failure, hidden, pending, submitLabel, 
     if (failure) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [failure]);
 
-  const minutes = Math.max(1, Math.ceil((failure?.retryAfter ?? 0) / 60));
   return (
     // method="post" matters when someone submits before the script is ready: a password must not end up in the address
     <form
@@ -44,7 +43,7 @@ export function AuthForm({ lang, errors, failure, hidden, pending, submitLabel, 
       {children}
       {failure && (
         <p role="alert" className="auth-problem">
-          {errors[failure.code].replace("{minutes}", formatNumber(lang, minutes))}
+          {failureText(lang, errors, failure)}
         </p>
       )}
       <button type="submit" className="btn btn-big btn-black" disabled={pending}>

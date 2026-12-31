@@ -3,6 +3,7 @@
 import { logoutAction } from "@/app/[lang]/dashboard/_action";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
+import { failureText } from "@/lib/failureText";
 import { localHref, type Lang } from "@/lib/i18n";
 import { leaveTo } from "@/lib/leaveTo";
 
@@ -15,7 +16,7 @@ export function LogoutButton({ lang, label, errors }: { lang: Lang; label: strin
       </button>
       {failure && (
         <span role="alert" className="block text-sm">
-          {errors[failure.code]}
+          {failureText(lang, errors, failure)}
         </span>
       )}
     </>
