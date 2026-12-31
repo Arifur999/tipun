@@ -9,14 +9,15 @@ export interface PanelLink {
   href: string;
   label: string;
   icon: IconName;
+  /** The start page: it counts only on itself, every other link also on the pages below it */
+  isStart?: true;
 }
 
 export function PanelLinks({ lang, links }: { lang: Lang; links: PanelLink[] }) {
   const { path } = splitPath(usePathname());
-  /** The start page counts only on itself, every other link also on the pages below it */
-  const isHere = (href: string) => path === href || (href !== "/dashboard" && path.startsWith(`${href}/`));
+  const isHere = ({ href, isStart }: PanelLink) => path === href || (!isStart && path.startsWith(`${href}/`));
   return links.map((link) => (
-    <Link key={link.href} href={localHref(lang, link.href)} className="nav-item" aria-current={isHere(link.href) ? "page" : undefined}>
+    <Link key={link.href} href={localHref(lang, link.href)} className="nav-item" aria-current={isHere(link) ? "page" : undefined}>
       <Icon name={link.icon} />
       {link.label}
     </Link>

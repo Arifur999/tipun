@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@/styles/tipun-panel.css";
-import { PanelNav } from "@/components/modules/Panel/PanelNav";
-import { KeepFresh } from "@/components/shared/KeepFresh";
+import { PanelFrame } from "@/components/modules/Panel/PanelFrame";
+import type { PanelLink } from "@/components/modules/Panel/PanelLinks";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
 
@@ -11,14 +10,23 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.pageTitle, robots: { index: false } };
 }
 
-export default function DashboardLayout({ children }: { children: ReactNode }) {
+/** The panel of a customer. The menu lists only what works today. */
+export default async function DashboardLayout({ children }: { children: ReactNode }) {
+  const { t } = await getCopy(panelCopy);
+  const links: PanelLink[] = [
+    { href: "/dashboard", label: t.start, icon: "grid", isStart: true },
+    { href: "/dashboard/campaigns", label: t.campaigns, icon: "send" },
+    { href: "/dashboard/contacts", label: t.contacts, icon: "people" },
+    { href: "/dashboard/api-keys", label: t.apiKeys, icon: "key" },
+    { href: "/dashboard/recharge", label: t.recharge, icon: "money" },
+    { href: "/dashboard/kyc", label: t.kyc, icon: "id" },
+    { href: "/dashboard/security", label: t.security, icon: "shield" },
+    { href: "/docs", label: t.docs, icon: "code" },
+    { href: "/pricing", label: t.pricing, icon: "tag" },
+  ];
   return (
-    <div className="panel">
-      <KeepFresh />
-      <PanelNav />
-      <main id="main" className="panel-main">
-        {children}
-      </main>
-    </div>
+    <PanelFrame area={t.area} links={links}>
+      {children}
+    </PanelFrame>
   );
 }
