@@ -1,11 +1,18 @@
 /** REVIEW waits until one of us has read it. */
 export type CampaignState = "DRAFT" | "REVIEW" | "NEXT" | "LIVE" | "PAUSED" | "FINISHED" | "CANCELLED";
 export type SmsStatus = "QUEUED" | "SENDING" | "SENT" | "REFUSED" | "STOPPED" | "CANCELLED";
-export type SmsReply = "CONFIRMED" | "CANCELLED";
+/** CALL_ME is someone who pressed 3 in a call. */
+export type SmsReply = "CONFIRMED" | "CANCELLED" | "CALL_ME";
+/** NOT_NEEDED had answered the SMS before it was their turn. */
+export type CallStatus = "QUEUED" | "CALLING" | "ANSWERED" | "MISSED" | "REFUSED" | "NOT_NEEDED" | "STOPPED" | "CANCELLED";
+
+/** After how many hours without an answer we call */
+export const CALL_AFTER = [1, 2, 4] as const;
+export type CallAfter = (typeof CALL_AFTER)[number];
 
 export const CAMPAIGN_TABS = ["all", "live", "next", "done", "draft"] as const;
 export type CampaignTab = (typeof CAMPAIGN_TABS)[number];
-export const RESULT_TABS = ["all", "confirmed", "cancelled", "none", "unsent"] as const;
+export const RESULT_TABS = ["all", "confirmed", "cancelled", "callme", "none", "unsent"] as const;
 export type ResultTab = (typeof RESULT_TABS)[number];
 
 /** What a draft costs if it starts now. Amounts are text with both paisa digits, such as "222.00". */
@@ -16,7 +23,9 @@ export interface CampaignPrice {
   stopped: number;
   minParts: number;
   maxParts: number;
+  /** The SMS and the calls together, and only the calls if everyone has to be called */
   total: string;
+  callTotal: string;
   balance: string;
 }
 
@@ -36,6 +45,10 @@ export interface CampaignDetail extends Campaign {
   listId: string | null;
   text: string;
   hasLink: boolean;
+  /** Who does not answer the SMS gets a call. The name is gone when the recording was deleted. */
+  call: { voiceId: string | null; name: string | null; after: CallAfter } | null;
+  /** When the next person gets a call, if they have not answered by then */
+  nextCallAt: string | null;
   /** Why we did not let it go out */
   refusedFor: string | null;
   settledAt: string | null;
@@ -43,7 +56,10 @@ export interface CampaignDetail extends Campaign {
   waitsFor: "MORNING" | "TOMORROW" | null;
   spentSoFar: string;
   counts: Record<SmsStatus, number>;
+  calls: Record<CallStatus, number>;
   replies: Record<SmsReply, number>;
+  noReply: number;
+  unsent: number;
 }
 
 export interface CampaignSms {
@@ -54,6 +70,7 @@ export interface CampaignSms {
   reply: SmsReply | null;
   sentAt: string | null;
   repliedAt: string | null;
+  call: { status: CallStatus; pressed: string | null } | null;
 }
 
 /** What someone sees who opens the link in an SMS */

@@ -12,5 +12,8 @@ export function measureSms(text: string) {
   return { size, small, parts: size === 0 ? 0 : size <= single ? 1 : Math.ceil(size / part) };
 }
 
+/** True when people can answer through a link in the text. */
+export const hasLink = (text: string) => /\{(link|লিংক)\}/.test(text);
+
 /** The text with a sample name and link in it, to see how long it gets. */
 export const fillSample = (text: string, name: string, link: string) => text.replace(/\{(name|নাম)\}/g, () => name).replace(/\{(link|লিংক)\}/g, () => link);

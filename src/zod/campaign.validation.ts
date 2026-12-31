@@ -1,4 +1,5 @@
 import { z } from "@/lib/zod";
+import { CALL_AFTER } from "@/types/campaign.types";
 
 export const MAX_TEXT = 600;
 
@@ -9,6 +10,8 @@ export const campaignSchema = z.object({
   text: z.string().trim().min(1).max(MAX_TEXT),
   /** Empty means now */
   startAt: z.iso.datetime().nullable(),
+  /** Without it nobody is called */
+  call: z.object({ voiceId: z.uuid(), after: z.literal(CALL_AFTER) }).nullable(),
 });
 export const startSchema = z.object({ id: z.uuid(), maxCost: z.string().max(20) });
 export const moveSchema = z.object({ id: z.uuid(), to: z.enum(["PAUSED", "ACTIVE"]) });
