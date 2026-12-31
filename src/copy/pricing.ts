@@ -27,7 +27,7 @@ export const pricingCopy = defineCopy({
       callMinute: "ভয়েস কল, প্রতি মিনিট",
       monthly: "মাসিক ফি",
       byAgreement: "কথা বলে ঠিক",
-      note: "বাংলা SMS ৭০ অক্ষর পর্যন্ত একটি SMS ধরা হয়, ইংরেজি ১৬০ অক্ষর পর্যন্ত। কলের প্রতি শুরু হওয়া মিনিট পুরো মিনিট ধরা হয়। VAT: [চূড়ান্ত হিসাব বসবে]।",
+      note: "বাংলা SMS ৭০ অক্ষর পর্যন্ত একটি SMS ধরা হয়, ইংরেজি ১৬০ অক্ষর পর্যন্ত। একটা কল সর্বোচ্চ ১ মিনিট চলে, ধরলে ১ মিনিটের দাম কাটে। VAT: [চূড়ান্ত হিসাব বসবে]।",
     },
     self: { title: "নিজের জন্য", items: ["প্যানেল থেকে SMS, কল আর ক্যাম্পেইন", "API key আর webhook", "দৈনিক খরচের সীমা"] },
     company: {
@@ -61,7 +61,7 @@ export const pricingCopy = defineCopy({
       callMinute: "Voice call, per minute",
       monthly: "Monthly fee",
       byAgreement: "By agreement",
-      note: "A Bangla SMS holds up to 70 characters, an English one up to 160. Each started minute of a call counts as a full minute. VAT: [final figure goes here].",
+      note: "A Bangla SMS holds up to 70 characters, an English one up to 160. A call lasts 1 minute at most, and one that is answered costs 1 minute. VAT: [final figure goes here].",
     },
     self: { title: "For yourself", items: ["SMS, calls and campaigns from the panel", "API keys and webhooks", "A daily spending limit"] },
     company: {
