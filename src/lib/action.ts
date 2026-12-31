@@ -4,6 +4,9 @@ import { logger } from "@/lib/logger";
 import type { z } from "@/lib/zod";
 import type { ActionResult } from "@/types/api.types";
 
+/** What is in a form with a file. Anyone can call an action with something else, and that is only an empty form then. */
+export const fieldsOf = (form: unknown) => (form instanceof FormData ? Object.fromEntries(form) : {});
+
 /** Checks what the browser sent, then calls the API with it. Any failure comes back as a reason the page can put into words. */
 export async function attempt<S extends z.ZodType, T>(schema: S, input: unknown, run: (data: z.output<S>) => Promise<T>): Promise<ActionResult<T>> {
   const parsed = schema.safeParse(input);
