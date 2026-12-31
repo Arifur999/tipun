@@ -10,7 +10,7 @@ function curl(path: string, body?: string, extraHeader?: string) {
   return [`curl ${HOST}/${path}`, ...headers.map((header) => `  -H "${header}"`), ...(body ? [`  -d '${body}'`] : [])].join(" \\\n");
 }
 
-const CALL = curl("calls", '{\n    "to": "017XXXXXXXX",\n    "voice": "order-confirm",\n    "keys": { "1": "confirm", "2": "cancel" }\n  }');
+const CALL = '{\n    "to": "017XXXXXXXX",\n    "voice": "order-confirm",\n    "keys": { "1": "confirm", "2": "cancel" }\n  }';
 
 /** The three short samples on the home page. */
 export const homeSamples = (lang: Lang) => ({
@@ -23,8 +23,8 @@ export const homeSamples = (lang: Lang) => ({
     reply: '{ "id": "otp_4c90...", "status": "sent", "expires_in": 300 }',
   },
   call: {
-    request: CALL,
-    reply: `{ "id": "call_7be1...", "status": "queued", "max_cost": "${RATES.callMinute.everyone.toFixed(2)}" }`,
+    request: curl("calls", CALL),
+    reply: `{ "id": "call_7be1...", "status": "queued", "cost": "${RATES.callMinute.everyone.toFixed(2)}" }`,
   },
 });
 
@@ -54,7 +54,21 @@ export const docsSamples = (lang: Lang) => ({
   verify: curl("otp/verify", '{ "id": "otp_test_31c7...", "code": "123456" }'),
   verifyReply: '{ "valid": true }\n\n{ "valid": false, "reason": "wrong_code", "tries_left": 4 }',
   balance: `${curl("balance")}\n\n{ "balance": "1250.00" }`,
-  call: CALL,
+  call: curl("calls", CALL, "Idempotency-Key: order-1042-call"),
+  callReply:
+    '{\n  "id": "call_test_7be1...",\n  "status": "queued",\n  "to": "017XXXXXXXX",\n  "key": null,\n  "action": null,\n  "seconds": null,\n  "cost": "0.00"\n}',
+  callGet: curl("calls/call_test_7be1..."),
+  callEnded: `{
+  "event": "call.ended",
+  "id": "call_7be1...",
+  "status": "answered",
+  "to": "017XXXXXXXX",
+  "key": "1",
+  "action": "confirm",
+  "seconds": 21,
+  "cost": "${RATES.callMinute.everyone.toFixed(2)}",
+  "at": "2027-01-15T09:32:00.000Z"
+}`,
   webhook: '{\n  "event": "sms.sent",\n  "id": "sms_8f21...",\n  "to": "017XXXXXXXX",\n  "at": "2027-01-15T09:30:00.000Z"\n}',
   checkSignature: CHECK_SIGNATURE,
   error: '{\n  "error": "validation_failed",\n  "message": "to must be a Bangladeshi mobile number, like 01712345678",\n  "request_id": "0b1c..."\n}',
