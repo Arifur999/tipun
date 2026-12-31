@@ -8,7 +8,7 @@ import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { ActionResult } from "@/types/api.types";
-import { PasswordField } from "./PasswordField";
+import { AskPassword } from "./AskPassword";
 
 type Fields = (isWrong: (field: string) => boolean) => ReactNode;
 
@@ -28,7 +28,6 @@ interface PasswordFormProps<T> {
 export function PasswordForm<T>({ lang, t, errors, submitLabel, before, after, action, onDone }: PasswordFormProps<T>) {
   const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
-  const isPasswordWrong = failure?.code === "WRONG_PASSWORD";
   return (
     <form
       ref={form}
@@ -43,15 +42,9 @@ export function PasswordForm<T>({ lang, t, errors, submitLabel, before, after, a
       }}
     >
       {before?.(isWrong)}
-      <PasswordField
-        label={t.password}
-        name="password"
-        autoComplete="current-password"
-        showLabel={t.showPassword}
-        problem={isPasswordWrong ? t.passwordWrong : isWrong("password") && t.passwordProblem}
-      />
+      <AskPassword t={t} failure={failure} />
       {after?.(isWrong)}
-      {failure && !failure.fields?.length && !isPasswordWrong && (
+      {failure && !failure.fields?.length && failure.code !== "WRONG_PASSWORD" && (
         <p role="alert" className="font-medium">
           {failureText(lang, errors, failure)}
         </p>
