@@ -75,6 +75,8 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
           problem={isWrong("identifier") && wrong.identifier}
         />
         <PasswordField
+          // Empty while the code is asked for, so nobody can go back and look at it
+          key={second ? "closed" : "open"}
           label={t.password}
           name="password"
           placeholder={t.passwordPlaceholder}
