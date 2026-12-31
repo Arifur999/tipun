@@ -8,18 +8,20 @@ import { failureText } from "@/lib/failureText";
 import { formatDateTime } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import type { CampaignSms } from "@/types/campaign.types";
+import { callText } from "./callText";
 
 interface ExcelButtonProps {
   lang: Lang;
   t: CampaignsCopy;
   errors: ErrorsCopy;
   id: string;
+  hasCalls: boolean;
   /** What the file is called */
   name: string;
 }
 
 /** Downloads what happened with everyone. The file is made in the browser. */
-export function ExcelButton({ lang, t, errors, id, name }: ExcelButtonProps) {
+export function ExcelButton({ lang, t, errors, id, hasCalls, name }: ExcelButtonProps) {
   const { pending, failure, submit } = useSubmit();
 
   const time = (value: string | null) => (value ? formatDateTime(lang, value) : "");
@@ -30,11 +32,14 @@ export function ExcelButton({ lang, t, errors, id, name }: ExcelButtonProps) {
     time(sms.sentAt),
     sms.reply ? t.replies[sms.reply] : "",
     time(sms.repliedAt),
+    ...(hasCalls ? [callText(t, sms.call)] : []),
   ];
+
+  const titles = [t.file.name, t.file.phone, t.file.sms, t.file.sentAt, t.file.reply, t.file.repliedAt, ...(hasCalls ? [t.file.call] : [])];
 
   const download = async (everyone: CampaignSms[]) => {
     const { writeExcel } = await import("@/lib/excelFile");
-    const file = writeExcel([[t.file.name, t.file.phone, t.file.sms, t.file.sentAt, t.file.reply, t.file.repliedAt], ...everyone.map(rowOf)]);
+    const file = writeExcel([titles, ...everyone.map(rowOf)]);
     const address = URL.createObjectURL(new Blob([new Uint8Array(file)]));
     Object.assign(document.createElement("a"), { href: address, download: `${name}.xlsx` }).click();
     // Some browsers read the file only a moment after the click
