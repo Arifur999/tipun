@@ -4,6 +4,7 @@ import { AccountCard } from "@/components/modules/Panel/AccountCard";
 import { ConfirmNotice } from "@/components/modules/Panel/ConfirmNotice";
 import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
 import { BalanceCard } from "@/components/modules/Wallet/BalanceCard";
+import { PriceNotice } from "@/components/modules/Wallet/PriceNotice";
 import { errorsCopy } from "@/copy/errors";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
@@ -21,6 +22,7 @@ export default async function DashboardPage() {
       {!me.emailVerified && <ConfirmNotice lang={lang} t={t} errors={errorsCopy[lang]} email={me.email} />}
       <KycNotice me={me} />
       <StoppedNotice me={me} />
+      {me.business && <PriceNotice />}
       {me.business && <LiveCard />}
       <div className="row items-stretch gap-5">
         {me.business && <BalanceCard />}

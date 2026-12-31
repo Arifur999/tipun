@@ -8,6 +8,8 @@ export interface Wallet {
   balance: string;
   /** What one SMS and one minute of calling cost */
   prices: { sms: string; callMinute: string };
+  /** A price for one SMS that starts later */
+  nextPrice: { sms: string; from: string } | null;
   minRecharge: number;
   maxRecharge: number;
   methods: PaymentMethod[];
