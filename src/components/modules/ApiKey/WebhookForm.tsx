@@ -9,6 +9,7 @@ import { Field } from "@/components/shared/Field";
 import type { ApiKeysCopy } from "@/copy/apiKeys";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
+import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { NewSecret, Webhook } from "@/types/apikey.types";
@@ -30,7 +31,7 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
   const t = copy.webhook;
   const router = useRouter();
   const [url, setUrl] = useState(webhook?.url ?? "");
-  const [secret, setSecret] = useState("");
+  const [secret, setSecret] = useUntilLeave("");
   const [said, setSaid] = useState("");
   const { pending, failure, submit, isWrong } = useSubmit();
 
