@@ -12,7 +12,9 @@ export function StoppedCard({ stoppedAt, ...words }: SecurityWords & { stoppedAt
   return (
     <section className="card row items-start gap-x-10 gap-y-5 border-2 border-ink md:p-7">
       <div className="stack min-w-0 flex-[3_1_340px] gap-2">
-        <h2 className="t2">{t.sending.title}</h2>
+        <h2 className="t2" data-focus tabIndex={-1}>
+          {t.sending.title}
+        </h2>
         <p>{t.sending.since.replace("{date}", formatDateTime(lang, stoppedAt))}</p>
         <p className="text-muted">{t.sending.left}</p>
       </div>

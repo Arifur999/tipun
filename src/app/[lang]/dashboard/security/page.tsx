@@ -6,6 +6,7 @@ import { LoginCard } from "@/components/modules/Security/LoginCard";
 import { StoppedCard } from "@/components/modules/Security/StoppedCard";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { readPage } from "@/components/shared/Pager";
+import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { errorsCopy } from "@/copy/errors";
 import { securityCopy } from "@/copy/security";
 import { getCopy } from "@/lib/copy";
@@ -31,16 +32,21 @@ export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/
   const words = { lang, t, errors: errorsCopy[lang] };
   return (
     <div className="stack gap-5">
-      <div className="row justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="t1">{t.title}</h1>
-          <p className="text-muted">{t.text}</p>
+      <FocusOnChange value={safety?.stoppedAt}>
+        <div className="row justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="t1">{t.title}</h1>
+            <p className="text-muted">{t.text}</p>
+          </div>
+          {safety && !safety.stoppedAt && (
+            <div data-focus tabIndex={-1}>
+              <ConfirmButton lang={lang} errors={words.errors} label={t.sending.stop} sure={t.sending.sure} no={t.no} action={stopSendingAction} />
+            </div>
+          )}
         </div>
-        {safety && !safety.stoppedAt && (
-          <ConfirmButton lang={lang} errors={words.errors} label={t.sending.stop} sure={t.sending.sure} no={t.no} action={stopSendingAction} />
-        )}
-      </div>
-      {safety?.stoppedAt && <StoppedCard {...words} stoppedAt={safety.stoppedAt} />}
+        {safety?.stoppedByUs && <StoppedByUs />}
+        {safety?.stoppedAt && <StoppedCard {...words} stoppedAt={safety.stoppedAt} />}
+      </FocusOnChange>
       <div className="row items-start gap-5">
         <LoginCard me={me} account={account} />
         {safety && <LimitCard {...words} safety={safety} />}
