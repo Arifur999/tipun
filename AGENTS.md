@@ -34,7 +34,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - **No visible text in components.** Text lives in `src/copy/*.ts` through `defineCopy({ bn, en })`. Server Components read it with `getCopy()`; Client Components get their part as a prop.
 - **Numbers and money go through `src/lib/format.ts`**, so Bangla pages show Bangla digits. Prices come only from `src/data/rates.ts`.
 - **White, black and greys only.** Use the tokens in `globals.css` (`bg-ink`, `text-muted`). Shared pieces (`btn`, `card`, `field`, `tbl`) are in `src/styles/tipun-base.css`.
-- `app/` holds only pages, layouts, `error.tsx`, `not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
+- `app/` holds only pages, layouts, `error.tsx`, `global-not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
 - **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
