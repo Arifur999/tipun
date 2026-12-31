@@ -23,7 +23,7 @@ export const errorsCopy = defineCopy({
     PRICE_TOO_LOW: "আমরা যে দামে কিনি বা সামনে কিনব, এটা তার চেয়ে কম।",
     OWN_PRICE_TOO_LOW: "একজন কাস্টমারের আলাদা দাম এই কেনা দামের চেয়ে কম। “কাস্টমার” পেজের “আলাদা দাম” ট্যাব থেকে আগে সেটা বদলান।",
     TEXT_NOT_ALLOWED: "এই লেখা পাঠানো যাবে না। ছোট করা লিংক, বা পুরস্কারের সাথে লিংক কিংবা PIN চাওয়া যায় না। আবার হলে অ্যাকাউন্ট ব্যান হতে পারে।",
-    TEXT_HARMFUL: "এই লেখায় হুমকি, ভয় দেখানো বা গালি আছে, তাই পাঠানো যাবে না। আবার এমন লেখা দিলে আপনার অ্যাকাউন্ট ব্যান হতে পারে।",
+    TEXT_HARMFUL: "এই লেখায় হুমকি, ব্ল্যাকমেইল বা গালি আছে, তাই পাঠানো যাবে না। আবার এমন লেখা দিলে আপনার অ্যাকাউন্ট ব্যান হতে পারে।",
     SENDING_HELD: "বারবার নিষেধ করা লেখা দেওয়ায় আপনার সব পাঠানো বন্ধ করা হয়েছে।",
     ACCOUNT_LOCKED: "৫ বার ভুল কোড দেওয়া হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।",
     TOO_MANY_TRIES: "অনেকবার চেষ্টা হয়েছে। {minutes} মিনিট পরে আবার চেষ্টা করুন।",
@@ -80,7 +80,7 @@ export const errorsCopy = defineCopy({
     OWN_PRICE_TOO_LOW: "A customer has a price of their own below this buying price. Change that one first, under “Customers”, “Own price”.",
     TEXT_NOT_ALLOWED:
       "This text cannot be sent. Shortened links are not allowed, and neither is a prize together with a link or a PIN. If it happens again, your account can be banned.",
-    TEXT_HARMFUL: "This text threatens or abuses someone, so it cannot be sent. If it happens again, your account can be banned.",
+    TEXT_HARMFUL: "This text threatens, blackmails or abuses someone, so it cannot be sent. If it happens again, your account can be banned.",
     SENDING_HELD: "All sending is turned off for your account, because there were several tries to send texts that are not allowed.",
     ACCOUNT_LOCKED: "The code was wrong 5 times. Try again in 15 minutes.",
     TOO_MANY_TRIES: "Too many tries. Try again in {minutes} min.",
