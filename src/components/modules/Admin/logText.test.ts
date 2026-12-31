@@ -21,6 +21,10 @@ describe("logText", () => {
     expect(logText("en", { action: "rules.changed", note: "off: -" })).toBe("Rules for holding campaigns changed: all rules on");
   });
 
+  it("writes prices in the digits of the page", () => {
+    expect(logText("bn", { action: "price.agreed", note: "SMS - > 0.35" })).toContain("৳০.৩৫");
+  });
+
   it("leaves what a person typed alone", () => {
     expect(logText("en", { action: "kyc.sent_back", note: "PAPERS: The TIN is missing" })).toBe("Papers sent back: Business papers: The TIN is missing");
     expect(logText("en", { action: "voice.refused", note: "order: Says BANK" })).toBe("Recording not accepted: order: Says BANK");

@@ -1,5 +1,6 @@
 import { adminCopy } from "@/copy/admin";
 import { securityCopy } from "@/copy/security";
+import { formatFineRate } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import type { LogEntry } from "@/types/admin.types";
 import { paperNames } from "./paperNames";
@@ -19,7 +20,7 @@ function noteText(lang: Lang, action: string, note: string) {
   if (action === "price.changed") return inWords(note, prices.services).replace(/\((?=\d)/g, `(${words.buy} `);
   if (action === "price.agreed") {
     const names: Record<string, string> = prices.services;
-    const priceOf = (price: string) => (price === "-" ? words.usual : `৳${price}`);
+    const priceOf = (price: string) => (price === "-" ? words.usual : formatFineRate(lang, Number(price)));
     return note.replace(/([A-Z_]+) (\S+) > ([^\s,]+)/g, (_, service: string, from: string, to: string) =>
       words.price
         .replace("{service}", names[service] ?? service)
