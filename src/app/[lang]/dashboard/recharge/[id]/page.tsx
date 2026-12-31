@@ -22,9 +22,10 @@ export default async function RechargeDetailPage({ params }: PageProps<"/[lang]/
   const [{ id }, me] = await Promise.all([params, requireMe()]);
   const { lang, t } = await getCopy(walletCopy);
   const recharge = await orNotFound(walletService.recharge(id));
-  const words = recharge.paidAmount
-    ? { title: t.differs.title, text: t.differs.text.replace("{amount}", formatMoney(lang, recharge.paidAmount)) }
-    : t.detail[recharge.status];
+  const words =
+    recharge.status === "PENDING" && recharge.paidAmount
+      ? { title: t.differs.title, text: t.differs.text.replace("{amount}", formatMoney(lang, recharge.paidAmount)) }
+      : t.detail[recharge.status];
   return (
     <div className="stack max-w-[720px] gap-5">
       <div role="status">

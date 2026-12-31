@@ -11,9 +11,9 @@ import { StatusChip } from "./StatusChip";
 export async function RechargeTable({ page }: { page: number }) {
   const { lang, t } = await getCopy(walletCopy);
   const recharges = await walletService.recharges(page);
-  const rows = recharges.items.map(({ id, createdAt, method, amount, status }) => {
+  const rows = recharges.items.map(({ id, createdAt, method, amount, paidAmount, status }) => {
     const date = formatDate(lang, createdAt);
-    const money = formatMoney(lang, amount);
+    const money = formatMoney(lang, status === "PAID" && paidAmount ? paidAmount : amount);
     return {
       id,
       cells: [

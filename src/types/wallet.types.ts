@@ -22,14 +22,14 @@ export interface Recharge {
   amount: string;
   method: PaymentMethod;
   status: RechargeStatus;
+  /** What really arrived, when that is not `amount`. While it is unpaid we still have to look at it, once it is paid this is what was added. */
+  paidAmount: string | null;
   createdAt: string;
   settledAt: string | null;
 }
 
 export interface RechargeDetail extends Recharge {
   bankAccount: string | null;
-  /** What arrived, when that is not the amount of this recharge */
-  paidAmount: string | null;
   /** True while no payment company is connected: our own page then has the buttons to pay or cancel */
   testPayment: boolean;
 }

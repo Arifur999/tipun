@@ -5,7 +5,9 @@ import type { RechargeDetail } from "@/types/wallet.types";
 import { StatusChip } from "./StatusChip";
 
 export function Receipt({ lang, t, recharge, customer }: { lang: Lang; t: WalletCopy; recharge: RechargeDetail; customer: string }) {
+  const added = recharge.status === "PAID" && recharge.paidAmount;
   const rows = [
+    ...(added ? [{ name: t.asked, value: formatMoney(lang, recharge.amount) }] : []),
     { name: t.code, value: <span className="font-mono">{recharge.code}</span> },
     { name: t.customer, value: customer },
     { name: t.date, value: formatDateTime(lang, recharge.settledAt ?? recharge.createdAt) },
@@ -15,7 +17,7 @@ export function Receipt({ lang, t, recharge, customer }: { lang: Lang; t: Wallet
   return (
     <section className="card md:p-7" aria-label={t.details}>
       <p className="text-muted">{t.amount}</p>
-      <strong className="num text-[44px] leading-tight">{formatMoney(lang, recharge.amount)}</strong>
+      <strong className="num text-[44px] leading-tight">{formatMoney(lang, added || recharge.amount)}</strong>
       <dl className="mt-3">
         {rows.map((row) => (
           <div key={row.name} className="row justify-between gap-x-6 border-t border-line py-3">
