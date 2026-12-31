@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { ActivityCard } from "@/components/modules/Security/ActivityCard";
+import { DevicesCard } from "@/components/modules/Security/DevicesCard";
+import { LimitCard } from "@/components/modules/Security/LimitCard";
+import { LoginCard } from "@/components/modules/Security/LoginCard";
+import { StoppedCard } from "@/components/modules/Security/StoppedCard";
+import { ConfirmButton } from "@/components/shared/ConfirmButton";
+import { readPage } from "@/components/shared/Pager";
+import { errorsCopy } from "@/copy/errors";
+import { securityCopy } from "@/copy/security";
+import { getCopy } from "@/lib/copy";
+import { requireMe } from "@/lib/session";
+import { accountService } from "@/services/account.services";
+import { safetyService } from "@/services/safety.services";
+import { stopSendingAction } from "./_action";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getCopy(securityCopy);
+  return { title: t.title };
+}
+
+export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/dashboard/security">) {
+  const me = await requireMe();
+  const [{ lang, t }, { page }, account, safety] = await Promise.all([
+    getCopy(securityCopy),
+    searchParams,
+    accountService.mine(),
+    // Someone who belongs to no customer has nothing to send or to spend
+    me.business ? safetyService.mine() : null,
+  ]);
+  const words = { lang, t, errors: errorsCopy[lang] };
+  return (
+    <div className="stack gap-5">
+      <div className="row justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="t1">{t.title}</h1>
+          <p className="text-muted">{t.text}</p>
+        </div>
+        {safety && !safety.stoppedAt && (
+          <ConfirmButton lang={lang} errors={words.errors} label={t.sending.stop} sure={t.sending.sure} no={t.no} action={stopSendingAction} />
+        )}
+      </div>
+      {safety?.stoppedAt && <StoppedCard {...words} stoppedAt={safety.stoppedAt} />}
+      <div className="row items-start gap-5">
+        <LoginCard me={me} account={account} />
+        {safety && <LimitCard {...words} safety={safety} />}
+      </div>
+      <DevicesCard devices={account.devices} />
+      {me.business && <ActivityCard page={readPage(page)} />}
+    </div>
+  );
+}
