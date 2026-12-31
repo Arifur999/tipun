@@ -233,7 +233,7 @@ export const adminCopy = defineCopy({
     },
     appOff: {
       title: "ফোন হারিয়ে লগইন করতে পারছেন না",
-      text: "আগে ফোনে কথা বলে নিশ্চিত হোন মানুষটা মালিক নিজেই। তারপর অ্যাপ বন্ধ করলে কোড আবার SMS-এ যাবে।",
+      text: "আগে ফোনে কথা বলে নিশ্চিত হোন মানুষটা মালিক নিজেই। তারপর অ্যাপ বন্ধ করলে হারানো ফোনসহ সব ডিভাইস থেকে লগ আউট হবে, আর কোড আবার SMS-এ যাবে।",
       open: "অ্যাপ বন্ধ করুন",
       submit: "অথেনটিকেটর অ্যাপ বন্ধ করুন",
       done: "অ্যাপ বন্ধ হয়েছে, মালিককে SMS গেছে।",
@@ -514,7 +514,7 @@ export const adminCopy = defineCopy({
     },
     appOff: {
       title: "They lost their phone and cannot log in",
-      text: "First make sure on the phone that you are talking to the owner. After that, turn the app off and codes go out by SMS again.",
+      text: "First make sure on the phone that you are talking to the owner. Turning the app off logs them out everywhere, the lost phone too, and codes go out by SMS again.",
       open: "Turn the app off",
       submit: "Turn the authenticator app off",
       done: "The app is off, and the owner got an SMS.",
