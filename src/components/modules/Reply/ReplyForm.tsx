@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import type { MouseEvent } from "react";
 import { replyAction } from "@/app/[lang]/r/[code]/_action";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { ReplyCopy } from "@/copy/reply";
 import { useSubmit } from "@/hooks/useSubmit";
+import { isSecondClick } from "@/lib/doubleClick";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { ReplyPage } from "@/types/campaign.types";
@@ -22,7 +24,8 @@ interface ReplyFormProps {
 export function ReplyForm({ lang, t, errors, code, page }: ReplyFormProps) {
   const router = useRouter();
   const { pending, failure, submit } = useSubmit();
-  const answer = (choice: ReplyInput["answer"]) => () =>
+  const answer = (choice: ReplyInput["answer"]) => (event: MouseEvent) =>
+    !isSecondClick(event) &&
     submit(
       () => replyAction({ code, answer: choice }),
       () => router.refresh(),
