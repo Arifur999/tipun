@@ -8,6 +8,7 @@ export function RateTable({ lang, t }: { lang: Lang; t: PricingCopy["table"] }) 
     { name: t.sms, everyone: formatRate(lang, RATES.sms.everyone), company: formatRate(lang, RATES.sms.company), volume: formatRate(lang, RATES.sms.volume) },
     { name: t.brandSms, everyone: formatRate(lang, RATES.brandSms.everyone), company: formatRate(lang, RATES.brandSms.company), volume: t.byAgreement },
     { name: t.callMinute, everyone: formatRate(lang, RATES.callMinute.everyone), company: formatRate(lang, RATES.callMinute.company), volume: t.byAgreement },
+    { name: t.area, everyone: t.byOrder, company: t.byOrder, volume: t.byOrder },
     {
       name: t.monthly,
       everyone: formatTaka(lang, RATES.monthly.everyone),
