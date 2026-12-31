@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { MouseEvent } from "react";
+import { useRef, type MouseEvent } from "react";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
 import { useUntilLeave } from "@/hooks/useUntilLeave";
@@ -31,6 +31,7 @@ export function ConfirmButton<T>({ lang, errors, label, sure, no, about, action,
   const router = useRouter();
   const [asking, setAsking] = useUntilLeave(false);
   const { pending, failure, submit } = useSubmit();
+  const button = useRef<HTMLButtonElement>(null);
 
   const press = (event: MouseEvent) => {
     // The second half of a double click is no answer
@@ -53,6 +54,7 @@ export function ConfirmButton<T>({ lang, errors, label, sure, no, about, action,
         </span>
       )}
       <button
+        ref={button}
         type="button"
         className={`btn ${asking ? "btn-black" : "btn-white"}`}
         aria-label={about && `${text}: ${about}`}
@@ -63,7 +65,17 @@ export function ConfirmButton<T>({ lang, errors, label, sure, no, about, action,
         {text}
       </button>
       {asking && (
-        <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => !pending && setAsking(false)}>
+        <button
+          type="button"
+          className="btn btn-white"
+          aria-disabled={pending}
+          onClick={() => {
+            if (pending) return;
+            setAsking(false);
+            // This button is gone now
+            button.current?.focus();
+          }}
+        >
           {no}
         </button>
       )}
