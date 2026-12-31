@@ -18,6 +18,7 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
   /** Where the code is, once the password was right */
   const [second, setSecond] = useState<"sms" | "app" | "backup" | null>(null);
   const [phone, setPhone] = useState("");
+  const [mayRemember, setMayRemember] = useState(true);
   const { pending, failure, submit, isWrong } = useSubmit();
   const openPanel = () => leaveTo(localHref(lang, "/dashboard"));
 
@@ -27,6 +28,7 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
       (data) => {
         if (data.step === "done") return openPanel();
         setPhone(data.phone ?? "");
+        setMayRemember(!data.everyTime);
         setSecond(data.step === "app" ? "app" : "sms");
       },
     );
@@ -100,10 +102,12 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
           verify={(code, form) => finishLoginAction({ code, rememberDevice: form.has("rememberDevice") })}
           onDone={openPanel}
         >
-          <label className="check">
-            <input type="checkbox" name="rememberDevice" />
-            {t.remember}
-          </label>
+          {mayRemember && (
+            <label className="check">
+              <input type="checkbox" name="rememberDevice" />
+              {t.remember}
+            </label>
+          )}
           <p className="hint">{t.lockNote}</p>
         </CodeStep>
       )}
