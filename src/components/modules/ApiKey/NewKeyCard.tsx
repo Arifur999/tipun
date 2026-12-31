@@ -3,9 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createKeyAction } from "@/app/[lang]/dashboard/api-keys/_action";
+import { AskPassword } from "@/components/shared/AskPassword";
 import { CopyBox } from "@/components/shared/CopyBox";
 import type { ApiKeysCopy } from "@/copy/apiKeys";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { failureText } from "@/lib/failureText";
@@ -23,15 +25,17 @@ export function NewKeyCard({ lang, t, errors }: { lang: Lang; t: ApiKeysCopy; er
   const [newKey, setNewKey] = useUntilLeave("");
   const title = useRef<HTMLHeadingElement>(null);
   const { pending, failure, submit, isWrong } = useSubmit();
+  const form = useFocusProblem(failure);
 
   useEffect(() => {
     if (newKey) title.current?.focus();
   }, [newKey]);
 
-  const create = (event: FormEvent) => {
+  const create = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const password = String(new FormData(event.currentTarget).get("password") ?? "");
     submit(
-      () => createKeyAction(kind === "LIVE" ? { kind, ...values } : { kind, name: values.name }),
+      () => createKeyAction(kind === "LIVE" ? { kind, ...values, password } : { kind, name: values.name }),
       ({ key }) => {
         setNewKey(key);
         setValues(EMPTY);
@@ -58,7 +62,7 @@ export function NewKeyCard({ lang, t, errors }: { lang: Lang; t: ApiKeysCopy; er
 
   return (
     <section className="card min-w-0 flex-[6_1_380px] md:p-7">
-      <form onSubmit={create} noValidate className="stack gap-4">
+      <form ref={form} method="post" onSubmit={create} noValidate className="stack gap-4">
         <h2 className="t2">{t.form.title}</h2>
         <div className="stack gap-2">
           <div className="seg self-start" role="group" aria-label={t.form.kind}>
@@ -71,7 +75,8 @@ export function NewKeyCard({ lang, t, errors }: { lang: Lang; t: ApiKeysCopy; er
           <p className="text-muted">{t.form.kindText[kind]}</p>
         </div>
         <KeyFields t={t.form} isLive={kind === "LIVE"} values={values} onChange={setValues} isWrong={isWrong} />
-        {failure && (
+        {kind === "LIVE" && <AskPassword t={t} failure={failure} />}
+        {failure && failure.code !== "WRONG_PASSWORD" && (
           <p role="alert" className="font-medium">
             {failureText(lang, errors, failure)}
           </p>

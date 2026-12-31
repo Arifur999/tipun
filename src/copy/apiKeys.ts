@@ -1,8 +1,10 @@
 import { defineCopy } from "@/lib/i18n";
+import { passwordWords } from "./password";
 
 /** API keys and the webhook, for customers with software of their own. */
 export const apiKeysCopy = defineCopy({
   bn: {
+    ...passwordWords.bn,
     title: "API key",
     text: "প্রতি ক্লায়েন্ট বা অ্যাপের জন্য আলাদা key রাখুন।",
     docs: "API ডকস দেখুন",
@@ -20,6 +22,7 @@ export const apiKeysCopy = defineCopy({
     turnOff: "বন্ধ করুন",
     turnOffSure: "হ্যাঁ, বন্ধ করুন",
     turnOn: "আবার চালু করুন",
+    turnOnText: "চালু করলেই এই key দিয়ে আবার আসল SMS আর কল যাবে, টাকাও কাটবে। তাই পাসওয়ার্ড লাগে।",
     no: "না",
     change: "বদলান",
     form: {
@@ -97,6 +100,7 @@ export const apiKeysCopy = defineCopy({
     },
   },
   en: {
+    ...passwordWords.en,
     title: "API keys",
     text: "Keep a separate key for every client or app.",
     docs: "See the API docs",
@@ -114,6 +118,7 @@ export const apiKeysCopy = defineCopy({
     turnOff: "Turn off",
     turnOffSure: "Yes, turn it off",
     turnOn: "Turn on",
+    turnOnText: "Once it is on, this key sends real SMS and calls again and costs money. That is why we ask for your password.",
     no: "No",
     change: "Change",
     form: {

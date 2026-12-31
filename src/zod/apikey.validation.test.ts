@@ -15,7 +15,7 @@ describe("readIps", () => {
 });
 
 describe("createKeySchema", () => {
-  const live = { kind: "LIVE" as const, name: "Shop", allowedIps: "103.0.113.10", dailyLimit: "৩০০" };
+  const live = { kind: "LIVE" as const, name: "Shop", allowedIps: "103.0.113.10", dailyLimit: "৩০০", password: "x" };
   const wrongFields = (form: unknown) => createKeySchema.safeParse(form).error?.issues.map((issue) => issue.path.join("."));
 
   it("reads what was typed", () => {
@@ -24,12 +24,15 @@ describe("createKeySchema", () => {
   });
 
   it("names every field that is not right", () => {
-    expect(wrongFields({ kind: "LIVE", name: " ", allowedIps: "", dailyLimit: "49" })).toEqual(["name", "allowedIps", "dailyLimit"]);
+    expect(wrongFields({ kind: "LIVE", name: " ", allowedIps: "", dailyLimit: "49", password: "" })).toEqual(["name", "allowedIps", "dailyLimit", "password"]);
     expect(wrongFields({ ...live, dailyLimit: "100001" })).toEqual(["dailyLimit"]);
   });
 });
 
 it("a webhook needs a whole address", () => {
-  expect(webhookSchema.safeParse({ url: " https://shop.example.com/hooks " }).data).toEqual({ url: "https://shop.example.com/hooks" });
-  expect(webhookSchema.safeParse({ url: "shop.example.com" }).success).toBe(false);
+  expect(webhookSchema.safeParse({ url: " https://shop.example.com/hooks ", password: "x" }).data).toEqual({
+    url: "https://shop.example.com/hooks",
+    password: "x",
+  });
+  expect(webhookSchema.safeParse({ url: "shop.example.com", password: "x" }).success).toBe(false);
 });

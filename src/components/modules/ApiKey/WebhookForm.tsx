@@ -3,11 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { changeSecretAction, removeWebhookAction, saveWebhookAction, testWebhookAction } from "@/app/[lang]/dashboard/api-keys/_action";
+import { AskPassword } from "@/components/shared/AskPassword";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { CopyBox } from "@/components/shared/CopyBox";
 import { Field } from "@/components/shared/Field";
+import { PasswordForm } from "@/components/shared/PasswordForm";
 import type { ApiKeysCopy } from "@/copy/apiKeys";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { failureText } from "@/lib/failureText";
@@ -33,18 +36,23 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
   const [url, setUrl] = useState(webhook?.url ?? "");
   const [secret, setSecret] = useUntilLeave("");
   const [said, setSaid] = useState("");
+  const [isChanging, setChanging] = useUntilLeave(false);
   const { pending, failure, submit, isWrong } = useSubmit();
+  const form = useFocusProblem(failure);
+  const isNew = url.trim() !== webhook?.url;
 
   const showSecret = (made: NewSecret) => {
     setSaid("");
     setSecret(made.secret ?? "");
+    setChanging(false);
   };
 
-  const save = (event: FormEvent) => {
+  const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const password = String(new FormData(event.currentTarget).get("password") ?? "");
     setSaid("");
     submit(
-      () => saveWebhookAction({ url }),
+      () => saveWebhookAction({ url, password }),
       (made) => {
         setUrl(url.trim());
         // A new address keeps the secret, so one that is still on the screen stays right
@@ -65,7 +73,7 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
 
   return (
     <div className="stack gap-4">
-      <form onSubmit={save} noValidate className="stack gap-3">
+      <form ref={form} method="post" onSubmit={save} noValidate className="stack gap-3">
         <Field
           label={t.url}
           name="webhookUrl"
@@ -77,10 +85,13 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
           onChange={(event) => setUrl(event.target.value)}
           problem={isWrong("url") && t.urlProblem}
         />
-        {url.trim() !== webhook?.url && (
-          <button type="submit" className="btn btn-black self-start" disabled={pending}>
-            {t.save}
-          </button>
+        {isNew && (
+          <>
+            <AskPassword t={copy} failure={failure} />
+            <button type="submit" className="btn btn-black self-start" aria-disabled={pending}>
+              {t.save}
+            </button>
+          </>
         )}
       </form>
       {secret && (
@@ -100,11 +111,13 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
             </p>
           )}
           <div className="row gap-3">
-            <button type="button" className="btn btn-black" disabled={pending || url.trim() !== webhook.url} onClick={test}>
+            <button type="button" className="btn btn-black" aria-disabled={pending} disabled={isNew} onClick={test}>
               {t.test}
             </button>
             {!webhook.oldSecretUntil && (
-              <ConfirmButton lang={lang} errors={errors} label={t.change} sure={t.changeSure} no={copy.no} action={changeSecretAction} onDone={showSecret} />
+              <button type="button" className="btn btn-white" aria-expanded={isChanging} onClick={() => setChanging(!isChanging)}>
+                {t.change}
+              </button>
             )}
             <ConfirmButton
               lang={lang}
@@ -120,9 +133,23 @@ export function WebhookForm({ lang, t: copy, errors, webhook }: WebhookFormProps
               }}
             />
           </div>
+          {isChanging && !webhook.oldSecretUntil && (
+            <div className="well">
+              <PasswordForm
+                {...{ lang, errors }}
+                t={copy}
+                submitLabel={t.changeSure}
+                action={(read) => changeSecretAction({ password: read("password") })}
+                onDone={(made) => {
+                  showSecret(made);
+                  router.refresh();
+                }}
+              />
+            </div>
+          )}
         </>
       )}
-      {failure && !isWrong("url") && (
+      {failure && !failure.fields?.length && failure.code !== "WRONG_PASSWORD" && (
         <p role="alert" className="font-medium">
           {failureText(lang, errors, failure)}
         </p>

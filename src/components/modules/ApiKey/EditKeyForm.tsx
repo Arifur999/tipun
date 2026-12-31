@@ -3,8 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { changeKeyAction } from "@/app/[lang]/dashboard/api-keys/_action";
+import { AskPassword } from "@/components/shared/AskPassword";
 import type { ApiKeysCopy } from "@/copy/apiKeys";
 import type { ErrorsCopy } from "@/copy/errors";
+import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
@@ -17,22 +19,27 @@ export function EditKeyForm({ lang, t, errors, apiKey }: { lang: Lang; t: ApiKey
   const router = useRouter();
   const [values, setValues] = useState({ name, allowedIps: allowedIps.join(", "), dailyLimit: String(Number(dailyLimit)) });
   const [saved, setSaved] = useState(false);
+  /** A new box for the password after every save */
+  const [saves, setSaves] = useState(0);
   const { pending, failure, submit, isWrong } = useSubmit();
+  const form = useFocusProblem(failure);
 
-  const save = (event: FormEvent) => {
+  const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const password = String(new FormData(event.currentTarget).get("password") ?? "");
     setSaved(false);
     submit(
-      () => changeKeyAction(kind === "LIVE" ? { kind, id, ...values } : { kind, id, name: values.name }),
+      () => changeKeyAction(kind === "LIVE" ? { kind, id, ...values, password } : { kind, id, name: values.name }),
       () => {
         setSaved(true);
+        setSaves(saves + 1);
         router.refresh();
       },
     );
   };
 
   return (
-    <form onSubmit={save} noValidate className="card stack max-w-[640px] gap-4 md:p-7">
+    <form ref={form} method="post" onSubmit={save} noValidate className="card stack max-w-[640px] gap-4 md:p-7">
       <div>
         <h2 className="t2">{kind === "LIVE" ? t.one.title : t.one.testTitle}</h2>
         <p className="text-muted">{t.one.same}</p>
@@ -47,7 +54,8 @@ export function EditKeyForm({ lang, t, errors, apiKey }: { lang: Lang; t: ApiKey
         }}
         isWrong={isWrong}
       />
-      {failure && (
+      {kind === "LIVE" && <AskPassword key={saves} t={t} failure={failure} />}
+      {failure && failure.code !== "WRONG_PASSWORD" && (
         <p role="alert" className="font-medium">
           {failureText(lang, errors, failure)}
         </p>

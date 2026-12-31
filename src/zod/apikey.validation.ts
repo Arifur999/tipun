@@ -1,5 +1,6 @@
 import { toEnglishDigits } from "@/lib/format";
 import { z } from "@/lib/zod";
+import { password } from "./auth.validation";
 import { readAmount } from "./wallet.validation";
 
 export const MAX_KEY_NAME = 60;
@@ -47,17 +48,18 @@ const name = z
 const guards = { allowedIps: typed(readIps), dailyLimit: typed(readLimit) };
 
 export const createKeySchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("LIVE"), name, ...guards }),
+  z.object({ kind: z.literal("LIVE"), name, ...guards, password }),
   z.object({ kind: z.literal("TEST"), name }),
 ]);
 /** A test key has only a name to change */
 export const changeKeySchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("LIVE"), id: z.uuid(), name, ...guards }),
+  z.object({ kind: z.literal("LIVE"), id: z.uuid(), name, ...guards, password }),
   z.object({ kind: z.literal("TEST"), id: z.uuid(), name }),
 ]);
-export const turnKeySchema = z.object({ id: z.uuid(), on: z.boolean() });
+/** The API asks for the password when a live key goes on */
+export const turnKeySchema = z.object({ id: z.uuid(), on: z.boolean(), password: password.optional() });
 /** The API also refuses an address inside a private network */
-export const webhookSchema = z.object({ url: z.string().trim().pipe(z.url().max(500)) });
+export const webhookSchema = z.object({ url: z.string().trim().pipe(z.url().max(500)), password });
 
 export type CreateKeyInput = z.input<typeof createKeySchema>;
 export type ChangeKeyInput = z.input<typeof changeKeySchema>;

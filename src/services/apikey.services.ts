@@ -13,7 +13,7 @@ export const apiKeyService = {
   change: async ({ id, ...form }: z.output<typeof changeKeySchema>) => {
     await httpClient.put(keyPath(id), form);
   },
-  turn: async ({ id, on }: z.output<typeof turnKeySchema>) => {
-    await httpClient.post(`${keyPath(id)}/turn`, { on });
+  turn: async ({ id, ...form }: z.output<typeof turnKeySchema>) => {
+    await httpClient.post(`${keyPath(id)}/turn`, form);
   },
 };

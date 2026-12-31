@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DataTable } from "@/components/shared/DataTable";
+import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { apiKeysCopy } from "@/copy/apiKeys";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
@@ -38,15 +39,18 @@ export async function KeyTable() {
                 {apiKey.enabled ? t.states.on : t.states.off}
               </span>,
               <span key="action" className="row justify-end gap-2 md:justify-start">
-                <Link
-                  href={localHref(lang, `/dashboard/api-keys/${apiKey.id}`)}
-                  className="btn btn-white"
-                  prefetch={false}
-                  aria-label={`${t.change}: ${apiKey.name}`}
-                >
-                  {t.change}
-                </Link>
-                <KeySwitch apiKey={apiKey} />
+                <FocusOnChange value={apiKey.enabled}>
+                  <Link
+                    data-focus
+                    href={localHref(lang, `/dashboard/api-keys/${apiKey.id}`)}
+                    className="btn btn-white"
+                    prefetch={false}
+                    aria-label={`${t.change}: ${apiKey.name}`}
+                  >
+                    {t.change}
+                  </Link>
+                  <KeySwitch apiKey={apiKey} />
+                </FocusOnChange>
               </span>,
             ],
           }))}
