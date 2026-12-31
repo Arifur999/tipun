@@ -7,8 +7,8 @@ export const kycCopy = defineCopy({
     text: "যত ধাপ শেষ, তত বেশি সুবিধা খুলবে।",
     steps: {
       CONTACT: { name: "১. মোবাইল আর ইমেইল", opens: "টেস্ট key, নম্বরের তালিকা আর ক্যাম্পেইনের খসড়া" },
-      IDENTITY: { name: "২. NID আর সেলফি", opens: "রিচার্জ, ক্যাম্পেইন, আসল API key আর দিনে ১,০০০ SMS" },
-      PAPERS: { name: "৩. ব্যবসার কাগজ", opens: "দিনে ১,০০০ SMS এর সীমা উঠে যায়" },
+      IDENTITY: { name: "২. NID আর সেলফি", opens: "রিচার্জ, ক্যাম্পেইন, আসল API key, আর দিনে ১,০০০ SMS ও ১,০০০ কল" },
+      PAPERS: { name: "৩. ব্যবসার কাগজ", opens: "দিনে ১,০০০ SMS ও কলের সীমা উঠে যায়" },
     },
     states: { now: "আপনি এখানে", later: "বাকি", WAITING: "যাচাই চলছে", APPROVED: "শেষ হয়েছে", SENT_BACK: "আবার দিতে হবে" },
     identity: {
@@ -69,8 +69,8 @@ export const kycCopy = defineCopy({
     text: "Each finished step opens more for you.",
     steps: {
       CONTACT: { name: "1. Mobile and email", opens: "Test keys, number lists and campaign drafts" },
-      IDENTITY: { name: "2. NID and selfie", opens: "Recharge, campaigns, live API keys and 1,000 SMS a day" },
-      PAPERS: { name: "3. Business papers", opens: "No more limit of 1,000 SMS a day" },
+      IDENTITY: { name: "2. NID and selfie", opens: "Recharge, campaigns, live API keys, 1,000 SMS and 1,000 calls a day" },
+      PAPERS: { name: "3. Business papers", opens: "No more limit of 1,000 SMS and calls a day" },
     },
     states: { now: "You are here", later: "Not yet", WAITING: "Being checked", APPROVED: "Done", SENT_BACK: "Send again" },
     identity: {
