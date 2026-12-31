@@ -268,6 +268,7 @@ export const adminCopy = defineCopy({
       onlyOne: "শুধু একজন কাস্টমারের লগ দেখছেন।",
       everyone: "সবার লগ",
       other: "অন্য কিছু",
+      notes: { off: "বন্ধ করা: {names}", allOn: "সব নিয়ম চালু", price: "{from} থেকে {to}", usual: "সবার দাম", buy: "কেনা" },
       actions: {
         "price.changed": "নতুন দাম",
         "platform.stopped": "সবার পাঠানো বন্ধ",
@@ -547,6 +548,7 @@ export const adminCopy = defineCopy({
       onlyOne: "You see the log of one customer.",
       everyone: "Everyone's log",
       other: "Something else",
+      notes: { off: "turned off: {names}", allOn: "all rules on", price: "from {from} to {to}", usual: "the usual price", buy: "bought at" },
       actions: {
         "price.changed": "New prices",
         "platform.stopped": "Everyone's sending stopped",

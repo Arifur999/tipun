@@ -4,12 +4,24 @@ import type { Lang } from "@/lib/i18n";
 import type { LogEntry } from "@/types/admin.types";
 import { paperNames } from "./paperNames";
 
-/** The API writes a note with short names of its own. This puts those into words and leaves what a person typed as it is. */
+/** Puts the short names in a note, such as CALL_MINUTE, into words. */
+const inWords = (note: string, names: Record<string, string>) => note.replace(/[A-Z_]{3,}/g, (code) => names[code] ?? code);
+
+/** The API writes notes in a short form of its own. This puts them into words and leaves what a person typed as it is. */
 function noteText(lang: Lang, action: string, note: string) {
-  const { kyc, rules, prices } = adminCopy[lang];
-  if (action.startsWith("kyc.")) return note.replace(/^[A-Z_]+/, (code) => ({ ...kyc.steps, ...paperNames(lang) })[code] ?? code);
-  if (action === "rules.changed") return note.replace(/[A-Z_]{3,}/g, (code) => (rules.names as Record<string, string>)[code] ?? code);
-  if (action === "price.changed") return note.replace(/[A-Z_]{3,}/g, (code) => (prices.services as Record<string, string>)[code] ?? code);
+  const { kyc, rules, prices, log } = adminCopy[lang];
+  const words = log.notes;
+  if (action.startsWith("kyc.")) {
+    const names: Record<string, string> = { ...kyc.steps, ...paperNames(lang) };
+    return note.replace(/^[A-Z_]+/, (code) => names[code] ?? code);
+  }
+  if (action === "rules.changed") return note === "off: -" ? words.allOn : words.off.replace("{names}", inWords(note.replace("off: ", ""), rules.names));
+  if (action === "price.changed") return inWords(note, prices.services).replace(/\((?=\d)/g, `(${words.buy} `);
+  if (action === "price.agreed") {
+    const [from = "", to = ""] = note.replace("SMS ", "").split(" > ");
+    const priceOf = (price: string) => (price === "-" ? words.usual : `৳${price}`);
+    return words.price.replace("{from}", priceOf(from)).replace("{to}", priceOf(to));
+  }
   return note;
 }
 

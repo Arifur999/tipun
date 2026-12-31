@@ -5,11 +5,16 @@ describe("logText", () => {
   it("puts the short names of the API into words", () => {
     expect(logText("en", { action: "kyc.opened", note: "TRADE_LICENSE" })).toBe("Paper opened: Trade license");
     expect(logText("en", { action: "rules.changed", note: "off: LINK, MANY" })).toBe(
-      "Rules for holding campaigns changed: off: An unknown or shortened link, Suddenly many more people",
+      "Rules for holding campaigns changed: turned off: An unknown or shortened link, Suddenly many more people",
     );
     expect(logText("en", { action: "price.changed", note: "SMS 0.40 (0.2875), CALL_MINUTE 0.60 (0.46)" })).toBe(
-      "New prices: One SMS 0.40 (0.2875), Calls, per minute 0.60 (0.46)",
+      "New prices: One SMS 0.40 (bought at 0.2875), Calls, per minute 0.60 (bought at 0.46)",
     );
+  });
+
+  it("says what an own price was and is", () => {
+    expect(logText("en", { action: "price.agreed", note: "SMS - > 0.35" })).toBe("Own price for SMS agreed: from the usual price to ৳0.35");
+    expect(logText("en", { action: "rules.changed", note: "off: -" })).toBe("Rules for holding campaigns changed: all rules on");
   });
 
   it("leaves what a person typed alone", () => {
