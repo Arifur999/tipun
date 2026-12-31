@@ -43,7 +43,9 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - Uploaded files are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
-- Anything that cannot be undone goes through `ConfirmButton`.
+- Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.
+- A new API key or webhook secret lives only in the state of the component that shows it. Never in a URL, a cookie, storage or a log.
+- `/docs` says exactly what the API does. When `/v1` changes, change `src/copy/docs.ts` and `src/data/codeSamples.ts` with it.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
 - A flex item that holds a table or a code sample needs `min-w-0`, or the whole page scrolls sideways on a phone.
