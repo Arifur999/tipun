@@ -3,7 +3,8 @@ import { acceptSchema, balanceSchema, decideSchema, ownPriceSchema, paperSchema,
 
 const id = "0190a5a0-0000-7000-8000-000000000000";
 const password = "rickshaw-mango-7-river";
-const wrong = (result: { error?: { issues: { path: PropertyKey[] }[] } }) => result.error?.issues.map(({ path }) => path.join("."));
+/** The fields that get a message, each one once */
+const wrong = (result: { error?: { issues: { path: PropertyKey[] }[] } }) => [...new Set(result.error?.issues.map(({ path }) => path.join(".")))];
 
 describe("admin forms", () => {
   it("reads amounts the way people type them", () => {
