@@ -1,3 +1,4 @@
+import { LiveCard } from "@/components/modules/Campaign/LiveCard";
 import { AccountCard } from "@/components/modules/Panel/AccountCard";
 import { ConfirmNotice } from "@/components/modules/Panel/ConfirmNotice";
 import { BalanceCard } from "@/components/modules/Wallet/BalanceCard";
@@ -16,6 +17,7 @@ export default async function DashboardPage() {
         <p className="text-muted">{t.welcomeText}</p>
       </div>
       {!me.emailVerified && <ConfirmNotice lang={lang} t={t} errors={errorsCopy[lang]} email={me.email} />}
+      {me.business && <LiveCard />}
       <div className="row items-stretch gap-5">
         {me.business && <BalanceCard />}
         <AccountCard me={me} />
