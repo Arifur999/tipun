@@ -1,10 +1,11 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import { isErrorCode, type ErrorCode } from "@/copy/errors";
 import { cookiesForApi, lastAddress, readSetCookie } from "@/lib/apiCookies";
 import { getEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
-import type { ApiResponse } from "@/types/api.types";
+import type { ApiResponse, Page } from "@/types/api.types";
 
 /** An API call that did not work, with the reason the page puts into words. */
 export class ApiError extends Error {
@@ -29,8 +30,8 @@ async function visitorHeaders() {
 
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
-/** Calls the Tipun API from our server and gives back the `data` part of the answer. */
-export async function http<T>(method: Method, path: string, body?: unknown): Promise<T> {
+/** Calls the Tipun API from our server. Anything but a success is thrown as an ApiError. */
+async function http<T>(method: Method, path: string, body?: unknown): Promise<ApiResponse<T>> {
   const visitor = await visitorHeaders();
   const { apiUrl, webAppKey } = getEnv();
   if (!apiUrl || !webAppKey) {
@@ -48,6 +49,8 @@ export async function http<T>(method: Method, path: string, body?: unknown): Pro
       signal: AbortSignal.timeout(15_000),
     });
   } catch (error) {
+    // While it prepares a page, Next.js stops a request with an error of its own. That one is not an outage.
+    unstable_rethrow(error);
     logger.error(`${method} ${path} got no answer`, error);
     throw new ApiError("UNAVAILABLE");
   }
@@ -67,10 +70,14 @@ export async function http<T>(method: Method, path: string, body?: unknown): Pro
     const jar = await cookies();
     for (const line of newCookies) jar.set(readSetCookie(line));
   }
-  return json.data as T;
+  return json;
 }
 
 export const httpClient = {
-  get: <T>(path: string) => http<T>("GET", path),
-  post: <T>(path: string, body?: unknown) => http<T>("POST", path, body ?? {}),
+  get: async <T>(path: string) => (await http<T>("GET", path)).data as T,
+  getPage: async <T>(path: string, page: number): Promise<Page<T>> => {
+    const { data, meta } = await http<T[]>("GET", `${path}?page=${page}`);
+    return { items: data ?? [], page: meta?.page ?? 1, totalPage: meta?.totalPage ?? 1 };
+  },
+  post: async <T>(path: string, body?: unknown) => (await http<T>("POST", path, body ?? {})).data as T,
 };

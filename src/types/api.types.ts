@@ -5,9 +5,18 @@ export interface ApiResponse<T> {
   success: boolean;
   message: string;
   data?: T;
+  /** Only on lists */
+  meta?: { page: number; totalPage: number };
   code?: string;
   errorSource?: { path: string; message: string }[];
   requestId?: string;
+}
+
+/** One page of a list. */
+export interface Page<T> {
+  items: T[];
+  page: number;
+  totalPage: number;
 }
 
 /** What went wrong, for the page to put into words. */
