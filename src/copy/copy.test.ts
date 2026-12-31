@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { authCopy } from "./auth";
+import { campaignsCopy } from "./campaigns";
 import { contactsCopy } from "./contacts";
 import { docsCopy } from "./docs";
 import { errorsCopy } from "./errors";
 import { homeCopy } from "./home";
 import { panelCopy } from "./panel";
 import { pricingCopy } from "./pricing";
+import { replyCopy } from "./reply";
 import { siteCopy } from "./site";
 import { walletCopy } from "./wallet";
 
@@ -14,7 +16,7 @@ const paths = (value: unknown, at = ""): string[] =>
   typeof value === "object" && value !== null ? Object.entries(value).flatMap(([key, child]) => paths(child, `${at}.${key}`)) : [at];
 
 describe("copy", () => {
-  it.each(Object.entries({ siteCopy, homeCopy, pricingCopy, docsCopy, authCopy, errorsCopy, panelCopy, walletCopy, contactsCopy }))(
+  it.each(Object.entries({ siteCopy, homeCopy, pricingCopy, docsCopy, authCopy, errorsCopy, panelCopy, walletCopy, contactsCopy, campaignsCopy, replyCopy }))(
     "%s says the same things in both languages",
     (_name, copy) => {
       expect(paths(copy.en).filter((path) => !path.endsWith(".good"))).toEqual(paths(copy.bn).filter((path) => !path.endsWith(".good")));
