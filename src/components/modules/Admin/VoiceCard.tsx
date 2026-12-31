@@ -40,7 +40,7 @@ export function VoiceCard({ voice, isApproved, ...words }: VoiceCardProps) {
         about={name}
         words={isApproved ? t.voices.takeBack : t.voices.answer}
         yes={isApproved ? undefined : { label: t.voices.answer.yes, sure: t.voices.answer.yesSure, action: approveVoiceAction.bind(null, { id }) }}
-        onNo={(reason) => refuseVoiceAction({ id, reason })}
+        onNo={(reason, harmful) => refuseVoiceAction({ id, reason, harmful })}
       />
     </section>
   );

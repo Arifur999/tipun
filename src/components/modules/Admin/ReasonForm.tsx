@@ -13,12 +13,14 @@ interface ReasonFormProps extends AdminWords {
   /** Who gets to read it */
   hint: string;
   submitLabel: string;
-  action: (reason: string) => Promise<ActionResult<unknown>>;
+  /** A box to tick below the reason */
+  mark?: { label: string; hint: string };
+  action: (reason: string, isMarked: boolean) => Promise<ActionResult<unknown>>;
   onDone: () => void;
 }
 
 /** Saying no always needs a reason in words. */
-export function ReasonForm({ lang, t, errors, label, hint, submitLabel, action, onDone }: ReasonFormProps) {
+export function ReasonForm({ lang, t, errors, label, hint, submitLabel, mark, action, onDone }: ReasonFormProps) {
   const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
   return (
@@ -29,11 +31,20 @@ export function ReasonForm({ lang, t, errors, label, hint, submitLabel, action, 
       className="stack gap-4"
       onSubmit={(event) => {
         event.preventDefault();
-        const reason = String(new FormData(event.currentTarget).get("reason") ?? "");
-        submit(() => action(reason), onDone);
+        const filled = new FormData(event.currentTarget);
+        submit(() => action(String(filled.get("reason") ?? ""), filled.has("mark")), onDone);
       }}
     >
       <Field label={label} name="reason" autoComplete="off" maxLength={MAX_REASON} hint={hint} problem={isWrong("reason") && t.reasonProblem} />
+      {mark && (
+        <label className="check">
+          <input type="checkbox" name="mark" />
+          <span>
+            {mark.label}
+            <span className="hint block">{mark.hint}</span>
+          </span>
+        </label>
+      )}
       {failure && !isWrong("reason") && (
         <p role="alert" className="font-medium">
           {failureText(lang, errors, failure)}

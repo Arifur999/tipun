@@ -15,7 +15,8 @@ interface YesOrReasonProps extends AdminWords {
   words: { no: string; reason: string; reasonHint: string };
   /** Left out when we said yes before and can only take it back */
   yes?: { label: string; sure: string; action: () => Promise<ActionResult<unknown>> };
-  onNo: (reason: string) => Promise<ActionResult<unknown>>;
+  /** Harmful is what the box below the reason says */
+  onNo: (reason: string, harmful: boolean) => Promise<ActionResult<unknown>>;
   /** Good to know before saying yes */
   children?: ReactNode;
 }
@@ -45,6 +46,7 @@ export function YesOrReason({ lang, t, errors, about, words, yes, onNo, children
             label={words.reason}
             hint={words.reasonHint}
             submitLabel={words.no}
+            mark={t.watch.harmful}
             action={onNo}
             onDone={() => router.refresh()}
           />
