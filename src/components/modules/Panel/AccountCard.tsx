@@ -12,7 +12,7 @@ export async function AccountCard({ me }: { me: Me }) {
     { name: t.login, value: t.loginValue },
   ];
   return (
-    <section className="card min-w-0 flex-[7_1_380px] md:p-7">
+    <section className="card min-w-0 md:p-7">
       <h2 className="t2">{t.account}</h2>
       <div className="mt-3">
         <Facts rows={rows} />

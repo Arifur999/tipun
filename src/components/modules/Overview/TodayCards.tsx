@@ -16,9 +16,9 @@ export async function TodayCards({ days, today }: Pick<Overview, "days" | "today
     { name: t.cards.callMe, value: today.callMe, hint: today.callMe > 0 && t.cards.callMeHint },
   ];
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-4">
+    <dl className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
       {cards.map((card) => (
-        <div key={card.name} className="card stack min-w-0 gap-0.5">
+        <div key={card.name} className="card stack min-w-0 gap-0.5 break-words">
           <dt className="text-muted">{card.name}</dt>
           <dd className="num text-[40px] leading-tight font-semibold">{count(card.value)}</dd>
           {card.hint && <dd className="text-[15px] text-muted">{card.hint}</dd>}
