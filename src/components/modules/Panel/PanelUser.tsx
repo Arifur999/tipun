@@ -16,7 +16,7 @@ export async function PanelUser() {
         {first?.segment}
       </span>
       <span className="min-w-0 flex-1 leading-snug">
-        <strong className="block truncate text-[15px]">{me.name}</strong>
+        <strong className="panel-name">{me.name}</strong>
         <LogoutButton lang={lang} label={t.logout} errors={errorsCopy[lang]} />
       </span>
     </>

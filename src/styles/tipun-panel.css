@@ -75,6 +75,13 @@
     color: var(--color-text);
     font-weight: 600;
   }
+  .panel-name {
+    display: block;
+    overflow: hidden;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .panel-logout {
     min-height: 28px;
     color: var(--color-on-ink);
@@ -105,25 +112,54 @@
       gap: 6px;
       padding: 8px 6px;
     }
+    /* one line that scrolls sideways, with the current page first */
     .panel-links {
       flex-direction: row;
-      flex-wrap: wrap;
       order: 1;
       width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
     .panel-links .nav-item {
-      padding-inline: 12px;
+      flex: none;
+      gap: 8px;
+      padding-inline: 14px;
+      white-space: nowrap;
+    }
+    .panel-links .nav-item[aria-current="page"] {
+      order: -1;
     }
     .panel-lang {
-      margin-left: 0;
+      align-self: center;
+      margin-left: auto;
     }
+    /* only "log out" fits next to the language */
     .panel-user {
-      order: 2;
-      width: 100%;
-      padding-top: 10px;
+      min-height: 44px;
+      padding: 0 6px;
+      border: 0;
+    }
+    .panel-face,
+    .panel-name {
+      display: none;
     }
     .panel-logout {
       min-height: 44px;
+    }
+  }
+
+  /* a printed receipt is only the receipt */
+  @media print {
+    .panel {
+      padding: 0;
+      background: none;
+    }
+    .panel-nav {
+      display: none;
+    }
+    .panel-main {
+      padding: 0;
+      background: none;
     }
   }
 }
