@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import type { ChangeEvent } from "react";
+import { useEarlyText } from "@/hooks/useEarlyText";
 import type { CampaignsCopy } from "@/copy/campaigns";
 import { formatNumber } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
@@ -16,7 +17,8 @@ interface SmsWriterProps {
 
 /** The text of the SMS, with how many it takes and buttons for the places that differ per person. */
 export function SmsWriter({ lang, t, text, size, onText, problem }: SmsWriterProps) {
-  const area = useRef<HTMLTextAreaElement>(null);
+  const write = (event: ChangeEvent<HTMLTextAreaElement>) => onText(event.target.value);
+  const area = useEarlyText<HTMLTextAreaElement>({ value: text, onChange: write });
   const count = (value: number) => formatNumber(lang, value);
 
   const insert = (word: string) => {
@@ -48,7 +50,7 @@ export function SmsWriter({ lang, t, text, size, onText, problem }: SmsWriterPro
           maxLength={MAX_TEXT}
           placeholder={t.example}
           value={text}
-          onChange={(event) => onText(event.target.value)}
+          onChange={write}
           aria-invalid={problem ? true : undefined}
           aria-describedby="sms-size"
         />
