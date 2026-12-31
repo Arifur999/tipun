@@ -80,22 +80,6 @@
     background: var(--color-soft);
     font-weight: 500;
   }
-  .auth-check {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-  }
-  .auth-check input {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--color-text);
-  }
-  .auth-check input[aria-invalid="true"] {
-    outline: 2px solid var(--color-text);
-    outline-offset: 3px;
-  }
   .auth-link {
     display: inline-block;
     padding: 9px 0;
@@ -109,6 +93,12 @@
     font-size: 28px;
     letter-spacing: 0.4em;
     text-align: center;
+  }
+
+  /* longer than six digits, so it needs the room */
+  .auth-backup {
+    font-size: 22px;
+    letter-spacing: 0.1em;
   }
 
   @media (max-width: 860px) {

@@ -5,11 +5,11 @@ import { useState } from "react";
 import { resetPasswordAction } from "@/app/[lang]/(auth)/_action";
 import type { AuthCopy } from "@/copy/auth";
 import type { ErrorsCopy } from "@/copy/errors";
+import { PasswordField } from "@/components/shared/PasswordField";
 import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
 import { linkToken } from "@/lib/linkToken";
 import { AuthForm } from "./AuthForm";
-import { PasswordField } from "./PasswordField";
 
 /** The page behind the link in the mail. */
 export function ResetPassword({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {

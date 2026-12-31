@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps, type ReactNode } from "react";
-import { Field } from "@/components/shared/Field";
+import { Field } from "./Field";
 
 interface PasswordFieldProps extends ComponentProps<typeof Field> {
   showLabel: string;
@@ -15,7 +15,7 @@ export function PasswordField({ showLabel, children, ...field }: PasswordFieldPr
     <div className="stack gap-1">
       <Field {...field} type={show ? "text" : "password"} autoCapitalize="none" spellCheck={false} />
       <div className="row justify-between gap-x-3">
-        <label className="auth-check">
+        <label className="check">
           <input type="checkbox" checked={show} onChange={() => setShow(!show)} />
           {showLabel}
         </label>

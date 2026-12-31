@@ -308,6 +308,27 @@
     font-size: 14px;
     font-weight: 400;
   }
+  .on-dark .hint {
+    color: var(--color-on-ink);
+  }
+
+  /* a box to tick with its words */
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-text);
+  }
+  .check input[aria-invalid="true"] {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
 
   /* tables scroll inside their card, never the page */
   .tbl {

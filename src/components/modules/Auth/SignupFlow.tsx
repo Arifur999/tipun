@@ -12,7 +12,7 @@ import type { BusinessKind } from "@/types/auth.types";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
 import { Field } from "@/components/shared/Field";
-import { PasswordField } from "./PasswordField";
+import { PasswordField } from "@/components/shared/PasswordField";
 
 export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
   const { signup: t, wrong } = copy;
@@ -88,7 +88,7 @@ export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy;
           problem={isWrong("password") && wrong.newPassword}
         />
         <div>
-          <label className="auth-check">
+          <label className="check">
             <input type="checkbox" name="acceptedTerms" aria-invalid={isWrong("acceptedTerms") || undefined} aria-describedby={`${kindLabel}-terms`} />
             {t.promise}
           </label>
@@ -105,6 +105,7 @@ export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy;
           problem={wrong.code}
           errors={errors}
           title={t.codeTitle}
+          help={copy.code.help}
           submitLabel={t.codeSubmit}
           backLabel={t.codeBack}
           onBack={() => setSignupId(null)}
