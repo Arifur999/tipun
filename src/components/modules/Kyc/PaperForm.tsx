@@ -38,6 +38,7 @@ interface PaperFormProps extends StepFormProps {
 export function PaperForm({ lang, t, errors, step, title, note, files, reason, failure, pending, onSubmit, children }: PaperFormProps) {
   const [have, setHave] = useState(files);
   const [tried, setTried] = useState(false);
+  const [isWaiting, setWaiting] = useState(false);
   const { needed, extra } = STEP_FILES[step];
   const form = useFocusProblem(failure);
   const left = needed.filter((kind) => !have.includes(kind));
@@ -46,6 +47,7 @@ export function PaperForm({ lang, t, errors, step, title, note, files, reason, f
     event.preventDefault();
     // A photo that is still on its way would be left out, and we would check the one from before
     const onItsWay = event.currentTarget.querySelector<HTMLElement>('[type="file"][aria-disabled="true"]');
+    setWaiting(Boolean(onItsWay));
     if (onItsWay) return onItsWay.focus();
     setTried(true);
     if (left.length === 0) onSubmit();
@@ -75,14 +77,19 @@ export function PaperForm({ lang, t, errors, step, title, note, files, reason, f
             kind={kind}
             needed={needed.includes(kind)}
             added={have.includes(kind)}
-            onAdded={() => setHave((before) => (before.includes(kind) ? before : [...before, kind]))}
+            onAdded={() => {
+              setWaiting(false);
+              setHave((before) => (before.includes(kind) ? before : [...before, kind]));
+            }}
           />
         ))}
       </ul>
-      <p role="status" className={tried && left.length > 0 ? "font-semibold" : "text-muted"}>
-        {tried && left.length > 0
-          ? t.left.replace("{names}", left.map((kind) => t.files[kind].name).join(", "))
-          : t.count.replace("{all}", formatNumber(lang, needed.length)).replace("{done}", formatNumber(lang, needed.length - left.length))}
+      <p role="status" className={isWaiting || (tried && left.length > 0) ? "font-semibold" : "text-muted"}>
+        {isWaiting
+          ? t.onItsWay
+          : tried && left.length > 0
+            ? t.left.replace("{names}", left.map((kind) => t.files[kind].name).join(", "))
+            : t.count.replace("{all}", formatNumber(lang, needed.length)).replace("{done}", formatNumber(lang, needed.length - left.length))}
       </p>
       {failure && !failure.fields?.length && (
         <p role="alert" className="font-medium">
