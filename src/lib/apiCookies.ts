@@ -1,0 +1,32 @@
+const PREFIX = /^(?:__Secure-)?tipun\./;
+
+const SESSION = /^(?:__Secure-)?tipun\.session_token$/;
+
+export const isSessionCookie = (name: string) => SESSION.test(name);
+
+/** Only the cookies the API gave us. Whatever else the browser sends stays here. */
+export const cookiesForApi = (header: string | null) =>
+  (header ?? "")
+    .split(";")
+    .map((pair) => pair.trim())
+    .filter((pair) => PREFIX.test(pair))
+    .join("; ");
+
+/** Reads one Set-Cookie line of the API. Scripts can never read the cookie, whatever the line says. */
+export function readSetCookie(line: string) {
+  const [pair = "", ...attributes] = line.split(";").map((part) => part.trim());
+  const cut = pair.indexOf("=");
+  const maxAge = attributes.map((attribute) => /^max-age=(-?\d+)$/i.exec(attribute)?.[1]).find(Boolean);
+  return {
+    name: pair.slice(0, cut),
+    value: decodeURIComponent(pair.slice(cut + 1)),
+    maxAge: maxAge === undefined ? undefined : Number(maxAge),
+    secure: attributes.some((attribute) => /^secure$/i.test(attribute)),
+    httpOnly: true,
+    sameSite: "lax" as const,
+    path: "/",
+  };
+}
+
+/** The address our own proxy saw. It adds itself at the end of the list, while the start can be made up by the visitor. */
+export const lastAddress = (forwardedFor: string | null) => forwardedFor?.split(",").at(-1)?.trim() ?? "";
