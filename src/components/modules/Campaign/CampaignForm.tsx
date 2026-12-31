@@ -1,0 +1,179 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent, type MouseEvent } from "react";
+import { deleteDraftAction, saveCampaignAction, startCampaignAction, testCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
+import { ConfirmButton } from "@/components/shared/ConfirmButton";
+import type { CampaignsCopy } from "@/copy/campaigns";
+import type { ErrorsCopy } from "@/copy/errors";
+import { useSubmit } from "@/hooks/useSubmit";
+import { readTimeField, timeFieldOf, type StartTimes } from "@/lib/dhakaTime";
+import { failureText } from "@/lib/failureText";
+import { formatNumber } from "@/lib/format";
+import { localHref, type Lang } from "@/lib/i18n";
+import { fillSample, measureSms } from "@/lib/smsText";
+import type { CampaignPrice } from "@/types/campaign.types";
+import type { NumberList } from "@/types/contacts.types";
+import { CostCard } from "./CostCard";
+import { ListPicker } from "./ListPicker";
+import { SmsWriter } from "./SmsWriter";
+import { StartPicker, type When } from "./StartPicker";
+
+/** A name and link as long as most are, to guess the cost with */
+const SAMPLE = { bn: "রহিমা বেগম", en: "Rahima Begum" };
+
+interface CampaignFormProps {
+  lang: Lang;
+  t: CampaignsCopy;
+  errors: ErrorsCopy;
+  lists: NumberList[];
+  /** A draft to go on with, or an older campaign to copy. Only a draft has an id. */
+  first: { id?: string; listId: string | null; text: string; startAt: string | null };
+  times: StartTimes;
+  smsPrice: string;
+  balance: string;
+  /** How a link in an SMS looks */
+  sampleLink: string;
+}
+
+/**
+ * Pick a list, write the SMS, pick a time. The first press on "start" saves a draft and shows the exact cost,
+ * the second one starts it for at most that much. Every change in between asks for the cost again.
+ */
+export function CampaignForm({ lang, t, errors, lists, first, times, smsPrice, balance, sampleLink }: CampaignFormProps) {
+  const router = useRouter();
+  const [draftId, setDraftId] = useState(first.id);
+  const [listId, setListId] = useState(first.listId);
+  const [text, setText] = useState(first.text);
+  // The time of an old draft may have passed
+  const planned = first.startAt ? timeFieldOf(first.startAt) : "";
+  const [when, setWhen] = useState<When>(planned > times.from ? "other" : "now");
+  const [other, setOther] = useState(planned);
+  const [price, setPrice] = useState<CampaignPrice | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [tested, setTested] = useState(false);
+  const { pending, failure, submit } = useSubmit();
+
+  /** Whatever changes, the cost and the test belong to what was there before. */
+  const changing =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value);
+      setPrice(null);
+      setTested(false);
+    };
+
+  const size = measureSms(fillSample(text.trim(), SAMPLE[lang], sampleLink));
+  const people = lists.find((list) => list.id === listId)?.people ?? 0;
+  const estimate = { people, parts: size.parts, total: (people * size.parts * Number(smsPrice)).toFixed(2) };
+
+  const timeIsFine = when !== "other" || (other >= times.from && other <= times.to);
+  const startAt = { now: null, noon: times.noon, tomorrow: times.tomorrow, other: readTimeField(other) }[when];
+  const isEnough = !price || Number(price.total) <= Number(balance);
+
+  /** Saves the draft, or marks what is still missing. */
+  const save = async () => {
+    const saved = await saveCampaignAction({ id: draftId, listId: listId ?? "", text, startAt });
+    if (saved.success) setDraftId(saved.data.id);
+    return saved;
+  };
+  const isReady = () => {
+    setChecked(true);
+    if (listId && text.trim() && timeIsFine) return true;
+    if (listId) document.getElementsByName(text.trim() ? "startAt" : "smsText")[0]?.focus();
+    return false;
+  };
+
+  const start = async (agreed: CampaignPrice) => {
+    const started = await startCampaignAction({ id: agreed.id, maxCost: agreed.total });
+    if (!started.success && started.code === "PRICE_CHANGED") setPrice(null);
+    return started;
+  };
+  const onStart = (event: FormEvent) => {
+    event.preventDefault();
+    if (!isReady() || pending) return;
+    if (!price) return submit(save, setPrice);
+    submit(
+      () => start(price),
+      () => {
+        router.push(localHref(lang, `/dashboard/campaigns/${price.id}`));
+        // Next.js may show this form again later. By then it is a new campaign.
+        setDraftId(undefined);
+        setPrice(null);
+        setText("");
+        setChecked(false);
+      },
+    );
+  };
+
+  const onTest = (event: MouseEvent) => {
+    if (event.detail > 1 || !isReady()) return;
+    setTested(false);
+    submit(
+      async () => {
+        const saved = await save();
+        return saved.success ? testCampaignAction({ id: saved.data.id }) : saved;
+      },
+      () => {
+        setTested(true);
+        // The test took money from the balance
+        router.refresh();
+      },
+    );
+  };
+
+  return (
+    <form onSubmit={onStart} noValidate className="row items-start gap-5">
+      <div className="stack min-w-0 flex-[7_1_420px] gap-5">
+        <ListPicker
+          lang={lang}
+          t={t.form}
+          lists={lists}
+          picked={listId}
+          onPick={changing(setListId)}
+          problem={checked && !listId && lists.length > 0 && t.form.pickList}
+        />
+        <SmsWriter lang={lang} t={t.form} text={text} size={size} onText={changing(setText)} problem={checked && !text.trim() && t.form.writeText} />
+        <StartPicker
+          t={t.form}
+          times={times}
+          when={when}
+          onWhen={changing(setWhen)}
+          other={other}
+          onOther={changing(setOther)}
+          problem={checked && !timeIsFine && t.form.pickLater}
+        />
+      </div>
+      <CostCard lang={lang} t={t.form} price={price} estimate={estimate} balance={balance}>
+        {price?.people === 0 && <p role="alert">{t.form.nobody}</p>}
+        {failure && (
+          <p role="alert" className="font-medium">
+            {failureText(lang, errors, failure)}
+          </p>
+        )}
+        {isEnough && price?.people !== 0 && (
+          <button type="submit" className="btn btn-big btn-white" disabled={pending}>
+            {price ? t.form.sure.replace("{count}", formatNumber(lang, price.people)) : t.form.go}
+          </button>
+        )}
+        <button type="button" className="btn btn-line" disabled={pending} onClick={onTest}>
+          {t.form.test}
+        </button>
+        <p role="status" className="text-on-ink empty:hidden">
+          {tested ? t.form.tested : price && isEnough && price.people > 0 ? t.form.again : ""}
+        </p>
+        {first.id && (
+          <ConfirmButton
+            lang={lang}
+            errors={errors}
+            label={t.form.remove}
+            sure={t.form.removeSure}
+            no={t.no}
+            action={deleteDraftAction.bind(null, { id: first.id })}
+            goTo={localHref(lang, "/dashboard/campaigns")}
+          />
+        )}
+      </CostCard>
+    </form>
+  );
+}
