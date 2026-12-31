@@ -30,6 +30,7 @@ export const adminCopy = defineCopy({
       KYC_CLOSED: "এর মধ্যে কাস্টমার নতুন কাগজ দিয়েছেন, বা কেউ দেখে ফেলেছেন। পেজটা আবার খুলুন।",
       KYC_NEEDED: "আগে এই কাস্টমারের NID অনুমোদন দিন, তারপর ব্যবসার কাগজ।",
       NOT_ENOUGH_BALANCE: "এই কাস্টমারের ব্যালেন্সে এত টাকা নেই।",
+      ALREADY_EXISTS: "এই বদল আগেই হয়ে গেছে। পেজটা আবার খুলে দেখুন।",
     },
     today: {
       stop: "সবার পাঠানো বন্ধ করুন",
@@ -83,6 +84,7 @@ export const adminCopy = defineCopy({
       sameNidText: "একজনের দুইটা দোকান থাকতে পারে। চুরি করা NID-ও হতে পারে, তাই ভালো করে মেলান।",
       suspended: "বন্ধ করা",
       papers: "কাগজ",
+      show: "এখানে দেখুন",
       open: "নতুন ট্যাবে খুলুন",
       unreadable: "খোলা গেল না। পেজটা আবার খুলে চেষ্টা করুন।",
       look: {
@@ -305,6 +307,7 @@ export const adminCopy = defineCopy({
       KYC_CLOSED: "The customer sent something newer, or somebody already decided. Open the page again.",
       KYC_NEEDED: "Approve the NID of this customer first, then the business papers.",
       NOT_ENOUGH_BALANCE: "This customer does not have that much in the balance.",
+      ALREADY_EXISTS: "This change was already made. Open the page again to see it.",
     },
     today: {
       stop: "Stop everyone's sending",
@@ -358,6 +361,7 @@ export const adminCopy = defineCopy({
       sameNidText: "One person can have two shops. It can also be a stolen NID, so compare carefully.",
       suspended: "Suspended",
       papers: "Papers",
+      show: "Show here",
       open: "Open in a new tab",
       unreadable: "This could not be opened. Load the page again and try once more.",
       look: {
