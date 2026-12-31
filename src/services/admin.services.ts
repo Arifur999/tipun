@@ -75,7 +75,7 @@ export const adminService = {
   finishArea: ({ id, ...result }: z.output<typeof finishAreaSchema>) => httpClient.post<undefined>(`${at("areas", id)}/finish`, result),
 
   watched: (tab: WatchTab, page: number) => httpClient.getPage<Watched>("/admin/watch", { tab, page }),
-  watchFine: ({ id, seenAt }: FineInput) => httpClient.post<undefined>(`${at("watch", id)}/fine`, { seenAt }),
+  watchFine: ({ id, ...look }: FineInput) => httpClient.post<undefined>(`${at("watch", id)}/fine`, look),
   watchWarn: ({ id, ...warning }: WarnInput) => httpClient.post<undefined>(`${at("watch", id)}/warn`, warning),
   /** Written in the log once an hour */
   messages: (id: string, page: number) => httpClient.getPage<SentText>(`${at("customers", id)}/messages`, { page }),

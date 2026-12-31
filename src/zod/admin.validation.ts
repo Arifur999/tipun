@@ -29,8 +29,8 @@ export const reasonSchema = z.object({ id, reason });
 export const refuseSchema = reasonSchema.extend({ harmful: z.boolean() });
 const seenAt = z.iso.datetime();
 /** The time says what was on the screen, so a try that came in meanwhile stays open. */
-export const fineSchema = z.object({ id, seenAt });
-export const warnSchema = z.object({ id, seenAt, reason });
+export const fineSchema = z.object({ id, seenAt, password });
+export const warnSchema = z.object({ id, seenAt, reason, password });
 export const withPasswordSchema = z.object({ id, password });
 export const paperSchema = z.object({ id, kind: z.enum(KYC_FILES) });
 /** The time says which papers were looked at. An empty reason approves. */

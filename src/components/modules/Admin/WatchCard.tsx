@@ -3,12 +3,14 @@
 import { useRouter } from "next/navigation";
 import { suspendAction } from "@/app/[lang]/admin/customers/_action";
 import { fineAction, warnAction } from "@/app/[lang]/admin/watch/_action";
-import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { Facts } from "@/components/shared/Facts";
+import { Field } from "@/components/shared/Field";
+import { PasswordForm } from "@/components/shared/PasswordForm";
 import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import type { Watched } from "@/types/admin.types";
+import { MAX_REASON } from "@/zod/admin.validation";
 import type { AdminWords } from "./adminWords";
 import { CustomerLink } from "./CustomerLink";
 import { FlagList } from "./FlagList";
@@ -28,13 +30,10 @@ export function WatchCard({ customer, isOpen, ...words }: WatchCardProps) {
   const { id, name } = business;
   // What is on the screen. Something that came in later is not decided with it.
   const seenAt = flags[0]?.lastAt ?? "";
-  const answers = {
-    warn: { ...t.watch.warn, action: (reason: string) => warnAction({ id, seenAt, reason }) },
-    ban: { ...t.watch.ban, action: (reason: string) => suspendAction({ id, reason }) },
-  };
-  const [picked, setPicked] = useUntilLeave<keyof typeof answers | null>(null);
-  const answer = picked && answers[picked];
-  const choices = suspendedAt ? (["warn"] as const) : (["warn", "ban"] as const);
+  const labels = { fine: t.watch.fine, warn: t.watch.warn.label, ban: t.watch.ban.label };
+  const [picked, setPicked] = useUntilLeave<keyof typeof labels | null>(null);
+  const choices = suspendedAt ? (["fine", "warn"] as const) : (["fine", "warn", "ban"] as const);
+  const onDone = () => router.refresh();
   return (
     <section className="card stack gap-5 md:p-7" aria-label={name}>
       <div className="row justify-between gap-3">
@@ -59,38 +58,59 @@ export function WatchCard({ customer, isOpen, ...words }: WatchCardProps) {
         </div>
       </div>
       <div className="row gap-2.5">
-        {isOpen && (
-          <>
-            <ConfirmButton {...words} about={name} label={t.watch.fine} sure={t.watch.fineSure} no={t.no} action={fineAction.bind(null, { id, seenAt })} />
-            {choices.map((choice) => (
-              <button
-                key={choice}
-                type="button"
-                className="btn btn-white"
-                aria-expanded={picked === choice}
-                aria-label={`${answers[choice].label}: ${name}`}
-                onClick={() => setPicked(picked === choice ? null : choice)}
-              >
-                {answers[choice].label}
-              </button>
-            ))}
-          </>
-        )}
+        {isOpen &&
+          choices.map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              className="btn btn-white"
+              aria-expanded={picked === choice}
+              aria-label={`${labels[choice]}: ${name}`}
+              onClick={() => setPicked(picked === choice ? null : choice)}
+            >
+              {labels[choice]}
+            </button>
+          ))}
         {/* Plain, because opening it is written in the log */}
         <a href={localHref(lang, `/admin/customers/${id}/messages`)} className="btn btn-white" aria-label={`${t.sent.title}: ${name}`}>
           {t.sent.title}
         </a>
       </div>
-      {answer && (
+      {/* Both of these turn the sending on again, so they need the password. A ban only stops something. */}
+      {picked === "fine" && (
+        <div className="well md:p-5">
+          <PasswordForm {...words} submitLabel={t.watch.fineSure} action={(read) => fineAction({ id, seenAt, password: read("password") })} onDone={onDone} />
+        </div>
+      )}
+      {picked === "warn" && (
+        <div className="well md:p-5">
+          <PasswordForm
+            {...words}
+            submitLabel={labels.warn}
+            before={(isWrong) => (
+              <Field
+                label={t.watch.warn.reason}
+                name="reason"
+                autoComplete="off"
+                maxLength={MAX_REASON}
+                hint={t.watch.warn.reasonHint}
+                problem={isWrong("reason") && t.reasonProblem}
+              />
+            )}
+            action={(read) => warnAction({ id, seenAt, reason: read("reason"), password: read("password") })}
+            onDone={onDone}
+          />
+        </div>
+      )}
+      {picked === "ban" && (
         <div className="well md:p-5">
           <ReasonForm
             {...words}
-            key={picked}
-            label={answer.reason}
-            hint={answer.reasonHint}
-            submitLabel={answer.label}
-            action={answer.action}
-            onDone={() => router.refresh()}
+            label={t.watch.ban.reason}
+            hint={t.watch.ban.reasonHint}
+            submitLabel={labels.ban}
+            action={(reason) => suspendAction({ id, reason })}
+            onDone={onDone}
           />
         </div>
       )}
