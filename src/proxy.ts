@@ -31,5 +31,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Everything except the files we really have, so no made-up address can go around this function
-  matcher: ["/((?!_next/|images/|icon\\.svg$|robots\\.txt$|sitemap\\.xml$).*)"],
+  matcher: ["/((?!_next/|images/|number-list-sample\\.csv$|icon\\.svg$|robots\\.txt$|sitemap\\.xml$).*)"],
 };
