@@ -141,7 +141,8 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
       },
       () => {
         setTested(true);
-        // The test took money from the balance
+        // The test took money from the balance, so a cost that is already on the screen counts with an old one
+        setPrice(null);
         router.refresh();
       },
     );
