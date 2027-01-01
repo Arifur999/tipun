@@ -229,7 +229,8 @@ export const adminCopy = defineCopy({
         reason: "কেন পাঠাবেন না",
         reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন। সব টাকা ব্যালেন্সে ফিরে যাবে।",
       },
-      releaseNote: "ছাড়লে এই লেখার ওয়েবসাইট এই কাস্টমারের জন্য চেনা হয়ে যাবে, পরে আর আটকাবে না। ছোট করা লিংক সব সময় আটকায়।",
+      releaseNote:
+        "ছাড়লে এই লেখার ওয়েবসাইট এই কাস্টমারের জন্য চেনা হয়ে যাবে, পরে আর আটকাবে না। ছোট করা লিংক সব সময় আটকায়। শুরুর সময় এক দিনের বেশি আগে পার হয়ে থাকলে ক্যাম্পেইন থেমে থাকবে, আর কাস্টমার SMS পাবেন।",
     },
     voices: {
       tabs: { waiting: "শোনা বাকি", approved: "অনুমোদিত" },
@@ -765,7 +766,8 @@ export const adminCopy = defineCopy({
         reason: "Why it is not sent",
         reasonHint: "The customer gets exactly this text by SMS. All the money goes back to the balance.",
       },
-      releaseNote: "After that, the website in this text counts as known for this customer and is not held again. Shortened links always are.",
+      releaseNote:
+        "After that, the website in this text counts as known for this customer and is not held again. Shortened links always are. If it should have started more than a day ago, it stays paused and the customer gets an SMS.",
     },
     voices: {
       tabs: { waiting: "To hear", approved: "Approved" },
