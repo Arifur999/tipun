@@ -6,7 +6,7 @@ import { localHref } from "@/lib/i18n";
 import type { Today } from "@/types/admin.types";
 
 /** What waits for a decision, with the way to it. */
-export async function LookNow({ waiting }: { waiting: Today["waiting"] }) {
+export async function LookNow({ waiting, signupsFull }: Pick<Today, "waiting" | "signupsFull">) {
   const { lang, t } = await getCopy(adminCopy);
   const oldest = waiting.oldestKyc && t.today.kycText.replace("{date}", formatDateTime(lang, waiting.oldestKyc));
   const rows = [
@@ -21,7 +21,13 @@ export async function LookNow({ waiting }: { waiting: Today["waiting"] }) {
   return (
     <section className="card min-w-0 flex-[7_1_380px] md:p-7">
       <h2 className="t2 mb-3">{t.today.look}</h2>
-      {rows.length === 0 && <p className="text-muted">{t.today.nothing}</p>}
+      {signupsFull && (
+        <div className="well mb-4">
+          <h3 className="font-semibold">{t.today.signupsFull}</h3>
+          <p>{t.today.signupsFullText}</p>
+        </div>
+      )}
+      {rows.length === 0 && !signupsFull && <p className="text-muted">{t.today.nothing}</p>}
       <ul>
         {rows.map((row) => {
           const title = row.title.replace("{count}", formatNumber(lang, row.count));

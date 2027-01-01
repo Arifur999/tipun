@@ -69,6 +69,9 @@ export const adminCopy = defineCopy({
       rechargesText: "ব্যাংকে দেওয়া টাকা, বা যেগুলোর অঙ্ক মেলেনি",
       payouts: "{count} জনকে টাকা ফেরত পাঠানো বাকি",
       payoutsText: "টাকা আগেই ব্যালেন্স থেকে আলাদা করা আছে",
+      signupsFull: "নতুন অ্যাকাউন্ট খোলা থেমে আছে",
+      signupsFullText:
+        "অল্প সময়ে অনেক বেশি কোড চাওয়া হয়েছে, তাই SMS-এর খরচ বাঁচাতে সিস্টেম নিজে থেমেছে। কেউ ইচ্ছা করে এমন করছে কি না দেখুন। সর্বোচ্চ এক দিনে নিজেই চালু হবে।",
       nothing: "এখন কিছু বাকি নেই।",
       weekProfit: "গত ৭ দিনের লাভ",
       weekSales: "গত ৭ দিনের বিক্রি",
@@ -587,6 +590,9 @@ export const adminCopy = defineCopy({
       rechargesText: "Bank transfers, and payments of another amount",
       payouts: "{count} waiting for their money back",
       payoutsText: "It is already set aside from their balance",
+      signupsFull: "Nobody can open an account right now",
+      signupsFullText:
+        "Too many codes were asked for in a short time, so the system stopped to save the cost of the SMS. See if someone does this on purpose. It goes on by itself within a day.",
       nothing: "Nothing is waiting right now.",
       weekProfit: "Profit, last 7 days",
       weekSales: "Sales, last 7 days",

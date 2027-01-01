@@ -25,6 +25,8 @@ export interface Today {
   /** Who spent the most today */
   top: { id: string; name: string; kind: BusinessKind; spent: string }[];
   waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number; watched: number; areas: number; payouts: number };
+  /** Too many codes were asked for, so nobody can open an account for a while */
+  signupsFull: boolean;
 }
 
 /** The lists that need a decision and the ones that had it */

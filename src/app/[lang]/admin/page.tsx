@@ -35,7 +35,7 @@ export default async function TodayPage() {
       </FocusOnChange>
       <div className="row items-stretch gap-5">
         {newest && <MoneyToday today={newest} costUnknown={today.costUnknown} />}
-        <LookNow waiting={today.waiting} />
+        <LookNow waiting={today.waiting} signupsFull={today.signupsFull} />
       </div>
       <div className="row items-stretch gap-5">
         <WeekCard days={today.days} costUnknown={today.costUnknown} />
