@@ -43,6 +43,7 @@ export const overviewCopy = defineCopy({
     week: { title: "গত ৭ দিনের খরচ", none: "এই ৭ দিনে কিছু যায়নি।", day: "দিন", calls: "কল", spent: "খরচ" },
     latest: {
       title: "সবশেষ",
+      all: "সব দেখুন",
       phone: "মোবাইল",
       kind: "কী",
       when: "কখন",
@@ -97,6 +98,7 @@ export const overviewCopy = defineCopy({
     week: { title: "Spending, last 7 days", none: "Nothing went out in these 7 days.", day: "Day", calls: "Calls", spent: "Spent" },
     latest: {
       title: "Latest",
+      all: "See all",
       phone: "Mobile",
       kind: "What",
       when: "When",
