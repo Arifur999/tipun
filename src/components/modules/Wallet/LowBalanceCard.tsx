@@ -14,8 +14,16 @@ import { formatMoney, formatTaka } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import { MAX_LOW_BALANCE, readAmount } from "@/zod/wallet.validation";
 
+interface LowBalanceCardProps {
+  lang: Lang;
+  t: WalletCopy;
+  errors: ErrorsCopy;
+  balance: string;
+  lowBalance: string | null;
+}
+
 /** Below which balance the owner wants an SMS. */
-export function LowBalanceCard({ lang, t, errors, lowBalance }: { lang: Lang; t: WalletCopy; errors: ErrorsCopy; lowBalance: string | null }) {
+export function LowBalanceCard({ lang, t, errors, balance, lowBalance }: LowBalanceCardProps) {
   const router = useRouter();
   const [said, setSaid] = useUntilLeave("");
   const { pending, failure, submit, isWrong } = useSubmit();
@@ -28,7 +36,9 @@ export function LowBalanceCard({ lang, t, errors, lowBalance }: { lang: Lang; t:
     submit(
       () => setLowBalanceAction({ amount }),
       () => {
-        setSaid(amount.trim() ? t.low.saved.replace("{amount}", formatMoney(lang, String(readAmount(amount)))) : t.low.off);
+        const below = Number(readAmount(amount));
+        const saved = Number(balance) < below ? t.low.savedBelow : t.low.saved;
+        setSaid(amount.trim() ? saved.replace("{amount}", formatMoney(lang, String(below))) : t.low.off);
         router.refresh();
       },
     );

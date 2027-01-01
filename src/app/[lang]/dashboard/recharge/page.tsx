@@ -37,7 +37,7 @@ export default async function RechargePage({ searchParams }: PageProps<"/[lang]/
       <KycNotice me={me} />
       <PriceNotice senderName={me.business?.senderName ?? null} />
       {me.business?.level !== "STARTER" && <RechargeForm lang={lang} t={t} errors={errorsCopy[lang]} wallet={wallet} />}
-      <LowBalanceCard lang={lang} t={t} errors={errorsCopy[lang]} lowBalance={wallet.lowBalance} />
+      <LowBalanceCard lang={lang} t={t} errors={errorsCopy[lang]} balance={wallet.balance} lowBalance={wallet.lowBalance} />
       <RechargeTable page={readPage(page)} />
     </div>
   );
