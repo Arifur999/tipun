@@ -13,19 +13,19 @@ import type { AdminWords } from "./adminWords";
 import { CustomerLink } from "./CustomerLink";
 import { ReasonForm } from "./ReasonForm";
 
-/** One recharge that waits for us: compare it with the bank statement and add the money, or cancel it. */
+/** One recharge that waits for us: compare it with the bank statement and add the money, or cancel it. A cancelled one can only still be added. */
 export function RechargeCard({ recharge, ...words }: AdminWords & { recharge: RechargeToCheck }) {
   const router = useRouter();
   const [open, setOpen] = useUntilLeave<"accept" | "refuse" | null>(null);
   const { lang, t } = words;
-  const { id, business, code, method, amount, paidAmount, supplierRef, createdAt } = recharge;
+  const { id, business, code, method, amount, paidAmount, supplierRef, createdAt, settledAt, status } = recharge;
   const isBank = method === "BANK";
   const wallet = walletCopy[lang];
   const done = () => router.refresh();
   const choices = [
-    { form: "accept", label: t.recharges.accept, look: "btn-black" },
-    { form: "refuse", label: t.recharges.refuse, look: "btn-white" },
-  ] as const;
+    { form: "accept", label: t.recharges.accept, look: "btn-black" } as const,
+    ...(status === "PENDING" ? [{ form: "refuse", label: t.recharges.refuse, look: "btn-white" } as const] : []),
+  ];
   return (
     <section className="card stack gap-4 md:p-7" aria-label={`${business.name}, ${code}`}>
       <div className="row justify-between gap-x-6 gap-y-2">
@@ -48,6 +48,7 @@ export function RechargeCard({ recharge, ...words }: AdminWords & { recharge: Re
           { name: t.recharges.started, value: formatDateTime(lang, createdAt) },
         ]}
       />
+      {settledAt && <p>{t.recharges.late.replace("{date}", formatDateTime(lang, settledAt))}</p>}
       <div className="row gap-2.5">
         {choices.map(({ form, label, look }) => (
           <button

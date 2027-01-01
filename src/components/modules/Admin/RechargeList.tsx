@@ -17,8 +17,10 @@ export async function RechargeList({ tab, find, page }: { tab: RechargeTab; find
   const [words, recharges] = await Promise.all([getAdminWords(), adminService.recharges(tab, find, page)]);
   const { lang, t } = words;
   const query = find ? { find } : undefined;
+  // Found by the number on the bank statement: the money came after the recharge was cancelled
+  const late = find && tab !== "waiting" ? recharges.items.filter(({ method, status }) => method === "BANK" && status === "CANCELLED") : [];
   return (
-    <FocusOnChange value={`${tab} ${find} ${recharges.total}`}>
+    <FocusOnChange value={`${tab} ${find} ${recharges.total} ${late.length}`}>
       <div className="stack gap-5">
         <div>
           <h1 className="t1" data-focus tabIndex={-1}>
@@ -44,7 +46,9 @@ export async function RechargeList({ tab, find, page }: { tab: RechargeTab; find
           </p>
         )}
         {recharges.total > 0 && tab !== "waiting" && <RechargeRows label={t.recharges.tabs[tab]} recharges={recharges.items} />}
-        {tab === "waiting" && recharges.items.map((recharge) => <RechargeCard key={recharge.id} {...words} recharge={recharge} />)}
+        {(tab === "waiting" ? recharges.items : late).map((recharge) => (
+          <RechargeCard key={recharge.id} {...words} recharge={recharge} />
+        ))}
         <Pager path={PATH} page={recharges.page} totalPage={recharges.totalPage} query={{ ...query, ...(tab !== "waiting" && { tab }) }} />
       </div>
     </FocusOnChange>
