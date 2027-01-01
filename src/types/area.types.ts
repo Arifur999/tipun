@@ -46,7 +46,16 @@ export type AreaTab = (typeof AREA_TABS)[number];
 
 /** The same for a Super Admin, who asks a supplier for it */
 export interface AreaToDo extends AreaOrder {
-  business: { id: string; name: string; kind: BusinessKind; level: AccountLevel; createdAt: string; suspendedAt: string | null };
+  business: {
+    id: string;
+    name: string;
+    kind: BusinessKind;
+    level: AccountLevel;
+    createdAt: string;
+    suspendedAt: string | null;
+    stoppedAt: string | null;
+    heldAt: string | null;
+  };
   voiceId: string | null;
   /** What the supplier takes from us */
   cost: string | null;

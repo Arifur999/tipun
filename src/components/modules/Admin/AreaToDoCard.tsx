@@ -48,7 +48,10 @@ export function AreaToDoCard({ area, district, order, ...words }: AreaToDoCardPr
           <CustomerLink lang={lang} customer={business} />
         </h2>
         <span className="row gap-2">
+          {/* Then nothing may go out for them, also not through a supplier by hand */}
           {business.suspendedAt && <span className="chip chip-ink">{t.customers.suspended}</span>}
+          {business.heldAt && <span className="chip chip-ink">{t.watch.held}</span>}
+          {business.stoppedAt && <span className="chip chip-ink">{t.customers.stoppedOwn}</span>}
           <AreaChip names={t.areas.states} state={status} />
         </span>
       </div>
