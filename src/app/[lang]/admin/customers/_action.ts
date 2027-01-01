@@ -5,6 +5,7 @@ import { adminService } from "@/services/admin.services";
 import {
   askPayoutSchema,
   balanceSchema,
+  changeEmailSchema,
   changePhoneSchema,
   closeSchema,
   nameSchema,
@@ -14,6 +15,7 @@ import {
   withPasswordSchema,
   type AskPayoutInput,
   type BalanceInput,
+  type ChangeEmailInput,
   type ChangePhoneInput,
   type CloseInput,
   type NameInput,
@@ -32,6 +34,7 @@ export const cancelCampaignsAction = async (customer: IdInput) => attempt(idSche
 export const closeCustomerAction = async (form: CloseInput) => attempt(closeSchema, form, adminService.closeCustomer);
 export const setOwnPricesAction = async (form: OwnPricesInput) => attempt(ownPricesSchema, form, adminService.setOwnPrices);
 export const changeNameAction = async (form: NameInput) => attempt(nameSchema, form, adminService.changeName);
+export const changeEmailAction = async (form: ChangeEmailInput) => attempt(changeEmailSchema, form, adminService.changeEmail);
 export const changePhoneAction = async (form: ChangePhoneInput) => attempt(changePhoneSchema, form, adminService.changePhone);
 export const setSenderAction = async (form: SenderInput) => attempt(senderSchema, form, adminService.setSender);
 export const turnOffCustomerAppAction = async (form: WithPasswordInput) => attempt(withPasswordSchema, form, adminService.turnOffApp);

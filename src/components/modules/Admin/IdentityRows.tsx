@@ -1,4 +1,4 @@
-import { changeNameAction, changePhoneAction } from "@/app/[lang]/admin/customers/_action";
+import { changeEmailAction, changeNameAction, changePhoneAction } from "@/app/[lang]/admin/customers/_action";
 import { Field } from "@/components/shared/Field";
 import { PasswordForm } from "@/components/shared/PasswordForm";
 import { SettingRow } from "@/components/shared/SettingRow";
@@ -29,6 +29,44 @@ export function NameRow({ customer: { id, name }, ...words }: RowProps) {
           )}
           action={(read) => changeNameAction({ id, name: read("name"), password: read("password") })}
           onDone={() => done(t.identity.nameSaved)}
+        />
+      )}
+    </SettingRow>
+  );
+}
+
+/** For a wrong address at sign up. Without a confirmed email nobody gets a link for a new password. */
+export function EmailRow({ customer: { id, owner }, ...words }: RowProps) {
+  const { t } = words;
+  const now = owner.emailVerified ? t.identity.emailText : t.identity.emailOpenText;
+  return (
+    <SettingRow title={t.identity.email} text={now.replace("{email}", () => owner.email || "-")} change={t.change} close={t.close}>
+      {(done) => (
+        <PasswordForm
+          {...words}
+          submitLabel={t.identity.emailSave}
+          before={(isWrong) => (
+            <>
+              <Field
+                label={t.identity.emailLabel}
+                name="email"
+                type="email"
+                autoComplete="off"
+                maxLength={254}
+                problem={isWrong("email") && t.identity.emailProblem}
+              />
+              <Field
+                label={t.identity.proof}
+                name="reason"
+                autoComplete="off"
+                maxLength={MAX_REASON}
+                hint={t.identity.proofHint}
+                problem={isWrong("reason") && t.reasonProblem}
+              />
+            </>
+          )}
+          action={(read) => changeEmailAction({ id, email: read("email"), reason: read("reason"), password: read("password") })}
+          onDone={() => done(t.identity.emailSaved)}
         />
       )}
     </SettingRow>

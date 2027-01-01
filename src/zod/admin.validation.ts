@@ -2,7 +2,7 @@ import { toEnglishDigits } from "@/lib/format";
 import { z } from "@/lib/zod";
 import { LOG_TABS, RULES } from "@/types/admin.types";
 import { KYC_FILES } from "@/types/kyc.types";
-import { businessNameSchema, password } from "./auth.validation";
+import { businessNameSchema, email, password } from "./auth.validation";
 import { senderName } from "./kyc.validation";
 import { phoneSchema } from "./phone";
 import { amount, payoutSchema, taka } from "./wallet.validation";
@@ -64,6 +64,7 @@ export const closeSchema = z.object({ id, reason, password });
 export const nameSchema = z.object({ id, name: businessNameSchema, password });
 /** The reason says how we made sure who it is. */
 export const changePhoneSchema = z.object({ id, phone: phoneSchema, reason, password });
+export const changeEmailSchema = z.object({ id, email, reason, password });
 /** `form` is made once per form, so pressing twice moves the money once. */
 export const balanceSchema = z.object({ id, form: z.uuid(), way: z.enum(["ADD", "TAKE"]), amount: taka, reason, password });
 /** An empty box goes back to the usual price. */
@@ -108,6 +109,7 @@ export type AcceptInput = z.input<typeof acceptSchema>;
 export type AskPayoutInput = z.input<typeof askPayoutSchema>;
 export type SendPayoutInput = z.input<typeof sendPayoutSchema>;
 export type NameInput = z.input<typeof nameSchema>;
+export type ChangeEmailInput = z.input<typeof changeEmailSchema>;
 export type ChangePhoneInput = z.input<typeof changePhoneSchema>;
 export type CloseInput = z.input<typeof closeSchema>;
 export type BalanceInput = z.input<typeof balanceSchema>;

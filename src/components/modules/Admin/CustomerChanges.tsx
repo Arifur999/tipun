@@ -7,7 +7,7 @@ import { SettingRow } from "@/components/shared/SettingRow";
 import type { CustomerDetail } from "@/types/admin.types";
 import type { AdminWords } from "./adminWords";
 import { BalanceRow } from "./BalanceRow";
-import { NameRow, PhoneRow } from "./IdentityRows";
+import { EmailRow, NameRow, PhoneRow } from "./IdentityRows";
 import { CampaignsRow, CloseRow, PayoutRow } from "./LeavingRows";
 import { OwnPricesRow } from "./OwnPricesRow";
 import { ReasonForm } from "./ReasonForm";
@@ -34,6 +34,7 @@ export function CustomerChanges({ customer, ...words }: AdminWords & { customer:
           {openCampaigns > 0 && <CampaignsRow {...words} customer={customer} />}
           {hasMoneyBack && <PayoutRow {...words} customer={customer} />}
           {!suspendedAt && <NameRow {...words} customer={customer} />}
+          {!suspendedAt && <EmailRow {...words} customer={customer} />}
           {!suspendedAt && <PhoneRow {...words} customer={customer} />}
           {owner.appOn && (
             <SettingRow title={t.appOff.title} text={t.appOff.text} change={t.appOff.open} close={t.close}>
