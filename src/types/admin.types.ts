@@ -1,6 +1,6 @@
 import type { BusinessKind } from "./auth.types";
 import type { AccountLevel, KycFileKind, KycStep } from "./kyc.types";
-import type { Recharge, Service, WalletEntry } from "./wallet.types";
+import type { PaymentMethod, Payout, Recharge, Service, WalletEntry } from "./wallet.types";
 
 /** What a Super Admin sees. Amounts are text with both paisa digits, such as "222.00". */
 
@@ -24,7 +24,7 @@ export interface Today {
   costUnknown: boolean;
   /** Who spent the most today */
   top: { id: string; name: string; kind: BusinessKind; spent: string }[];
-  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number; watched: number; areas: number };
+  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number; watched: number; areas: number; payouts: number };
 }
 
 /** The lists that need a decision and the ones that had it */
@@ -56,6 +56,15 @@ export interface RechargeToCheck extends Recharge {
   business: { id: string; name: string };
   /** The payment company's or the bank's own number for it */
   supplierRef: string | null;
+}
+
+export interface PayoutToSend extends Payout {
+  business: { id: string; name: string };
+  phone: string;
+  /** One of us wrote it down for the customer */
+  askedByUs: boolean;
+  /** The payments the money came in with, the newest first. It goes back the same way. Only while it waits. */
+  cameIn: { code: string; method: PaymentMethod; amount: string; supplierRef: string | null; settledAt: string | null }[];
 }
 
 export const RULES = ["PRIZE", "SECRET", "LINK", "MANY"] as const;
@@ -130,7 +139,7 @@ export interface SentText {
   lastAt: string;
 }
 
-export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended"] as const;
+export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended", "closed"] as const;
 export type CustomerTab = (typeof CUSTOMER_TABS)[number];
 
 export interface Customer {
@@ -143,6 +152,8 @@ export interface Customer {
   /** What one SMS costs them */
   smsPrice: string;
   suspendedAt: string | null;
+  /** Since when the customer has left. Then `suspendedAt` is set as well. */
+  closedAt: string | null;
 }
 
 export interface CustomerDetail extends Customer {
@@ -156,6 +167,17 @@ export interface CustomerDetail extends Customer {
   /** Since when nothing goes out, because they tried too often to send something that is not allowed */
   heldAt: string | null;
   liveKeys: number;
+  /** How much of the balance can go back to them */
+  refundable: string;
+  /** Money that waits to be sent back */
+  payout: Payout | null;
+  /** Campaigns that are not over, with money set aside for them */
+  openCampaigns: number;
+  /** What the account held was deleted. Its lines about money and its log are left. */
+  erasedAt: string | null;
+  canReopen: boolean;
+  /** Until when a closed account can be opened again. What it held is deleted after that. */
+  reopenUntil: string | null;
   owner: { name: string; phone: string; email: string; emailVerified: boolean; appOn: boolean };
   /** The last changes of the balance */
   entries: WalletEntry[];

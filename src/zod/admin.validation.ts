@@ -2,17 +2,10 @@ import { toEnglishDigits } from "@/lib/format";
 import { z } from "@/lib/zod";
 import { LOG_TABS, RULES } from "@/types/admin.types";
 import { KYC_FILES } from "@/types/kyc.types";
-import { password } from "./auth.validation";
+import { businessNameSchema, password } from "./auth.validation";
 import { senderName } from "./kyc.validation";
-
-/** An amount as someone types it, "১,০০০.৫০" or "0.2875", as the API reads it. The API checks how large it may be. */
-const amount = (digitsAfter: number) =>
-  z
-    .string()
-    .max(30)
-    .transform((text) => toEnglishDigits(text).replace(/[\s,৳]/g, ""))
-    .pipe(z.string().regex(new RegExp(`^\\d{1,7}(\\.\\d{1,${digitsAfter}})?$`)));
-const taka = amount(2).refine((value) => Number(value) > 0);
+import { phoneSchema } from "./phone";
+import { amount, payoutSchema, taka } from "./wallet.validation";
 
 export const MAX_REASON = 200;
 const reason = z
@@ -51,6 +44,26 @@ export const acceptSchema = z.object({
     .nullable(),
   password,
 });
+export const askPayoutSchema = payoutSchema.extend({ id });
+/** How the money really went back. An empty fee is none. */
+export const sendPayoutSchema = z.object({
+  id,
+  fee: z
+    .string()
+    .transform((text) => text.trim() || "0")
+    .pipe(amount(2)),
+  reference: z
+    .string()
+    .trim()
+    .min(2)
+    .max(60)
+    .regex(/^[\w\-./ ]+$/),
+  password,
+});
+export const closeSchema = z.object({ id, reason, password });
+export const nameSchema = z.object({ id, name: businessNameSchema, password });
+/** The reason says how we made sure who it is. */
+export const changePhoneSchema = z.object({ id, phone: phoneSchema, reason, password });
 /** `form` is made once per form, so pressing twice moves the money once. */
 export const balanceSchema = z.object({ id, form: z.uuid(), way: z.enum(["ADD", "TAKE"]), amount: taka, reason, password });
 /** An empty box goes back to the usual price. */
@@ -92,6 +105,11 @@ export type WarnInput = z.input<typeof warnSchema>;
 export type WithPasswordInput = z.input<typeof withPasswordSchema>;
 export type DecideInput = z.input<typeof decideSchema>;
 export type AcceptInput = z.input<typeof acceptSchema>;
+export type AskPayoutInput = z.input<typeof askPayoutSchema>;
+export type SendPayoutInput = z.input<typeof sendPayoutSchema>;
+export type NameInput = z.input<typeof nameSchema>;
+export type ChangePhoneInput = z.input<typeof changePhoneSchema>;
+export type CloseInput = z.input<typeof closeSchema>;
 export type BalanceInput = z.input<typeof balanceSchema>;
 export type OwnPricesInput = z.input<typeof ownPricesSchema>;
 export type LogInput = z.input<typeof logSchema>;

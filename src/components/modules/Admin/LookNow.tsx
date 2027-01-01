@@ -16,6 +16,7 @@ export async function LookNow({ waiting }: { waiting: Today["waiting"] }) {
     { count: waiting.voices, title: t.today.voices, text: t.today.voicesText, href: "/admin/voices" },
     { count: waiting.areas, title: t.today.areas, text: t.today.areasText, href: "/admin/areas" },
     { count: waiting.recharges, title: t.today.recharges, text: t.today.rechargesText, href: "/admin/recharges" },
+    { count: waiting.payouts, title: t.today.payouts, text: t.today.payoutsText, href: "/admin/payouts" },
   ].filter(({ count }) => count > 0);
   return (
     <section className="card min-w-0 flex-[7_1_380px] md:p-7">

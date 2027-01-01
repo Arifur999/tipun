@@ -9,6 +9,7 @@ import type {
   CustomerTab,
   LogEntry,
   LogTab,
+  PayoutToSend,
   Price,
   RechargeToCheck,
   RuleSwitch,
@@ -32,17 +33,23 @@ import type {
   RulesInput,
   WarnInput,
   WithPasswordInput,
+  askPayoutSchema,
   balanceSchema,
+  changePhoneSchema,
+  closeSchema,
   finishAreaSchema,
   offerAreaSchema,
   ownPricesSchema,
   paperSchema,
+  sendPayoutSchema,
+  nameSchema,
   senderSchema,
 } from "@/zod/admin.validation";
 import type { IdInput } from "@/zod/id";
 import type { PasswordOnlyInput } from "@/zod/security.validation";
 
-const at = (list: "kyc" | "recharges" | "campaigns" | "voices" | "areas" | "watch" | "customers", id: string) => `/admin/${list}/${encodeURIComponent(id)}`;
+const at = (list: "kyc" | "recharges" | "payouts" | "campaigns" | "voices" | "areas" | "watch" | "customers", id: string) =>
+  `/admin/${list}/${encodeURIComponent(id)}`;
 
 /** Everything only a Super Admin may see or do. The API checks that on every call. */
 export const adminService = {
@@ -60,6 +67,10 @@ export const adminService = {
   recharges: (tab: WorkTab, page: number) => httpClient.getPage<RechargeToCheck>("/admin/recharges", { tab, page }),
   acceptRecharge: ({ id, ...payment }: AcceptInput) => httpClient.post<undefined>(`${at("recharges", id)}/accept`, payment),
   closeRecharge: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("recharges", id)}/close`, { reason }),
+
+  payouts: (tab: WorkTab, page: number) => httpClient.getPage<PayoutToSend>("/admin/payouts", { tab, page }),
+  sendPayout: ({ id, ...payment }: z.output<typeof sendPayoutSchema>) => httpClient.post<undefined>(`${at("payouts", id)}/send`, payment),
+  refusePayout: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("payouts", id)}/refuse`, { reason }),
 
   campaigns: (page: number) => httpClient.getPage<CampaignToRead>("/admin/campaigns", { page }),
   releaseCampaign: ({ id }: IdInput) => httpClient.post<undefined>(`${at("campaigns", id)}/release`),
@@ -89,7 +100,12 @@ export const adminService = {
   allow: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("customers", id)}/allow`, { password }),
   changeBalance: ({ id, form, ...change }: z.output<typeof balanceSchema>) =>
     httpClient.post<undefined>(`${at("customers", id)}/balance`, { id: form, ...change }),
+  askPayout: ({ id, ...form }: z.output<typeof askPayoutSchema>) => httpClient.post<undefined>(`${at("customers", id)}/payout`, form),
+  cancelCampaigns: ({ id }: IdInput) => httpClient.post<undefined>(`${at("customers", id)}/campaigns/cancel`),
+  closeCustomer: ({ id, ...form }: z.output<typeof closeSchema>) => httpClient.post<undefined>(`${at("customers", id)}/close`, form),
   setOwnPrices: ({ id, ...prices }: z.output<typeof ownPricesSchema>) => httpClient.put<undefined>(`${at("customers", id)}/prices`, prices),
+  changeName: ({ id, ...form }: z.output<typeof nameSchema>) => httpClient.put<undefined>(`${at("customers", id)}/name`, form),
+  changePhone: ({ id, ...form }: z.output<typeof changePhoneSchema>) => httpClient.put<undefined>(`${at("customers", id)}/phone`, form),
   setSender: ({ id, ...form }: z.output<typeof senderSchema>) => httpClient.put<undefined>(`${at("customers", id)}/sender`, form),
   turnOffApp: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("customers", id)}/app-off`, { password }),
 
