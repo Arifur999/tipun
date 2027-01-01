@@ -23,6 +23,14 @@ export async function SiteFooter() {
         { href: "/signup", label: t.signup },
       ],
     },
+    {
+      title: t.policies,
+      links: [
+        { href: "/terms", label: t.terms },
+        { href: "/privacy", label: t.privacy },
+        { href: "/refund", label: t.refund },
+      ],
+    },
   ];
 
   return (
