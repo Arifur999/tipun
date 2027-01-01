@@ -4,7 +4,7 @@ import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { areasCopy } from "@/copy/areas";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
-import { formatDate, formatMoney, formatNumber } from "@/lib/format";
+import { formatDateTime, formatMoney, formatNumber } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import type { AreaOrder } from "@/types/area.types";
 
@@ -29,7 +29,7 @@ export async function AreaOffer({ id, offer, isOver, balance }: AreaOfferProps) 
         <span>{t.price.replace("{count}", formatNumber(lang, people))}</span>
       </p>
       {note && <p className="break-words">{note}</p>}
-      <p className="text-muted">{isOver ? t.overText : t.until.replace("{date}", formatDate(lang, until))}</p>
+      <p className="text-muted">{isOver ? t.overText : t.until.replace("{date}", formatDateTime(lang, until))}</p>
       {!isOver &&
         (missing > 0 ? (
           <div className="row gap-3">
