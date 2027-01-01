@@ -20,7 +20,7 @@ export const voicesCopy = defineCopy({
     length: "{min} থেকে {max} সেকেন্ড। ফাইল হলে MP3, M4A বা WAV।",
     preview: "ফোনে এমন শোনাবে",
     submit: "জমা দিন",
-    sent: "জমা হয়েছে। আমরা শুনে SMS-এ জানাব।",
+    sent: "জমা হয়েছে। অনুমোদন হলো কি না, SMS-এ জানাব।",
     problems: {
       nothing: "আগে রেকর্ড করুন, বা একটা অডিও ফাইল দিন।",
       noMicrophone: "মাইক্রোফোন চালু করা গেল না। ব্রাউজারে মাইক্রোফোনের অনুমতি দিন, বা একটা অডিও ফাইল দিন।",
@@ -62,7 +62,7 @@ export const voicesCopy = defineCopy({
     length: "{min} to {max} seconds. A file can be MP3, M4A or WAV.",
     preview: "How it sounds on the phone",
     submit: "Hand it in",
-    sent: "We have it. You get an SMS once we have listened to it.",
+    sent: "We have it. You get an SMS with the answer.",
     problems: {
       nothing: "Record something first, or choose an audio file.",
       noMicrophone: "We could not use the microphone. Allow it in your browser, or choose an audio file.",
