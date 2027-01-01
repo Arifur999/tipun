@@ -28,6 +28,15 @@ interface PasswordFormProps<T> {
 export function PasswordForm<T>({ lang, t, errors, submitLabel, before, after, action, onDone }: PasswordFormProps<T>) {
   const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
+  const ours = new Set<string>();
+  /** Keeps which fields this form can mark. */
+  const isMarked = (field: string) => {
+    ours.add(field);
+    return isWrong(field);
+  };
+  const top = before?.(isMarked);
+  const bottom = after?.(isMarked);
+  const isShown = failure?.code === "WRONG_PASSWORD" || failure?.fields?.some((field) => field === "password" || ours.has(field));
   return (
     <form
       ref={form}
@@ -41,12 +50,13 @@ export function PasswordForm<T>({ lang, t, errors, submitLabel, before, after, a
         submit(() => action((field) => String(typed.get(field) ?? "")), onDone);
       }}
     >
-      {before?.(isWrong)}
+      {top}
       <AskPassword t={t} failure={failure} />
-      {after?.(isWrong)}
-      {failure && !failure.fields?.length && failure.code !== "WRONG_PASSWORD" && (
+      {bottom}
+      {failure && !isShown && (
         <p role="alert" className="font-medium">
-          {failureText(lang, errors, failure)}
+          {/* Nothing is marked, so "check the marked fields" would not help */}
+          {failureText(lang, errors, failure.code === "VALIDATION_FAILED" ? { ...failure, code: "BAD_REQUEST" } : failure)}
         </p>
       )}
       <button type="submit" className="btn btn-black self-start" aria-disabled={pending}>
