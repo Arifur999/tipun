@@ -5,6 +5,7 @@ import { formatNumber } from "@/lib/format";
 import { defineCopy, type Lang } from "@/lib/i18n";
 
 const notice = (lang: Lang) => formatNumber(lang, POLICY.noticeDays);
+const reopen = (lang: Lang) => formatNumber(lang, POLICY.reopenDays);
 const months = (lang: Lang) => formatNumber(lang, POLICY.liabilityMonths);
 
 /** The rules for using Tipun. A draft until POLICY_SINCE is set. */
@@ -103,7 +104,8 @@ export const termsCopy = defineCopy<Policy>({
       closing: {
         title: "অ্যাকাউন্ট বন্ধ করা",
         points: [
-          "আপনি যেকোনো সময় আমাদের লিখে অ্যাকাউন্ট বন্ধ করতে পারেন।",
+          "আপনি যেকোনো সময় প্যানেলের “নিরাপত্তা” পেজ থেকে অ্যাকাউন্ট বন্ধ করতে পারেন। আগে চলতে থাকা কাজ শেষ বা বাতিল হতে হবে।",
+          `বন্ধ করার ${reopen("bn")} দিনের মধ্যে আমাদের লিখলে আবার চালু করা যায়।`,
           `আমরা Tipun বন্ধ করলে কমপক্ষে ${notice("bn")} দিন আগে জানাব।`,
           "ব্যালেন্সে টাকা থাকলে কী হবে, রিফান্ড পলিসিতে লেখা আছে।",
         ],
@@ -221,7 +223,8 @@ export const termsCopy = defineCopy<Policy>({
       closing: {
         title: "Closing an account",
         points: [
-          "You can close your account at any time by writing to us.",
+          "You can close your account at any time on the “Security” page of your panel. What is under way has to be finished or cancelled first.",
+          `Write to us within ${reopen("en")} days and we open it again.`,
           `If we shut Tipun down, we tell you at least ${notice("en")} days ahead.`,
           "The refund policy says what happens to money left in your balance.",
         ],

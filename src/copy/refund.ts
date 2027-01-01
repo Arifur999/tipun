@@ -58,7 +58,7 @@ export const refundCopy = defineCopy<Policy>({
       },
       how: {
         title: "কীভাবে চাইবেন",
-        text: "অ্যাকাউন্টের মোবাইল নম্বর বা ইমেইল থেকে আমাদের লিখুন।",
+        text: "প্যানেলের “জমা-খরচের হিসাব” পেজে “টাকা ফেরত নিন” চাপুন। লগইন করতে না পারলে অ্যাকাউন্টের মোবাইল নম্বর বা ইমেইল থেকে আমাদের লিখুন, আর জানান:",
         points: ["কোন রিচার্জ, তার রসিদ নম্বর", "কত টাকা ফেরত চান", "পেমেন্টের ট্রানজেকশন নম্বর"],
         note: "পাসওয়ার্ড, PIN বা OTP আমরা কখনো চাই না। কেউ চাইলে দেবেন না।",
       },
@@ -122,7 +122,7 @@ export const refundCopy = defineCopy<Policy>({
       },
       how: {
         title: "How to ask",
-        text: "Write to us from the mobile number or email of your account.",
+        text: "Press “Get money back” on the page “Money in and out” of your panel. If you cannot log in, write to us from the mobile number or email of your account, and tell us:",
         points: ["The receipt number of the recharge", "How much you want back", "The transaction number of the payment"],
         note: "We never ask for a password, PIN or OTP. Do not give them to anyone who does.",
       },

@@ -5,6 +5,7 @@ import { formatNumber } from "@/lib/format";
 import { defineCopy, type Lang } from "@/lib/i18n";
 
 const answer = (lang: Lang) => formatNumber(lang, POLICY.answerDays);
+const reopen = (lang: Lang) => formatNumber(lang, POLICY.reopenDays);
 const notice = (lang: Lang) => formatNumber(lang, POLICY.noticeDays);
 
 /** What we keep about people and for how long. A draft until POLICY_SINCE is set. The days in `keep` come from cleanup.ts and auth.ts in the API. */
@@ -78,7 +79,7 @@ export const privacyCopy = defineCopy<Policy>({
           ["যাঁরা SMS বন্ধ করেছেন, তাঁদের নম্বর", "যতদিন অ্যাকাউন্ট আছে, যাতে আবার ভুলে পাঠানো না হয়"],
           ["ক্যাম্পেইন, এলাকার অর্ডার, SMS আর কল, টাকার হিসাব, কাজের লগ, যাচাই হওয়া কাগজ", "যতদিন অ্যাকাউন্ট আছে"],
         ],
-        note: `অ্যাকাউন্ট বন্ধ করতে আমাদের লিখুন। টাকার হিসাব আর কাজের লগ, তার সাথে আপনার নাম ও নম্বর, আর আইনে যা রাখতে হয়, ${POLICY_GAPS.bn.keepRecords} থাকবে। বাকিটা মুছে দেব।`,
+        note: `প্যানেলের “নিরাপত্তা” পেজ থেকে অ্যাকাউন্ট বন্ধ করা যায়। ${reopen("bn")} দিন পর তালিকা, লেখা, রেকর্ডিং, কাগজ আর পাঠানোর হিসাব মুছে যায়। টাকার হিসাব আর কাজের লগ, এলাকার অর্ডারের সংখ্যা আর দাম, তার সাথে আপনার ও ব্যবসার নাম আর নম্বর, আর আইনে যা রাখতে হয়, ${POLICY_GAPS.bn.keepRecords} থাকবে।`,
       },
       cookies: {
         title: "কুকি",
@@ -209,7 +210,7 @@ export const privacyCopy = defineCopy<Policy>({
           ["Numbers of people who stopped the SMS", "As long as you have the account, so that nothing is sent to them by mistake"],
           ["Campaigns, orders by area, SMS and calls, money records, the activity log and papers that passed the check", "As long as you have the account"],
         ],
-        note: `Write to us to close your account. Money records and the activity log, with your name and number, and whatever the law makes us keep stay for ${POLICY_GAPS.en.keepRecords}. We delete the rest.`,
+        note: `You can close your account on the “Security” page of your panel. After ${reopen("en")} days your lists, texts, recordings, papers and what you sent are deleted. Money records, the activity log, and the numbers and prices of orders by area stay for ${POLICY_GAPS.en.keepRecords}, with your name, the name of your business and your number, and so does whatever the law makes us keep.`,
       },
       cookies: {
         title: "Cookies",
