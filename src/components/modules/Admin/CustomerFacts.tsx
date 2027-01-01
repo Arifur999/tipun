@@ -14,6 +14,7 @@ export async function CustomerFacts({ customer }: { customer: CustomerDetail }) 
       <Facts
         rows={[
           { name: t.balance, value: <strong className="num text-xl">{formatMoney(lang, customer.balance)}</strong> },
+          { name: t.refundable, value: formatMoney(lang, customer.refundable) },
           { name: t.month, value: formatMoney(lang, customer.spentThisMonth) },
           ...customer.prices.map(({ service, usual, own }) => ({
             name: copy.prices.services[service],

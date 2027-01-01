@@ -52,7 +52,7 @@ export default async function CustomerPage({ params }: PageProps<"/[lang]/admin/
             </Link>
           </div>
         </div>
-        {customer.suspendedAt && <SuspendedCard {...words} id={customer.id} since={customer.suspendedAt} />}
+        {customer.suspendedAt && <SuspendedCard {...words} customer={customer} since={customer.suspendedAt} />}
         <div className="row items-start gap-5">
           <CustomerFacts customer={customer} />
           <CustomerChanges {...words} customer={customer} />

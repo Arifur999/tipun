@@ -44,7 +44,7 @@ export async function CustomerTable({ tab, page, find }: { tab: CustomerTab; pag
             cells: [
               <span key="name" className="row gap-2">
                 <CustomerLink lang={lang} customer={customer} />
-                {customer.suspendedAt && <span className="chip chip-ink">{t.suspended}</span>}
+                {customer.suspendedAt && <span className="chip chip-ink">{customer.closedAt ? t.left : t.suspended}</span>}
               </span>,
               t.levels[customer.level],
               formatMoney(lang, customer.balance),
