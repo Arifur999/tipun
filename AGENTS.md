@@ -46,13 +46,15 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - A Super Admin says no only with a reason (`ReasonForm`). What touches money, prices or access goes through `PasswordForm`.
 - Pages that need a checked NID show `KycNotice`. The API decides what is open (`business.level`); the website only explains it.
 - Text boxes with a `value` use `useEarlyText` (`Field` does), so words typed before the page is ready are kept.
-- A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser.
+- A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser. "Now" is the moment the button is pressed, not the moment the page was opened.
 - The warning after a harmful text (`WarningNotice`) says what was wrong and that the account can be banned. No text for customers may say that one of us reads, reviews or watches what they send.
-- `/admin/customers/[id]/messages` is written in the log when it opens, so only a plain `<a>` leads there.
+- `/admin/customers/[id]/messages` is written in the log when it opens, so only a plain `<a>` leads there. A search on `/admin/numbers` is written down too.
 - An order by area (`/dashboard/areas`) shows the price before anything is paid, and says yes to exactly that price. Never promise that everyone in an area is reached.
+- A bank transfer can come after its recharge was cancelled. Then a Super Admin finds it by its number on `/admin/recharges` and adds it there.
 - Money goes back the way it came in. No form asks for a number or an account to send it to, because a stolen login would then empty the balance.
 - `POLICY.reopenDays` is `REOPEN_DAYS` in the API. Change both together.
 - A row in `CustomerChanges` that goes away once its work is done belongs in the `value` of the `FocusOnChange` there, or the cursor is lost with it.
+- Links in mails carry their token behind a `#`, so no server sees it. The page reads it when its button is pressed (`lib/linkToken`).
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.
 - A new API key, webhook secret, app secret or backup code lives only in the state of the component that shows it, through `useUntilLeave`, because Next.js keeps a page that was left. Never in a URL, a cookie, storage or a log.

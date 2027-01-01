@@ -20,11 +20,12 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/forgot-password`, `/reset-password`       | Ask for a link by mail, set a new password                                                            |
 | `/confirm-email`                            | Opens from the mail after sign up                                                                     |
 | `/dashboard`                                | The customer panel. The account, the balance and the campaign that is running now                     |
-| `/dashboard/recharge`                       | Add money to the balance, with a receipt for each payment                                             |
+| `/dashboard/recharge`                       | Add money to the balance, with a receipt for each payment, and an SMS when it runs low                |
 | `/dashboard/kyc`                            | Hand in the NID and the business papers, and see where they are                                       |
 | `/dashboard/security`                       | Stop all sending, the limit for a day, password, email, authenticator app, devices and activity       |
 | `/dashboard/balance`                        | Everything that came in or went out                                                                   |
 | `/dashboard/balance/payouts`                | Ask back money that was not spent, and see where it is                                                |
+| `/dashboard/messages`                       | Every SMS, code and call that went out, by day, kind or number                                        |
 | `/dashboard/campaigns`                      | Every campaign: running, coming up, finished and drafts                                               |
 | `/dashboard/campaigns/new`                  | Pick a list, a text, a time and a call for whoever does not reply, see the exact cost and start       |
 | `/dashboard/campaigns/[id]`                 | The report: who confirmed, who said no, who wants a call, who did not reply, and an Excel file        |
@@ -35,12 +36,13 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/dashboard/api-keys/[id]`                  | One key: its name, the servers it works from and its daily limit                                      |
 | `/admin`                                    | For a Super Admin: sales, cost and profit, what waits for a look, and the button that stops everyone  |
 | `/admin/kyc`, `/admin/kyc/[id]`             | Compare the papers with what the customer typed, then approve or send back                            |
-| `/admin/recharges`                          | Match bank transfers with the bank statement                                                          |
+| `/admin/recharges`                          | Match bank transfers with the bank statement, and find any recharge                                   |
 | `/admin/payouts`                            | Money customers want back: send it the way it came in, then write that down                           |
 | `/admin/campaigns`                          | Read campaigns that look like spam before they go out, and choose what holds one back                 |
 | `/admin/voices`                             | Listen to recordings before calls may play them, and take an approval back                            |
 | `/admin/areas`                              | Orders by area: give a price, and write down how many people were reached                             |
 | `/admin/watch`                              | Accounts that tried to send a threat or a scam: let go, warn or ban                                   |
+| `/admin/numbers`                            | Who sent something to a number, for someone who complains                                             |
 | `/admin/customers`, `/admin/customers/[id]` | Find a customer, correct a balance, a number or a name, agree on a price, suspend or close an account |
 | `/admin/prices`                             | What we buy and sell at. New prices start at midnight                                                 |
 | `/admin/log`                                | Who did what and when                                                                                 |
