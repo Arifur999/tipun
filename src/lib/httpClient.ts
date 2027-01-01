@@ -49,8 +49,11 @@ async function problemIn(res: Response, call: string) {
   });
 }
 
+/** How long we wait for an answer */
+const USUAL_WAIT = 15_000;
+
 /** Calls the Tipun API from our server. Anything but a success is thrown as an ApiError. */
-async function send(method: Method, path: string, body?: unknown): Promise<Response> {
+async function send(method: Method, path: string, body?: unknown, wait = USUAL_WAIT): Promise<Response> {
   const { apiUrl, webAppKey, knowsVisitor } = getEnv();
   const visitor = await visitorHeaders(knowsVisitor);
   // What someone searched for can be a phone number, and those do not belong in our log
@@ -68,7 +71,7 @@ async function send(method: Method, path: string, body?: unknown): Promise<Respo
       headers: { ...visitor, "x-web-key": webAppKey, ...(type && { "content-type": type }) },
       body: content,
       cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(wait),
     });
   } catch (error) {
     // While it prepares a page, Next.js stops a request with an error of its own. That one is not an outage.
@@ -81,8 +84,8 @@ async function send(method: Method, path: string, body?: unknown): Promise<Respo
   return res;
 }
 
-async function http<T>(method: Method, path: string, body?: unknown): Promise<ApiResponse<T>> {
-  const res = await send(method, path, body);
+async function http<T>(method: Method, path: string, body?: unknown, wait?: number): Promise<ApiResponse<T>> {
+  const res = await send(method, path, body, wait);
   const json = (await res.json()) as ApiResponse<T>;
   const newCookies = res.headers.getSetCookie();
   if (newCookies.length > 0) {
@@ -106,7 +109,8 @@ export const httpClient = {
     const { headers, body } = await send("GET", path);
     return { type: headers.get("content-type") ?? "application/octet-stream", body };
   },
-  post: async <T>(path: string, body?: unknown) => (await http<T>("POST", path, body ?? {})).data as T,
+  /** `wait` is for the few calls that need longer than usual, in milliseconds */
+  post: async <T>(path: string, body?: unknown, wait?: number) => (await http<T>("POST", path, body ?? {}, wait)).data as T,
   put: async <T>(path: string, body: unknown) => (await http<T>("PUT", path, body)).data as T,
   remove: async (path: string) => {
     await http("DELETE", path);
