@@ -127,7 +127,9 @@ export interface Watched {
   times: number;
   /** How often we warned or suspended them before */
   before: number;
-  /** The newest few */
+  /** When they last tried. A decision counts for everything up to then. */
+  seenAt: string | null;
+  /** Everything that waits for a decision, threats first. Of what is closed only the newest few. */
   flags: Flag[];
 }
 

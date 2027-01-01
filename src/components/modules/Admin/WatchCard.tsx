@@ -27,9 +27,9 @@ export function WatchCard({ customer, isOpen, ...words }: WatchCardProps) {
   const router = useRouter();
   const { lang, t } = words;
   const { business, owner, heldAt, suspendedAt, times, before, flags } = customer;
-  const { id, name } = business;
   // What is on the screen. Something that came in later is not decided with it.
-  const seenAt = flags[0]?.lastAt ?? "";
+  const seenAt = customer.seenAt ?? "";
+  const { id, name } = business;
   const labels = { fine: t.watch.fine, warn: t.watch.warn.label, ban: t.watch.ban.label };
   const [picked, setPicked] = useUntilLeave<keyof typeof labels | null>(null);
   const choices = suspendedAt ? (["fine", "warn"] as const) : (["fine", "warn", "ban"] as const);
