@@ -27,6 +27,8 @@ export const docsCopy = defineCopy({
       check: "মানুষটা যে কোড লিখলেন, সেটা মেলান",
       rules:
         "একটা কোড ৫ মিনিট চলে, একবারই কাজ করে, আর ৫ বার ভুল হলে বন্ধ হয়ে যায়। এক নম্বরে ১০ মিনিটে ৫টা আর দিনে ২০টার বেশি কোড যায় না। টেস্ট key দিয়ে কোড হয় 12345678-এর প্রথম সংখ্যাগুলো: ৬ সংখ্যার হলে 123456।",
+      reasons:
+        "না মিললে `reason` বলে কেন: `wrong_code`, `expired` (৫ মিনিট পার), `already_used` (আগেই কাজে লেগেছে) বা `too_many_tries` (৫ বার ভুল)। `wrong_code` ছাড়া বাকিগুলোতে নতুন কোড পাঠান।",
     },
     balance: "রিচার্জ করার সময় হলো কি না, নিজের সফটওয়্যার থেকেই দেখে নিন। টেস্ট key দিয়ে সবসময় 100.00 আসে।",
     call: {
@@ -106,6 +108,8 @@ export const docsCopy = defineCopy({
       check: "Check the code the person typed",
       rules:
         "A code works for 5 minutes, works once, and closes after 5 wrong tries. One number gets at most 5 codes in 10 minutes and 20 a day. With a test key the code is the first digits of 12345678, so 123456 for a code of 6.",
+      reasons:
+        "When it does not match, `reason` says why: `wrong_code`, `expired` (5 minutes are over), `already_used` or `too_many_tries` (5 wrong ones). Send a new code for all of them but `wrong_code`.",
     },
     balance: "Let your own software see when it is time to recharge. With a test key it is always 100.00.",
     call: {

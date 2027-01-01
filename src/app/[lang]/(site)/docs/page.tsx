@@ -63,6 +63,9 @@ export default async function DocsPage() {
           <h3 className="text-[17px] font-semibold">{t.otp.check}</h3>
           <CodeBlock code={samples.verify} />
           <CodeBlock code={samples.verifyReply} />
+          <p>
+            <CodeText>{t.otp.reasons}</CodeText>
+          </p>
           <p className="text-muted">{t.otp.rules}</p>
         </DocsSection>
         <DocsSection id="balance" title={t.menu.balance} endpoints={["GET /v1/balance"]}>
