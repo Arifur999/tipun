@@ -14,6 +14,7 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/`                                         | Home: what it does, a sample campaign, API samples, prices, safety, questions                        |
 | `/pricing`                                  | Monthly cost calculator and the rate table                                                           |
 | `/docs`                                     | How to send SMS and codes and make calls with the API, and how to check a webhook                    |
+| `/terms`, `/privacy`, `/refund`             | What customers agree to, what we keep about people, when money comes back. A draft for now           |
 | `/signup`                                   | Open an account: form, then a code sent to the mobile                                                |
 | `/login`                                    | Password, then a code. A device can be remembered for 30 days                                        |
 | `/forgot-password`, `/reset-password`       | Ask for a link by mail, set a new password                                                           |
