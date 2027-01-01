@@ -11,6 +11,7 @@ import type {
   LogTab,
   PayoutToSend,
   Price,
+  RechargeTab,
   RechargeToCheck,
   RuleSwitch,
   SentText,
@@ -65,7 +66,7 @@ export const adminService = {
   paper: ({ id, kind }: z.output<typeof paperSchema>) => httpClient.getFile(`${at("kyc", id)}/files/${kind}`),
   decide: ({ id, ...decision }: DecideInput) => httpClient.post<undefined>(`${at("kyc", id)}/decide`, decision),
 
-  recharges: (tab: WorkTab, page: number) => httpClient.getPage<RechargeToCheck>("/admin/recharges", { tab, page }),
+  recharges: (tab: RechargeTab, find: string, page: number) => httpClient.getPage<RechargeToCheck>("/admin/recharges", { tab, find, page }),
   acceptRecharge: ({ id, ...payment }: AcceptInput) => httpClient.post<undefined>(`${at("recharges", id)}/accept`, payment),
   closeRecharge: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("recharges", id)}/close`, { reason }),
 

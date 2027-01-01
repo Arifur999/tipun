@@ -7,25 +7,30 @@ import { formatDateTime, formatMoney } from "@/lib/format";
 import type { RechargeToCheck } from "@/types/admin.types";
 import { CustomerLink } from "./CustomerLink";
 
-export async function DoneRecharges({ recharges }: { recharges: RechargeToCheck[] }) {
+/** Recharges one below the other, without anything to decide. */
+export async function RechargeRows({ label, recharges }: { label: string; recharges: RechargeToCheck[] }) {
   const { lang, t } = await getCopy(adminCopy);
   const wallet = walletCopy[lang];
   return (
     <section className="card min-w-0">
       <DataTable
-        label={t.recharges.tabs.done}
+        label={label}
         columns={[
           { name: t.customer },
+          { name: wallet.code },
           { name: wallet.date },
           { name: wallet.paidBy },
           { name: wallet.amount, end: true },
           { name: t.recharges.reference },
           { name: wallet.statusTitle },
         ]}
-        rows={recharges.map(({ id, business, settledAt, createdAt, method, amount, paidAmount, supplierRef, status }) => ({
+        rows={recharges.map(({ id, code, business, settledAt, createdAt, method, amount, paidAmount, supplierRef, status }) => ({
           id,
           cells: [
             <CustomerLink key="name" lang={lang} customer={business} />,
+            <span key="code" className="font-mono text-sm">
+              {code}
+            </span>,
             formatDateTime(lang, settledAt ?? createdAt),
             wallet.methods[method],
             formatMoney(lang, paidAmount ?? amount),

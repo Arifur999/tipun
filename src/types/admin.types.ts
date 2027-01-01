@@ -32,6 +32,9 @@ export interface Today {
 /** The lists that need a decision and the ones that had it */
 export const WORK_TABS = ["waiting", "done"] as const;
 export type WorkTab = (typeof WORK_TABS)[number];
+/** "all" also holds what a payment company decided */
+export const RECHARGE_TABS = [...WORK_TABS, "all"] as const;
+export type RechargeTab = (typeof RECHARGE_TABS)[number];
 
 export interface Check {
   id: string;
