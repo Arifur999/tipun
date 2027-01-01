@@ -47,8 +47,9 @@ export const signupCodeSchema = z.object({ signupId: z.uuid(), code: codeSchema 
 export const loginSchema = z.object({ identifier: z.string().trim().min(1).max(254), password });
 export const loginCodeSchema = z.object({ code: secondCodeSchema, rememberDevice: z.boolean() });
 export const emailSchema = z.object({ email });
-export const newPasswordSchema = z.object({ token: z.string().max(200), password: newPassword });
-export const tokenSchema = z.object({ token: z.string().max(200) });
+const token = z.string().regex(/^[\w-]{10,200}$/);
+export const newPasswordSchema = z.object({ token, password: newPassword });
+export const tokenSchema = z.object({ token });
 export const nothingSchema = z.undefined();
 
 export type SignupInput = z.input<typeof signupSchema>;

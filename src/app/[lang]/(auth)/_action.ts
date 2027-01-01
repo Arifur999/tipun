@@ -2,6 +2,7 @@
 
 import { attempt } from "@/lib/action";
 import { authService } from "@/services/auth.services";
+import type { ActionResult } from "@/types/api.types";
 import {
   emailSchema,
   loginCodeSchema,
@@ -18,6 +19,12 @@ import {
   type SignupCodeInput,
 } from "@/zod/auth.validation";
 
+/** A link that lost its end on the way here is as good as an old one. */
+async function withLink<T>(answer: Promise<ActionResult<T>>): Promise<ActionResult<T>> {
+  const result = await answer;
+  return !result.success && result.fields?.includes("token") ? { success: false, code: "LINK_EXPIRED" } : result;
+}
+
 /** The form is unknown here: the page sends whatever was typed and picked, and the schema decides. */
 export const startSignupAction = async (form: unknown) => attempt(signupSchema, form, authService.startSignup);
 
@@ -31,8 +38,8 @@ export const resendLoginCodeAction = async () => attempt(nothingSchema, undefine
 
 export const finishLoginAction = async (form: LoginCodeInput) => attempt(loginCodeSchema, form, authService.finishLogin);
 
-export const confirmEmailAction = async (token: string) => attempt(tokenSchema, { token }, (data) => authService.confirmEmail(data.token));
+export const confirmEmailAction = async (token: string) => withLink(attempt(tokenSchema, { token }, (data) => authService.confirmEmail(data.token)));
 
 export const forgotPasswordAction = async (email: string) => attempt(emailSchema, { email }, (data) => authService.forgotPassword(data.email));
 
-export const resetPasswordAction = async (form: NewPasswordInput) => attempt(newPasswordSchema, form, authService.resetPassword);
+export const resetPasswordAction = async (form: NewPasswordInput) => withLink(attempt(newPasswordSchema, form, authService.resetPassword));
