@@ -31,7 +31,8 @@ export function ListenButton({ src, label, about, failedText }: ListenButtonProp
     setState("loading");
     const before = timesLeft.current;
     const loaded = await fetch(src)
-      .then((res) => (res.ok ? res.blob() : null))
+      // Whoever was logged out meanwhile gets the login page here
+      .then((res) => (res.ok && res.headers.get("Content-Type")?.startsWith("audio/") ? res.blob() : null))
       .catch(() => null);
     // Whoever left while it was loading does not want to hear it later
     if (timesLeft.current !== before) return setState("idle");

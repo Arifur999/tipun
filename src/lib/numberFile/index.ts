@@ -12,7 +12,7 @@ export async function readNumberFile(file: File) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   // How .xls files start, and .xlsx files with a password
   if (startsWith(bytes, [0xd0, 0xcf, 0x11, 0xe0])) throw new NumberFileError("OLD_EXCEL");
-  const isZip = startsWith(bytes, [0x50, 0x4b]);
+  const isZip = startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]);
   return findPeople(isZip ? (await import("./xlsx")).readXlsx(bytes) : readCsv(decodeText(bytes)));
 }
 
