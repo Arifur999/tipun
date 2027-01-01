@@ -27,6 +27,8 @@ export const setLimitAction = async (form: LimitInput) => attempt(limitSchema, f
 export const changePasswordAction = async (form: ChangePasswordInput) => attempt(changePasswordSchema, form, accountService.changePassword);
 export const changeEmailAction = async (form: ChangeEmailInput) => attempt(changeEmailSchema, form, accountService.changeEmail);
 
+export const closeAccountAction = async (form: PasswordOnlyInput) => attempt(passwordOnlySchema, form, accountService.close);
+
 export const logOutOthersAction = async () => attempt(nothingSchema, undefined, accountService.logOutOthers);
 export const logOutOneAction = async (device: IdInput) => attempt(idSchema, device, accountService.logOutOne);
 

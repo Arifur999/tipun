@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActivityCard } from "@/components/modules/Security/ActivityCard";
+import { CloseCard } from "@/components/modules/Security/CloseCard";
 import { DevicesCard } from "@/components/modules/Security/DevicesCard";
 import { LimitCard } from "@/components/modules/Security/LimitCard";
 import { LoginCard } from "@/components/modules/Security/LoginCard";
@@ -59,6 +60,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/
       </div>
       <DevicesCard account={account} />
       {me.business && <ActivityCard page={readPage(page)} />}
+      {me.business?.role === "OWNER" && <CloseCard {...words} />}
     </div>
   );
 }

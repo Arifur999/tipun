@@ -95,7 +95,7 @@ export const errorsCopy = defineCopy({
     SENDING_HELD: "All sending is turned off for your account, because there were several tries to send texts that are not allowed.",
     ACCOUNT_LOCKED: "The code was wrong 5 times. Try again in 15 minutes.",
     TOO_MANY_TRIES: "Too many tries. Try again in {minutes} min.",
-    ACCOUNT_SUSPENDED: "This account is suspended. Please contact us.",
+    ACCOUNT_SUSPENDED: "This account is closed. Please contact us.",
     NOT_ALLOWED: "You are not allowed to do this.",
     NOT_FOUND: "We could not find this.",
     EMAIL_NOT_CONFIRMED: "Open the link we mailed you first, to confirm your email.",

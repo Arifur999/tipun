@@ -25,14 +25,16 @@ const backupCode = z
   .pipe(z.string().regex(/^[A-Za-z0-9]{5}-[A-Za-z0-9]{5}$/));
 export const secondCodeSchema = z.union([codeSchema, backupCode]);
 
+export const businessNameSchema = z
+  .string()
+  .trim()
+  .min(2)
+  .max(80)
+  .regex(/^[^\p{Cc}<>]+$/u);
+
 export const signupSchema = z.object({
   kind: z.enum(["OWN_BUSINESS", "SOFTWARE_COMPANY"]),
-  businessName: z
-    .string()
-    .trim()
-    .min(2)
-    .max(80)
-    .regex(/^[^\p{Cc}<>]+$/u),
+  businessName: businessNameSchema,
   phone: phoneSchema,
   email,
   password: newPassword,

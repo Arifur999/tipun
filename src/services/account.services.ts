@@ -10,6 +10,7 @@ export const accountService = {
   mine: () => httpClient.get<Account>("/account"),
   changePassword: (form: z.output<typeof changePasswordSchema>) => httpClient.post<undefined>("/account/password", form),
   changeEmail: (form: z.output<typeof changeEmailSchema>) => httpClient.post<{ sent: boolean }>("/account/email", form),
+  close: (form: z.output<typeof passwordOnlySchema>) => httpClient.post<undefined>("/account/close", form),
   logOutOthers: () => httpClient.remove("/account/devices"),
   logOutOne: ({ id }: IdInput) => httpClient.remove(`/account/devices/${encodeURIComponent(id)}`),
   startApp: async (form: z.output<typeof passwordOnlySchema>): Promise<AppSetup> => {
