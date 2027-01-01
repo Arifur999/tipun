@@ -9,6 +9,7 @@ import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
 import { leaveTo } from "@/lib/leaveTo";
 import type { BusinessKind } from "@/types/auth.types";
+import { AgreeText } from "./AgreeText";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
 import { Field } from "@/components/shared/Field";
@@ -90,7 +91,7 @@ export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy;
         <div>
           <label className="check">
             <input type="checkbox" name="acceptedTerms" aria-invalid={isWrong("acceptedTerms") || undefined} aria-describedby={`${kindLabel}-terms`} />
-            {t.promise}
+            <AgreeText lang={lang} t={t} />
           </label>
           <p id={`${kindLabel}-terms`} className="text-sm font-semibold">
             {isWrong("acceptedTerms") && wrong.acceptedTerms}
