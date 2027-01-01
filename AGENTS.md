@@ -57,6 +57,8 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - The QR code for the authenticator app is drawn on our server (`lib/qrCode`). Never send a secret to an outside QR service.
 - A live API key, the webhook and what we decide about a suspicious account ask for the password too (`AskPassword`, `PasswordForm`). A ban and turning something off never do.
 - A busy button gets `aria-disabled`, never `disabled`, which would take the cursor away. `useSubmit` ignores a second press; anything else a button does has to check `pending` itself.
+- `/terms`, `/privacy` and `/refund` promise what the code does. When the API keeps something else, keeps it longer (`lib/cleanup.ts`) or gives money back in another way, change `src/copy/privacy.ts` or `src/copy/refund.ts` with it. The pages are a draft until the owner sets `POLICY_SINCE` in `src/data/policy.ts`. What only the owner or a lawyer can decide stays in `[ ]` there, never make it up.
+- The privacy page says in general words that texts can be checked against our rules. No other text for customers goes further than that.
 - `/docs` says exactly what the API does. When `/v1` changes, change `src/copy/docs.ts` and `src/data/codeSamples.ts` with it.
 - Import zod from `@/lib/zod`. Never `console.*`.
 - This repo is public. No password, API key, `.env` file or customer data in a commit.
