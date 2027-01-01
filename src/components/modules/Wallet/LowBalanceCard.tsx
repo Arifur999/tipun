@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import { setLowBalanceAction } from "@/app/[lang]/dashboard/recharge/_action";
 import { Field } from "@/components/shared/Field";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { WalletCopy } from "@/copy/wallet";
 import { useFocusProblem } from "@/hooks/useFocusProblem";
 import { useSubmit } from "@/hooks/useSubmit";
+import { useUntilLeave } from "@/hooks/useUntilLeave";
 import { failureText } from "@/lib/failureText";
 import { formatMoney, formatTaka } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
@@ -16,7 +17,7 @@ import { MAX_LOW_BALANCE, readAmount } from "@/zod/wallet.validation";
 /** Below which balance the owner wants an SMS. */
 export function LowBalanceCard({ lang, t, errors, lowBalance }: { lang: Lang; t: WalletCopy; errors: ErrorsCopy; lowBalance: string | null }) {
   const router = useRouter();
-  const [said, setSaid] = useState("");
+  const [said, setSaid] = useUntilLeave("");
   const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
 
