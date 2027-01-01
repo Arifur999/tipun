@@ -503,7 +503,7 @@ export const adminCopy = defineCopy({
       publicText: "src/data/rates.ts ফাইলে দাম বদলে ওয়েবসাইট আবার ছাড়ুন।",
     },
     log: {
-      text: "কে কখন কী করল। এই লগ কেউ মুছতে বা বদলাতে পারে না, আপনিও না।",
+      text: "কে কখন কী করল। এই লগ কেউ মুছতে বা বদলাতে পারে না, আপনিও না। Excel ফাইলে সবচেয়ে নতুন ৫,০০০টা থাকে।",
       tabs: { all: "সব", team: "আমরা", login: "লগইন", kyc: "যাচাই", money: "টাকা", sending: "পাঠানো" },
       none: "এখানে কিছু নেই।",
       when: "কখন",
@@ -1050,7 +1050,7 @@ export const adminCopy = defineCopy({
       publicText: "Change the prices in src/data/rates.ts and publish the website again.",
     },
     log: {
-      text: "Who did what and when. Nobody can delete or change this log, not even you.",
+      text: "Who did what and when. Nobody can delete or change this log, not even you. The Excel file holds the newest 5,000 lines.",
       tabs: { all: "All", team: "Us", login: "Login", kyc: "Identity", money: "Money", sending: "Sending" },
       none: "Nothing here.",
       when: "When",
