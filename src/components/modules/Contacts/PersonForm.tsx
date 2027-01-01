@@ -48,6 +48,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
             maxLength={MAX_NAME}
             value={person.name}
             onChange={(event) => setPerson({ ...person, name: event.target.value })}
+            problem={isWrong("name") && t.nameProblem}
           />
         </div>
         <div className="min-w-0 flex-[1_1_200px]">
@@ -67,7 +68,7 @@ export function PersonForm({ lang, t, errors, listId }: { lang: Lang; t: Contact
           {t.add}
         </button>
       </form>
-      {failure && !isWrong("phone") && !alreadyIn && (
+      {failure && !isWrong("name") && !isWrong("phone") && !alreadyIn && (
         <p role="alert" className="font-medium">
           {failureText(lang, errors, failure)}
         </p>

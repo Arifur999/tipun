@@ -5,10 +5,17 @@ export const MAX_PEOPLE = 10_000;
 export const MAX_NAME = 60;
 export const MAX_LIST_NAME = 80;
 
-const personName = z.string().trim().max(MAX_NAME);
+/** The same signs as in the API: a name ends up inside an SMS. */
+const words = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .regex(/^[^\p{Cc}<>]*$/u);
+const personName = words(MAX_NAME);
 
 export const saveListSchema = z.object({
-  name: z.string().trim().min(1).max(MAX_LIST_NAME),
+  name: words(MAX_LIST_NAME).min(1),
   people: z
     .array(z.object({ name: personName, phone: z.string().max(20) }))
     .min(1)

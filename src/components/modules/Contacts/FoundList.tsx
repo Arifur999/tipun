@@ -30,7 +30,7 @@ interface FoundListProps {
 /** What is in the file, before anything is saved. */
 export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: FoundListProps) {
   const [name, setName] = useState(() => cleanName(file.replace(/\.[^.]+$/, ""), MAX_LIST_NAME));
-  const { pending, failure, submit } = useSubmit();
+  const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
   const count = (value: number) => formatNumber(lang, value);
   const nameTaken = failure?.code === "ALREADY_EXISTS";
@@ -72,9 +72,9 @@ export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: F
         maxLength={MAX_LIST_NAME}
         value={name}
         onChange={(event) => setName(event.target.value)}
-        problem={(nameTaken && t.nameTaken) || (!name.trim() && t.nameNeeded)}
+        problem={(nameTaken && t.nameTaken) || (!name.trim() && t.nameNeeded) || (isWrong("name") && t.nameProblem)}
       />
-      {failure && !nameTaken && (
+      {failure && !nameTaken && !isWrong("name") && (
         <p role="alert" className="font-medium">
           {failureText(lang, errors, failure)}
         </p>
