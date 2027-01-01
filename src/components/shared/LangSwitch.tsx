@@ -12,7 +12,7 @@ export function LangSwitch({ lang, label, className = "" }: { lang: Lang; label:
   const { path } = splitPath(usePathname());
   const router = useRouter();
 
-  /** Carries ?token=... and #sms along. The link itself has only the path, so the page can be built ahead of time. */
+  /** Carries ?page=2 and #token=... along. The link itself has only the path, so the page can be built ahead of time. */
   const keepRest = (event: MouseEvent, href: string) => {
     const rest = window.location.search + window.location.hash;
     if (!rest || event.metaKey || event.ctrlKey || event.shiftKey) return;
