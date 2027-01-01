@@ -24,6 +24,12 @@ export const apiKeysCopy = defineCopy({
     turnOn: "আবার চালু করুন",
     turnOnText: "চালু করলেই এই key দিয়ে আবার আসল SMS আর কল যাবে, টাকাও কাটবে। তাই পাসওয়ার্ড লাগে।",
     no: "না",
+    remove: {
+      title: "key মুছে ফেলা",
+      text: "মুছে ফেললে এই key আর কখনো চালু করা যাবে না। এটা দিয়ে যা পাঠানো হয়েছে, তার হিসাব থাকবে।",
+      label: "মুছে ফেলুন",
+      sure: "হ্যাঁ, মুছে ফেলুন",
+    },
     change: "বদলান",
     form: {
       title: "নতুন key বানান",
@@ -120,6 +126,12 @@ export const apiKeysCopy = defineCopy({
     turnOn: "Turn on",
     turnOnText: "Once it is on, this key sends real SMS and calls again and costs money. That is why we ask for your password.",
     no: "No",
+    remove: {
+      title: "Remove this key",
+      text: "A key that was removed can never be turned on again. The record of what it sent stays.",
+      label: "Remove",
+      sure: "Yes, remove it",
+    },
     change: "Change",
     form: {
       title: "Make a new key",

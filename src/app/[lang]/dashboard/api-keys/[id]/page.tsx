@@ -4,6 +4,7 @@ import { EditKeyForm } from "@/components/modules/ApiKey/EditKeyForm";
 import { KeyReport } from "@/components/modules/ApiKey/KeyReport";
 import { KeySwitch } from "@/components/modules/ApiKey/KeySwitch";
 import { shortKey, spentText } from "@/components/modules/ApiKey/keyText";
+import { RemoveKeyCard } from "@/components/modules/ApiKey/RemoveKeyCard";
 import { TurnOnCard } from "@/components/modules/ApiKey/TurnOnCard";
 import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { apiKeysCopy } from "@/copy/apiKeys";
@@ -58,6 +59,7 @@ export default async function ApiKeyPage({ params }: PageProps<"/[lang]/dashboar
       {needsPassword && <TurnOnCard {...words} id={apiKey.id} />}
       <KeyReport kind={apiKey.kind} report={report} />
       <EditKeyForm {...words} apiKey={apiKey} />
+      {!apiKey.enabled && <RemoveKeyCard apiKey={apiKey} />}
     </div>
   );
 }
