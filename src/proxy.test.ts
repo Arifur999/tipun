@@ -24,11 +24,12 @@ describe("proxy", () => {
   });
 
   it("sends the panel to the login page without a login cookie", () => {
-    for (const path of ["/dashboard", "/dashboard/recharge?page=2", "/bn/dashboard"]) {
+    for (const path of ["/dashboard", "/dashboard/recharge?page=2", "/bn/dashboard", "/admin", "/admin/customers", "/bn/admin"]) {
       const response = visit(path);
       expect([response.status, response.headers.get("location")]).toEqual([307, "http://tipun.test/login"]);
     }
     expect(visit("/en/dashboard/recharge").headers.get("location")).toBe("http://tipun.test/en/login");
+    expect(visit("/en/admin/kyc").headers.get("location")).toBe("http://tipun.test/en/login");
     expect(visit("/dashboards").headers.get("location")).toBeNull();
   });
 
