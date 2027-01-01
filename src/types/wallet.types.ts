@@ -1,7 +1,7 @@
 export const METHODS = ["BKASH", "NAGAD", "CARD", "BANK"] as const;
 export type PaymentMethod = (typeof METHODS)[number];
 export type RechargeStatus = "PENDING" | "PAID" | "FAILED" | "CANCELLED";
-export type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "AREA" | "REFUND" | "ADJUSTMENT";
+export type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "AREA" | "REFUND" | "PAYOUT" | "ADJUSTMENT";
 
 /** What has a price of its own. BRAND_SMS is an SMS that shows the name of the business in place of a number. */
 export const SERVICES = ["SMS", "BRAND_SMS", "CALL_MINUTE"] as const;
@@ -10,6 +10,10 @@ export type Service = (typeof SERVICES)[number];
 /** Amounts arrive as text with both paisa digits, such as "1000.00". */
 export interface Wallet {
   balance: string;
+  /** How much of it can go back to the customer: what they paid in and did not spend */
+  refundable: string;
+  /** What they asked back already and did not get yet */
+  onTheWayBack: string | null;
   /** What one SMS and one minute of calling cost, and a price that starts later */
   prices: Record<Service, { now: string; next: { price: string; from: string } | null }>;
   minRecharge: number;
@@ -34,6 +38,24 @@ export interface RechargeDetail extends Recharge {
   bankAccount: string | null;
   /** True while no payment company is connected: our own page then has the buttons to pay or cancel */
   testPayment: boolean;
+}
+
+export type PayoutStatus = "WAITING" | "SENT" | "REFUSED";
+
+/** Money a customer wants back */
+export interface Payout {
+  id: string;
+  code: string;
+  amount: string;
+  status: PayoutStatus;
+  /** What the payment company took for it. Null until it is sent. */
+  fee: string | null;
+  /** The number of our payment to the customer */
+  reference: string | null;
+  /** Why it could not be sent */
+  reason: string | null;
+  createdAt: string;
+  settledAt: string | null;
 }
 
 export interface WalletEntry {

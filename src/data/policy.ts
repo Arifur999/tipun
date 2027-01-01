@@ -18,6 +18,8 @@ export const POLICY = {
   answerDays: 30,
   /** So many days ahead we tell about a big change */
   noticeDays: 30,
+  /** So long a closed account can be opened again. Then what it held is deleted. The same number as REOPEN_DAYS in the API. */
+  reopenDays: 30,
   /** For damage we cause we pay at most what the customer spent in so many months */
   liabilityMonths: 3,
 } as const;
