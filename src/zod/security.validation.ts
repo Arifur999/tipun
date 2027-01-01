@@ -1,20 +1,11 @@
 import { z } from "@/lib/zod";
 import { codeSchema, email, newPassword, password, secondCodeSchema } from "./auth.validation";
-import { readAmount } from "./wallet.validation";
+import { wholeTakaOrNone } from "./wallet.validation";
 
 const MAX_LIMIT = 10_000_000;
 
 /** What someone types for the most to spend in a day. An empty box is no limit. */
-const dailyLimit = z
-  .string()
-  .max(30)
-  .transform((text, context) => {
-    if (!text.trim()) return null;
-    const amount = readAmount(text);
-    if (amount !== null && amount >= 1 && amount <= MAX_LIMIT) return amount;
-    context.addIssue({ code: "custom" });
-    return z.NEVER;
-  });
+const dailyLimit = wholeTakaOrNone(MAX_LIMIT);
 
 export const passwordOnlySchema = z.object({ password });
 export const changePasswordSchema = z.object({ password, newPassword });

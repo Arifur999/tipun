@@ -1,10 +1,11 @@
 import { httpClient } from "@/lib/httpClient";
 import type { z } from "@/lib/zod";
 import type { Payout, Recharge, RechargeDetail, Wallet, WalletEntry } from "@/types/wallet.types";
-import type { payoutSchema, RechargeInput, TestPaymentInput } from "@/zod/wallet.validation";
+import type { lowBalanceSchema, payoutSchema, RechargeInput, TestPaymentInput } from "@/zod/wallet.validation";
 
 export const walletService = {
   get: () => httpClient.get<Wallet>("/wallet"),
+  setLowBalance: (form: z.output<typeof lowBalanceSchema>) => httpClient.put<undefined>("/wallet/low-balance", form),
   entries: (page: number) => httpClient.getPage<WalletEntry>("/wallet/entries", { page }),
   payouts: (page: number) => httpClient.getPage<Payout>("/wallet/payouts", { page }),
   askPayout: (form: z.output<typeof payoutSchema>) => httpClient.post<undefined>("/wallet/payouts", form),

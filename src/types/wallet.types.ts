@@ -10,6 +10,8 @@ export type Service = (typeof SERVICES)[number];
 /** Amounts arrive as text with both paisa digits, such as "1000.00". */
 export interface Wallet {
   balance: string;
+  /** Below this the owner gets an SMS. Null is never. */
+  lowBalance: string | null;
   /** How much of it can go back to the customer: what they paid in and did not spend */
   refundable: string;
   /** What they asked back already and did not get yet */

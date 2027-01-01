@@ -23,9 +23,25 @@ export function readAmount(text: string) {
 export const rechargeSchema = z.object({ amount: z.number().int().positive(), method: z.enum(METHODS), language: z.enum(LANGS) });
 export const testPaymentSchema = z.object({ id: z.uuid(), state: z.enum(["PAID", "CANCELLED"]) });
 
+/** Whole taka, or null for an empty box. The API knows how high it may be. */
+export const wholeTakaOrNone = (max: number) =>
+  z
+    .string()
+    .max(30)
+    .transform((text, context) => {
+      if (!text.trim()) return null;
+      const typed = readAmount(text);
+      if (typed !== null && typed >= 1 && typed <= max) return typed;
+      context.addIssue({ code: "custom" });
+      return z.NEVER;
+    });
+export const MAX_LOW_BALANCE = 100_000;
+export const lowBalanceSchema = z.object({ amount: wholeTakaOrNone(MAX_LOW_BALANCE) });
+
 /** The API knows how much can go back. */
 export const payoutSchema = z.object({ amount: taka, password });
 
 export type RechargeInput = z.input<typeof rechargeSchema>;
+export type LowBalanceInput = z.input<typeof lowBalanceSchema>;
 export type PayoutInput = z.input<typeof payoutSchema>;
 export type TestPaymentInput = z.input<typeof testPaymentSchema>;
