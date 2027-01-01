@@ -9,38 +9,43 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 
 ## Pages
 
-| Route                                       | What it is                                                                                           |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `/`                                         | Home: what it does, a sample campaign, API samples, prices, safety, questions                        |
-| `/pricing`                                  | Monthly cost calculator and the rate table                                                           |
-| `/docs`                                     | How to send SMS and codes and make calls with the API, and how to check a webhook                    |
-| `/terms`, `/privacy`, `/refund`             | What customers agree to, what we keep about people, when money comes back. A draft for now           |
-| `/signup`                                   | Open an account: form, then a code sent to the mobile                                                |
-| `/login`                                    | Password, then a code. A device can be remembered for 30 days                                        |
-| `/forgot-password`, `/reset-password`       | Ask for a link by mail, set a new password                                                           |
-| `/confirm-email`                            | Opens from the mail after sign up                                                                    |
-| `/dashboard`                                | The customer panel. The account, the balance and the campaign that is running now                    |
-| `/dashboard/recharge`                       | Add money to the balance, with a receipt for each payment                                            |
-| `/dashboard/kyc`                            | Hand in the NID and the business papers, and see where they are                                      |
-| `/dashboard/security`                       | Stop all sending, the limit for a day, password, email, authenticator app, devices and activity      |
-| `/dashboard/balance`                        | Everything that came in or went out                                                                  |
-| `/dashboard/campaigns`                      | Every campaign: running, coming up, finished and drafts                                              |
-| `/dashboard/campaigns/new`                  | Pick a list, a text, a time and a call for whoever does not reply, see the exact cost and start      |
-| `/dashboard/campaigns/[id]`                 | The report: who confirmed, who said no, who wants a call, who did not reply, and an Excel file       |
-| `/dashboard/voices`                         | Record or upload what people hear in a call, and see whether we approved it                          |
-| `/dashboard/contacts`                       | Upload number lists, see who is in them, and keep the people who asked to stop                       |
-| `/dashboard/api-keys`                       | API keys for the customer's own software, and the webhook that tells it what happened                |
-| `/dashboard/api-keys/[id]`                  | One key: its name, the servers it works from and its daily limit                                     |
-| `/admin`                                    | For a Super Admin: sales, cost and profit, what waits for a look, and the button that stops everyone |
-| `/admin/kyc`, `/admin/kyc/[id]`             | Compare the papers with what the customer typed, then approve or send back                           |
-| `/admin/recharges`                          | Match bank transfers with the bank statement                                                         |
-| `/admin/campaigns`                          | Read campaigns that look like spam before they go out, and choose what holds one back                |
-| `/admin/voices`                             | Listen to recordings before calls may play them, and take an approval back                           |
-| `/admin/customers`, `/admin/customers/[id]` | Find a customer, correct a balance, agree on a price, suspend an account                             |
-| `/admin/prices`                             | What we buy and sell at. New prices start at midnight                                                |
-| `/admin/log`                                | Who did what and when                                                                                |
-| `/admin/security`                           | How the Super Admin logs in. The other pages open once the authenticator app is on                   |
-| `/r/[code]`                                 | Opens from the link in an SMS: yes, no, or no more SMS from this business                            |
+| Route                                       | What it is                                                                                            |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `/`                                         | Home: what it does, a sample campaign, API samples, prices, safety, questions                         |
+| `/pricing`                                  | Monthly cost calculator and the rate table                                                            |
+| `/docs`                                     | How to send SMS and codes and make calls with the API, and how to check a webhook                     |
+| `/terms`, `/privacy`, `/refund`             | What customers agree to, what we keep about people, when money comes back. A draft for now            |
+| `/signup`                                   | Open an account: form, then a code sent to the mobile                                                 |
+| `/login`                                    | Password, then a code. A device can be remembered for 30 days                                         |
+| `/forgot-password`, `/reset-password`       | Ask for a link by mail, set a new password                                                            |
+| `/confirm-email`                            | Opens from the mail after sign up                                                                     |
+| `/dashboard`                                | The customer panel. The account, the balance and the campaign that is running now                     |
+| `/dashboard/recharge`                       | Add money to the balance, with a receipt for each payment                                             |
+| `/dashboard/kyc`                            | Hand in the NID and the business papers, and see where they are                                       |
+| `/dashboard/security`                       | Stop all sending, the limit for a day, password, email, authenticator app, devices and activity       |
+| `/dashboard/balance`                        | Everything that came in or went out                                                                   |
+| `/dashboard/balance/payouts`                | Ask back money that was not spent, and see where it is                                                |
+| `/dashboard/campaigns`                      | Every campaign: running, coming up, finished and drafts                                               |
+| `/dashboard/campaigns/new`                  | Pick a list, a text, a time and a call for whoever does not reply, see the exact cost and start       |
+| `/dashboard/campaigns/[id]`                 | The report: who confirmed, who said no, who wants a call, who did not reply, and an Excel file        |
+| `/dashboard/areas`                          | SMS or calls to people in one area: ask for a price, then say yes to it                               |
+| `/dashboard/voices`                         | Record or upload what people hear in a call, and see whether we approved it                           |
+| `/dashboard/contacts`                       | Upload number lists, see who is in them, and keep the people who asked to stop                        |
+| `/dashboard/api-keys`                       | API keys for the customer's own software, and the webhook that tells it what happened                 |
+| `/dashboard/api-keys/[id]`                  | One key: its name, the servers it works from and its daily limit                                      |
+| `/admin`                                    | For a Super Admin: sales, cost and profit, what waits for a look, and the button that stops everyone  |
+| `/admin/kyc`, `/admin/kyc/[id]`             | Compare the papers with what the customer typed, then approve or send back                            |
+| `/admin/recharges`                          | Match bank transfers with the bank statement                                                          |
+| `/admin/payouts`                            | Money customers want back: send it the way it came in, then write that down                           |
+| `/admin/campaigns`                          | Read campaigns that look like spam before they go out, and choose what holds one back                 |
+| `/admin/voices`                             | Listen to recordings before calls may play them, and take an approval back                            |
+| `/admin/areas`                              | Orders by area: give a price, and write down how many people were reached                             |
+| `/admin/watch`                              | Accounts that tried to send a threat or a scam: let go, warn or ban                                   |
+| `/admin/customers`, `/admin/customers/[id]` | Find a customer, correct a balance, a number or a name, agree on a price, suspend or close an account |
+| `/admin/prices`                             | What we buy and sell at. New prices start at midnight                                                 |
+| `/admin/log`                                | Who did what and when                                                                                 |
+| `/admin/security`                           | How the Super Admin logs in. The other pages open once the authenticator app is on                    |
+| `/r/[code]`                                 | Opens from the link in an SMS: yes, no, or no more SMS from this business                             |
 
 Every page is also there in English under `/en`.
 
