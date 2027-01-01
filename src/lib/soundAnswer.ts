@@ -1,4 +1,5 @@
 import "server-only";
+import { askedHere } from "@/lib/askedHere";
 import { ApiError, type httpClient } from "@/lib/httpClient";
 import { logger } from "@/lib/logger";
 import { idSchema, type IdInput } from "@/zod/id";
@@ -13,7 +14,7 @@ const refuse = (status: number) => new Response(null, { status, headers: { "Cach
 
 /** Passes on a recording. The API checks who asks. */
 export async function answerSound(request: Request, params: Promise<IdInput>, load: (voice: IdInput) => ReturnType<typeof httpClient.getFile>) {
-  if (request.headers.get("sec-fetch-site") === "cross-site") return refuse(403);
+  if (!askedHere(request)) return refuse(403);
   const voice = idSchema.safeParse(await params);
   if (!voice.success) return refuse(404);
   try {
