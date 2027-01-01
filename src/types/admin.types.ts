@@ -24,7 +24,17 @@ export interface Today {
   costUnknown: boolean;
   /** Who spent the most today */
   top: { id: string; name: string; kind: BusinessKind; spent: string }[];
-  waiting: { kyc: number; oldestKyc: string | null; campaigns: number; voices: number; recharges: number; watched: number; areas: number; payouts: number };
+  waiting: {
+    kyc: number;
+    oldestKyc: string | null;
+    campaigns: number;
+    voices: number;
+    recharges: number;
+    watched: number;
+    areas: number;
+    payouts: number;
+    owed: number;
+  };
   /** Too many codes were asked for, so nobody can open an account for a while */
   signupsFull: boolean;
 }
@@ -146,7 +156,7 @@ export interface SentText {
   lastAt: string;
 }
 
-export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended", "closed"] as const;
+export const CUSTOMER_TABS = ["all", "shops", "companies", "ownprice", "suspended", "closed", "owed"] as const;
 export type CustomerTab = (typeof CUSTOMER_TABS)[number];
 
 export interface Customer {
