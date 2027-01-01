@@ -52,7 +52,12 @@ export function CustomerChanges({ customer, ...words }: AdminWords & { customer:
           )}
           {!suspendedAt && <CloseRow {...words} customer={customer} />}
           {(!suspendedAt || (closedAt && !erasedAt)) && (
-            <SettingRow title={t.suspend.title} text={t.suspend.text} change={t.suspend.open} close={t.close}>
+            <SettingRow
+              title={closedAt ? t.suspend.leftTitle : t.suspend.title}
+              text={closedAt ? t.suspend.leftText : t.suspend.text}
+              change={t.suspend.open}
+              close={t.close}
+            >
               {(done) => (
                 <ReasonForm
                   {...words}

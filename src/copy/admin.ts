@@ -416,6 +416,8 @@ export const adminCopy = defineCopy({
     suspend: {
       title: "অ্যাকাউন্ট বন্ধ করা",
       text: "সাথে সাথে লগ আউট হবে, key আর ক্যাম্পেইন থামবে। ব্যালেন্স থেকে যাবে। আবার চালু করলেও ক্যাম্পেইন থেমেই থাকবে, কাস্টমার নিজে চালু করবেন।",
+      leftTitle: "খারাপ কাজের জন্য বন্ধ করা",
+      leftText: "কাস্টমার নিজে অ্যাকাউন্ট ছেড়েছেন। খারাপ কিছু করে থাকলে এখানে কারণসহ বন্ধ করুন। তখন তথ্য আর নিজে নিজে মুছবে না।",
       open: "বন্ধ করুন",
       reason: "কেন বন্ধ করছেন",
       reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন।",
@@ -971,6 +973,9 @@ export const adminCopy = defineCopy({
     suspend: {
       title: "Suspend the account",
       text: "They are logged out at once, and keys and campaigns stop. The balance stays. Campaigns stay paused when you let them back in, until the customer starts them.",
+      leftTitle: "Suspend for bad use",
+      leftText:
+        "The customer left on their own. If they did something bad, suspend the account here with a reason. Their data is then no longer deleted by itself.",
       open: "Suspend",
       reason: "Why you suspend it",
       reasonHint: "The customer gets exactly this text by SMS.",
