@@ -44,6 +44,8 @@ export const acceptSchema = z.object({
     .nullable(),
   password,
 });
+/** Exactly as the API wrote it down */
+export const forgetLinkSchema = z.object({ id, link: z.string().min(1).max(2000) });
 export const askPayoutSchema = payoutSchema.extend({ id });
 /** How the money really went back. An empty fee is none. */
 export const sendPayoutSchema = z.object({
@@ -106,6 +108,7 @@ export type WarnInput = z.input<typeof warnSchema>;
 export type WithPasswordInput = z.input<typeof withPasswordSchema>;
 export type DecideInput = z.input<typeof decideSchema>;
 export type AcceptInput = z.input<typeof acceptSchema>;
+export type ForgetLinkInput = z.input<typeof forgetLinkSchema>;
 export type AskPayoutInput = z.input<typeof askPayoutSchema>;
 export type SendPayoutInput = z.input<typeof sendPayoutSchema>;
 export type NameInput = z.input<typeof nameSchema>;

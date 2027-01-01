@@ -4,6 +4,7 @@ import { attempt } from "@/lib/action";
 import { adminService } from "@/services/admin.services";
 import {
   askPayoutSchema,
+  forgetLinkSchema,
   balanceSchema,
   changeEmailSchema,
   changePhoneSchema,
@@ -14,6 +15,7 @@ import {
   senderSchema,
   withPasswordSchema,
   type AskPayoutInput,
+  type ForgetLinkInput,
   type BalanceInput,
   type ChangeEmailInput,
   type ChangePhoneInput,
@@ -30,6 +32,7 @@ export const suspendAction = async (form: ReasonInput) => attempt(reasonSchema, 
 export const allowAction = async (form: WithPasswordInput) => attempt(withPasswordSchema, form, adminService.allow);
 export const changeBalanceAction = async (form: BalanceInput) => attempt(balanceSchema, form, adminService.changeBalance);
 export const askPayoutForAction = async (form: AskPayoutInput) => attempt(askPayoutSchema, form, adminService.askPayout);
+export const forgetLinkAction = async (form: ForgetLinkInput) => attempt(forgetLinkSchema, form, adminService.forgetLink);
 export const cancelCampaignsAction = async (customer: IdInput) => attempt(idSchema, customer, adminService.cancelCampaigns);
 export const closeCustomerAction = async (form: CloseInput) => attempt(closeSchema, form, adminService.closeCustomer);
 export const setOwnPricesAction = async (form: OwnPricesInput) => attempt(ownPricesSchema, form, adminService.setOwnPrices);

@@ -35,6 +35,7 @@ import type {
   WarnInput,
   WithPasswordInput,
   askPayoutSchema,
+  forgetLinkSchema,
   balanceSchema,
   changeEmailSchema,
   changePhoneSchema,
@@ -103,6 +104,7 @@ export const adminService = {
   changeBalance: ({ id, form, ...change }: z.output<typeof balanceSchema>) =>
     httpClient.post<undefined>(`${at("customers", id)}/balance`, { id: form, ...change }),
   askPayout: ({ id, ...form }: z.output<typeof askPayoutSchema>) => httpClient.post<undefined>(`${at("customers", id)}/payout`, form),
+  forgetLink: ({ id, link }: z.output<typeof forgetLinkSchema>) => httpClient.post<undefined>(`${at("customers", id)}/links/forget`, { link }),
   cancelCampaigns: ({ id }: IdInput) => httpClient.post<undefined>(`${at("customers", id)}/campaigns/cancel`),
   closeCustomer: ({ id, ...form }: z.output<typeof closeSchema>) => httpClient.post<undefined>(`${at("customers", id)}/close`, form),
   setOwnPrices: ({ id, ...prices }: z.output<typeof ownPricesSchema>) => httpClient.put<undefined>(`${at("customers", id)}/prices`, prices),

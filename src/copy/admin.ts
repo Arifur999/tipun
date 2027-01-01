@@ -176,6 +176,13 @@ export const adminCopy = defineCopy({
       reason: "কেন পাঠানো যাচ্ছে না",
       reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন। টাকা আবার ব্যালেন্সে ফিরে যাবে।",
     },
+    links: {
+      title: "চেনা লিংক",
+      text: "আপনাদের দেখা {count}টা লিংক। এগুলো থাকলে ক্যাম্পেইন আর আটকায় না। সন্দেহ হলে ফিরিয়ে নিন।",
+      open: "লিংকগুলো দেখুন",
+      forget: "আবার আটকান",
+      forgetSure: "হ্যাঁ, আটকান",
+    },
     leaving: {
       campaigns: "{count}টা ক্যাম্পেইন শেষ হয়নি",
       campaignsText: "এগুলোতে টাকা আটকে আছে। বাতিল করলে যা যায়নি তার দাম ব্যালেন্সে ফিরবে। কাস্টমার আর চালু করতে পারবেন না।",
@@ -522,6 +529,7 @@ export const adminCopy = defineCopy({
         "price.changed": "নতুন দাম",
         "log.downloaded": "লগের Excel নামানো",
         "campaign.released": "আটকে থাকা ক্যাম্পেইন দেখে ছাড়া",
+        "link.forgotten": "চেনা লিংক ফিরিয়ে নেওয়া",
         "watch.fine": "সন্দেহ দেখা হয়েছে, সমস্যা নেই",
         "messages.read": "কাস্টমারের পাঠানো লেখা দেখা",
         "number.searched": "একটা নম্বরে কে কী পাঠিয়েছে দেখা",
@@ -711,6 +719,13 @@ export const adminCopy = defineCopy({
       refuse: "It cannot be sent",
       reason: "Why it cannot be sent",
       reasonHint: "The customer gets exactly this text by SMS. The money goes back to their balance.",
+    },
+    links: {
+      title: "Known links",
+      text: "Links you have looked at: {count}. A campaign with one of these is not held. Take a link back when you are in doubt.",
+      open: "See the links",
+      forget: "Hold it again",
+      forgetSure: "Yes, hold it",
     },
     leaving: {
       campaigns: "Campaigns that are not finished: {count}",
@@ -1061,6 +1076,7 @@ export const adminCopy = defineCopy({
         "price.changed": "New prices",
         "log.downloaded": "Log downloaded",
         "campaign.released": "Campaign looked at and let through",
+        "link.forgotten": "Known link taken back",
         "watch.fine": "Looked at a suspicion, nothing wrong",
         "messages.read": "Looked at what a customer sent",
         "number.searched": "Looked up who wrote to a number",

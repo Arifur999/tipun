@@ -9,6 +9,7 @@ import type { AdminWords } from "./adminWords";
 import { BalanceRow } from "./BalanceRow";
 import { EmailRow, NameRow, PhoneRow } from "./IdentityRows";
 import { CampaignsRow, CloseRow, PayoutRow } from "./LeavingRows";
+import { LinksRow } from "./LinksRow";
 import { OwnPricesRow } from "./OwnPricesRow";
 import { ReasonForm } from "./ReasonForm";
 import { SenderRow } from "./SenderRow";
@@ -16,14 +17,14 @@ import { SenderRow } from "./SenderRow";
 /** What a Super Admin can change for one customer. */
 export function CustomerChanges({ customer, ...words }: AdminWords & { customer: CustomerDetail }) {
   const { t } = words;
-  const { id, owner, level, sender, suspendedAt, closedAt, erasedAt, refundable, payout, openCampaigns } = customer;
+  const { id, owner, level, sender, suspendedAt, closedAt, erasedAt, refundable, payout, openCampaigns, knownLinks } = customer;
   const hasMoneyBack = payout !== null || Number(refundable) > 0;
   // A late payment is the only thing that can still be settled for someone whose data is gone
   if (erasedAt && !hasMoneyBack) return null;
   return (
     <section className="card stack min-w-0 flex-[6_1_380px] gap-4 md:p-7">
       {/* A row is gone once its work is done, and the button in it with it */}
-      <FocusOnChange value={`${openCampaigns} ${payout !== null} ${owner.appOn}`} onlyWhenLost>
+      <FocusOnChange value={`${openCampaigns} ${payout !== null} ${owner.appOn} ${knownLinks.length}`} onlyWhenLost>
         <h2 className="t2" data-focus tabIndex={-1}>
           {t.customers.changes}
         </h2>
@@ -32,6 +33,7 @@ export function CustomerChanges({ customer, ...words }: AdminWords & { customer:
           {!erasedAt && <OwnPricesRow {...words} customer={customer} />}
           {(level === "FULL" || sender.on) && <SenderRow {...words} customer={customer} />}
           {openCampaigns > 0 && <CampaignsRow {...words} customer={customer} />}
+          {knownLinks.length > 0 && <LinksRow {...words} id={id} links={knownLinks} />}
           {hasMoneyBack && <PayoutRow {...words} customer={customer} />}
           {!suspendedAt && <NameRow {...words} customer={customer} />}
           {!suspendedAt && <EmailRow {...words} customer={customer} />}
