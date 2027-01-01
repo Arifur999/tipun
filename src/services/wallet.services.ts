@@ -1,6 +1,7 @@
 import { httpClient } from "@/lib/httpClient";
 import type { z } from "@/lib/zod";
 import type { Payout, Recharge, RechargeDetail, Wallet, WalletEntry } from "@/types/wallet.types";
+import type { IdInput } from "@/zod/id";
 import type { lowBalanceSchema, payoutSchema, RechargeInput, TestPaymentInput } from "@/zod/wallet.validation";
 
 export const walletService = {
@@ -12,5 +13,6 @@ export const walletService = {
   recharges: (page: number) => httpClient.getPage<Recharge>("/wallet/recharges", { page }),
   recharge: (id: string) => httpClient.get<RechargeDetail>(`/wallet/recharges/${encodeURIComponent(id)}`),
   startRecharge: (form: RechargeInput) => httpClient.post<{ id: string; payUrl: string }>("/wallet/recharges", form),
+  cancelRecharge: ({ id }: IdInput) => httpClient.post<undefined>(`/wallet/recharges/${id}/cancel`),
   pressTestButton: ({ id, state }: TestPaymentInput) => httpClient.post<undefined>(`/wallet/recharges/${id}/test`, { state }),
 };

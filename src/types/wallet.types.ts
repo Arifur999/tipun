@@ -38,6 +38,8 @@ export interface Recharge {
 
 export interface RechargeDetail extends Recharge {
   bankAccount: string | null;
+  /** When a bank transfer that did not arrive is cancelled by itself */
+  waitsUntil: string | null;
   /** True while no payment company is connected: our own page then has the buttons to pay or cancel */
   testPayment: boolean;
 }

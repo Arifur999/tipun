@@ -39,6 +39,7 @@ export const refundCopy = defineCopy<Policy>({
         pairs: [
           ["টাকা কেটেছে, ব্যালেন্সে আসেনি", "একটু পরে রিচার্জের পেজটা আবার দেখুন। না এলে রসিদ নম্বর আর ট্রানজেকশন নম্বর আমাদের পাঠান।"],
           ["ব্যাংকে পাঠিয়েছেন", "মিলিয়ে দেখে ১ কর্মদিবসের মধ্যে যোগ করা হয়।"],
+          ["রিচার্জ বাতিল হওয়ার পর ব্যাংকের টাকা এসেছে", "রসিদ নম্বরটা আমাদের পাঠান। মিলিয়ে দেখে যত টাকা এসেছে, তত যোগ হয়।"],
           ["কম বা বেশি টাকা পাঠিয়েছেন", "মিলিয়ে দেখে যত টাকা সত্যি এসেছে, তত যোগ হয়।"],
           ["একই রিচার্জের টাকা দুবার কেটেছে", "বাড়তি টাকাটা ব্যালেন্সে রাখতে পারেন, বা ফেরত নিতে পারেন।"],
         ],
@@ -103,6 +104,7 @@ export const refundCopy = defineCopy<Policy>({
             "Look at the recharge page again a little later. If it is still missing, send us the receipt number and the transaction number.",
           ],
           ["You paid by bank transfer", "We match it and add it within 1 working day."],
+          ["Your bank transfer arrived after the recharge was cancelled", "Send us the receipt number. We match it and add what arrived."],
           ["You sent more or less than you wrote", "We match it and add what really arrived."],
           ["The same recharge was taken twice", "You can keep the extra money in your balance, or get it back."],
         ],

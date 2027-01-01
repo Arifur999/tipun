@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { pressTestButtonAction } from "@/app/[lang]/dashboard/recharge/_action";
+import { cancelRechargeAction, pressTestButtonAction } from "@/app/[lang]/dashboard/recharge/_action";
+import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import type { ErrorsCopy } from "@/copy/errors";
 import type { WalletCopy } from "@/copy/wallet";
 import { useSubmit } from "@/hooks/useSubmit";
@@ -10,7 +11,7 @@ import { failureText } from "@/lib/failureText";
 import type { Lang } from "@/lib/i18n";
 import type { RechargeDetail } from "@/types/wallet.types";
 
-/** The button that fits the recharge: print the receipt, look again, or the two test buttons. */
+/** The button that fits the recharge: print the receipt, look again or cancel it, or the two test buttons. */
 export function RechargeNext({ lang, t, errors, recharge }: { lang: Lang; t: WalletCopy; errors: ErrorsCopy; recharge: RechargeDetail }) {
   const router = useRouter();
   const [looking, startLooking] = useTransition();
@@ -51,9 +52,14 @@ export function RechargeNext({ lang, t, errors, recharge }: { lang: Lang; t: Wal
 
   if (recharge.status === "PENDING")
     return (
-      <button type="button" className="btn btn-black" aria-disabled={looking} onClick={() => !looking && startLooking(() => router.refresh())}>
-        {t.checkAgain}
-      </button>
+      <>
+        <button type="button" className="btn btn-black" aria-disabled={looking} onClick={() => !looking && startLooking(() => router.refresh())}>
+          {t.checkAgain}
+        </button>
+        {!recharge.paidAmount && (
+          <ConfirmButton {...{ lang, errors }} label={t.cancel} sure={t.cancelSure} no={t.no} action={cancelRechargeAction.bind(null, { id: recharge.id })} />
+        )}
+      </>
     );
 
   return null;

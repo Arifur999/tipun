@@ -3,10 +3,11 @@ import Link from "next/link";
 import { BankDetails } from "@/components/modules/Wallet/BankDetails";
 import { Receipt } from "@/components/modules/Wallet/Receipt";
 import { RechargeNext } from "@/components/modules/Wallet/RechargeNext";
+import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { errorsCopy } from "@/copy/errors";
 import { walletCopy } from "@/copy/wallet";
 import { getCopy } from "@/lib/copy";
-import { formatMoney } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import { orNotFound } from "@/lib/orNotFound";
 import { requireMe } from "@/lib/session";
@@ -28,10 +29,15 @@ export default async function RechargeDetailPage({ params }: PageProps<"/[lang]/
       : t.detail[recharge.status];
   return (
     <div className="stack max-w-[720px] gap-5">
-      <div role="status">
-        <h1 className="t1">{recharge.bankAccount ? t.bankTitle : words.title}</h1>
-        <p className="text-muted">{recharge.bankAccount ? t.bankText.replace("{code}", recharge.code) : words.text}</p>
-      </div>
+      <FocusOnChange value={recharge.status} onlyWhenLost>
+        <div role="status">
+          <h1 className="t1" data-focus tabIndex={-1}>
+            {recharge.bankAccount ? t.bankTitle : words.title}
+          </h1>
+          <p className="text-muted">{recharge.bankAccount ? t.bankText.replace("{code}", recharge.code) : words.text}</p>
+          {recharge.waitsUntil && <p className="text-muted">{t.bankUntil.replace("{date}", formatDate(lang, recharge.waitsUntil))}</p>}
+        </div>
+      </FocusOnChange>
       {recharge.bankAccount && <BankDetails account={recharge.bankAccount} label={t.code} code={recharge.code} />}
       <Receipt lang={lang} t={t} recharge={recharge} customer={me.business?.name ?? me.name} />
       <div className="row gap-3 print:hidden">
