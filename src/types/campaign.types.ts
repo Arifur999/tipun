@@ -18,6 +18,8 @@ export type ResultTab = (typeof RESULT_TABS)[number];
 /** What a draft costs if it starts now. Amounts are text with both paisa digits, such as "222.00". */
 export interface CampaignPrice {
   id: string;
+  /** Null is as soon as someone presses start */
+  startAt: string | null;
   /** Who gets it: everyone in the list except the ones who asked to stop */
   people: number;
   stopped: number;

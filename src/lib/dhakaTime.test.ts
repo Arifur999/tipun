@@ -1,16 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { readTimeField, startTimes, timeFieldOf } from "./dhakaTime";
+import { readTimeField, startOf, startTimes, timeFieldOf } from "./dhakaTime";
 
 describe("startTimes", () => {
   it("offers noon in Bangladesh only before noon", () => {
     // 1 AM on 1 January in Bangladesh, still 31 December in London
     expect(startTimes(Date.parse("2026-12-31T19:00:00Z"))).toEqual({
-      noon: "2027-01-01T06:00:00.000Z",
-      tomorrow: "2027-01-02T04:00:00.000Z",
+      hasNoon: true,
       from: "2027-01-01T01:00",
       to: "2027-03-01T01:00",
     });
-    expect(startTimes(Date.parse("2026-12-31T06:00:00Z")).noon).toBeNull();
+    expect(startTimes(Date.parse("2026-12-31T06:00:00Z")).hasNoon).toBe(false);
+  });
+});
+
+describe("startOf", () => {
+  it("is the day of whoever presses the button, in Bangladesh", () => {
+    const now = Date.parse("2026-12-31T19:00:00Z");
+    expect(startOf("noon", now)).toBe("2027-01-01T06:00:00.000Z");
+    expect(startOf("tomorrow", now)).toBe("2027-01-02T04:00:00.000Z");
+    expect(startOf("tomorrow", now + 86_400_000)).toBe("2027-01-03T04:00:00.000Z");
   });
 });
 

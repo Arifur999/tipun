@@ -68,10 +68,11 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
   const [tested, setTested] = useState(false);
   const { pending, failure, submit } = useSubmit();
 
-  /** Whatever changes, the cost and the test belong to what was there before. */
+  /** Whatever changes, the cost and the test belong to what was there before. Nothing changes while a draft is on its way, or the cost that comes back would be for an older text. */
   const changing =
     <T,>(set: (value: T) => void) =>
     (value: T) => {
+      if (pending) return;
       set(value);
       setPrice(null);
       setTested(false);
@@ -89,7 +90,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
   };
 
   const timeIsFine = when !== "other" || (other >= times.from && other <= times.to);
-  const startAt = { now: null, noon: times.noon, tomorrow: times.tomorrow, other: readTimeField(other) }[when];
+  const startAt = when === "now" ? null : when === "other" ? readTimeField(other) : when;
   /** The price brings the newest balance along, which may have changed since the page was opened */
   const money = price?.balance ?? balance;
   const isEnough = !price || Number(price.total) <= Number(money);
@@ -111,7 +112,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
 
   const start = async (agreed: CampaignPrice) => {
     const started = await startCampaignAction({ id: agreed.id, maxCost: agreed.total });
-    if (!started.success && started.code === "PRICE_CHANGED") setPrice(null);
+    if (!started.success && (started.code === "PRICE_CHANGED" || started.code === "START_PASSED")) setPrice(null);
     return started;
   };
   const onStart = (event: FormEvent) => {
@@ -150,8 +151,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
 
   return (
     <form method="post" onSubmit={onStart} noValidate className="row items-start gap-5">
-      {/* Closed while a draft is on its way, or the cost that comes back would be for an older text */}
-      <fieldset disabled={pending} className="stack min-w-0 flex-[7_1_420px] gap-5">
+      <div className="stack min-w-0 flex-[7_1_420px] gap-5">
         <ListPicker
           lang={lang}
           t={t.form}
@@ -196,7 +196,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
             hadCalls={first.call !== null}
           />
         )}
-      </fieldset>
+      </div>
       <CostCard lang={lang} t={t.form} price={price} estimate={estimate} balance={money}>
         {price?.people === 0 && <p role="alert">{t.form.nobody}</p>}
         {failure && (

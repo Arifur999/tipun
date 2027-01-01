@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CampaignsCopy } from "@/copy/campaigns";
-import { formatMoney, formatNumber } from "@/lib/format";
+import { formatDateTime, formatMoney, formatNumber } from "@/lib/format";
 import { localHref, type Lang } from "@/lib/i18n";
 import type { CampaignPrice } from "@/types/campaign.types";
 
@@ -27,6 +27,7 @@ export function CostCard({ lang, t, price, estimate, balance, children }: CostCa
     { name: t.smsFor.replace("{people}", people), value: formatMoney(lang, (Number(total) - Number(callTotal)).toFixed(2)) },
     { name: t.each, value: from === to ? t.parts.replace("{count}", count(to)) : t.partsFromTo.replace("{from}", count(from)).replace("{to}", count(to)) },
     ...(hasCalls ? [{ name: t.callsFor.replace("{people}", people), value: formatMoney(lang, callTotal) }] : []),
+    ...(price ? [{ name: t.startsAt, value: price.startAt ? formatDateTime(lang, price.startAt) : t.times.now }] : []),
     { name: t.balance, value: formatMoney(lang, balance) },
   ];
   return (

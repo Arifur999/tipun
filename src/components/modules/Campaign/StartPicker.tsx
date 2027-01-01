@@ -1,8 +1,8 @@
 import { Field } from "@/components/shared/Field";
 import type { CampaignsCopy } from "@/copy/campaigns";
-import type { StartTimes } from "@/lib/dhakaTime";
+import type { QuickStart, StartTimes } from "@/lib/dhakaTime";
 
-export type When = "now" | "noon" | "tomorrow" | "other";
+export type When = "now" | QuickStart | "other";
 
 interface StartPickerProps {
   t: CampaignsCopy["form"];
@@ -16,7 +16,7 @@ interface StartPickerProps {
 }
 
 export function StartPicker({ t, times, when, onWhen, other, onOther, problem }: StartPickerProps) {
-  const choices: When[] = ["now", ...(times.noon ? (["noon"] as const) : []), "tomorrow", "other"];
+  const choices: When[] = ["now", ...(times.hasNoon ? (["noon"] as const) : []), "tomorrow", "other"];
   return (
     <section className="card stack gap-3.5">
       <h2 className="t2" id="when-to-start">
