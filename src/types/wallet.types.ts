@@ -1,7 +1,7 @@
 export const METHODS = ["BKASH", "NAGAD", "CARD", "BANK"] as const;
 export type PaymentMethod = (typeof METHODS)[number];
 export type RechargeStatus = "PENDING" | "PAID" | "FAILED" | "CANCELLED";
-export type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "AREA" | "REFUND" | "PAYOUT" | "ADJUSTMENT";
+type WalletEntryKind = "RECHARGE" | "SMS" | "CALL" | "AREA" | "REFUND" | "PAYOUT" | "ADJUSTMENT";
 
 /** What has a price of its own. BRAND_SMS is an SMS that shows the name of the business in place of a number. */
 export const SERVICES = ["SMS", "BRAND_SMS", "CALL_MINUTE"] as const;

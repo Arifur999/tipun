@@ -7,7 +7,7 @@ export type KycStep = (typeof KYC_STEPS)[number];
 export const KYC_FILES = ["NID_FRONT", "NID_BACK", "SELFIE", "TRADE_LICENSE", "TIN", "LETTER", "OWNER_NID"] as const;
 export type KycFileKind = (typeof KYC_FILES)[number];
 
-export interface KycState<T> {
+interface KycState<T> {
   status: "OPEN" | "WAITING" | "APPROVED" | "SENT_BACK";
   /** Which files the API has. It never gives one back. */
   files: KycFileKind[];

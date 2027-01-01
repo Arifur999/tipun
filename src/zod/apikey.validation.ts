@@ -4,8 +4,8 @@ import { password } from "./auth.validation";
 import { readAmount } from "./wallet.validation";
 
 export const MAX_KEY_NAME = 60;
-export const MAX_IPS = 10;
-export const DAILY_LIMIT = { min: 50, max: 100_000 };
+const MAX_IPS = 10;
+const DAILY_LIMIT = { min: 50, max: 100_000 };
 
 const ipSchema = z.union([z.ipv4(), z.ipv6()]);
 

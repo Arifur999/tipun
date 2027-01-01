@@ -9,7 +9,7 @@ const MAX_CHOSEN = 20 * 1024 * 1024;
 const SILENCE = 0.02;
 
 export type SoundProblem = "unreadable" | "tooShort" | "tooLong" | "silent";
-export type PhoneSound = { file: File } | { problem: SoundProblem };
+type PhoneSound = { file: File } | { problem: SoundProblem };
 
 /** A WAV file with these samples in it, each one between -1 and 1. */
 export function writeWav(samples: Float32Array) {

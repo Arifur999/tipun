@@ -3,8 +3,8 @@ import { MAX_FILE } from "@/zod/kyc.validation";
 /** Enough to read the small print on an NID card */
 const LONGEST_SIDE = 2000;
 
-export type PaperProblem = "unreadable" | "tooBig";
-export type PaperFile = { file: File } | { problem: PaperProblem };
+type PaperProblem = "unreadable" | "tooBig";
+type PaperFile = { file: File } | { problem: PaperProblem };
 
 const toJpeg = (canvas: HTMLCanvasElement) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
 

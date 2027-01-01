@@ -1,7 +1,7 @@
 import type { QrCode } from "@/lib/qrCode";
 
 /** One login, on one browser */
-export interface Device {
+interface Device {
   id: string;
   userAgent: string | null;
   ip: string | null;
