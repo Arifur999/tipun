@@ -17,6 +17,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     { href: "/dashboard", label: t.start, icon: "grid", isStart: true },
     { href: "/dashboard/campaigns", label: t.campaigns, icon: "send" },
     { href: "/dashboard/areas", label: t.areas, icon: "pin" },
+    { href: "/dashboard/messages", label: t.messages, icon: "list" },
     { href: "/dashboard/voices", label: t.voices, icon: "phone" },
     { href: "/dashboard/contacts", label: t.contacts, icon: "people" },
     { href: "/dashboard/api-keys", label: t.apiKeys, icon: "key" },

@@ -1,0 +1,63 @@
+import { defineCopy } from "@/lib/i18n";
+
+/** What a customer sent, and the page where a Super Admin looks up one number. */
+export const sentCopy = defineCopy({
+  bn: {
+    title: "যা পাঠিয়েছেন",
+    text: "কার কাছে কী গেছে, কী হলো আর কত টাকা কাটল।",
+    find: "মোবাইল নম্বর",
+    findHint: "পুরো নম্বর লিখুন",
+    day: "কোন দিন",
+    search: "খুঁজুন",
+    clear: "সব দেখুন",
+    tabsLabel: "কোনগুলো দেখাবে",
+    tabs: { all: "সব", sms: "SMS", codes: "OTP", calls: "কল", unsent: "যায়নি বা ধরেননি" },
+    none: "এখনো কিছু পাঠাননি।",
+    noneFound: "এই খোঁজে কিছু পাওয়া গেল না।",
+    notPhone: "“{find}” পুরো মোবাইল নম্বর না। এভাবে লিখুন: 01712345678।",
+    phone: "মোবাইল",
+    what: "কী গেছে",
+    from: "কোথা থেকে",
+    when: "কখন",
+    result: "ফলাফল",
+    cost: "খরচ",
+    seconds: "{count} সেকেন্ড",
+    dash: "-",
+    number: {
+      title: "একটা নম্বর খুঁজুন",
+      text: "কেউ কোনো SMS বা কল নিয়ে অভিযোগ করলে নম্বরটা লিখুন। কোন কাস্টমার কী পাঠিয়েছেন দেখা যাবে। আপনি যে নম্বরটা খুঁজলেন, লগে লেখা থাকবে।",
+      customer: "কে পাঠিয়েছেন",
+      none: "এই নম্বরে আমাদের এখান থেকে কিছু যায়নি।",
+    },
+  },
+  en: {
+    title: "What you sent",
+    text: "Who got what, what became of it and what it cost.",
+    find: "Mobile number",
+    findHint: "Type the whole number",
+    day: "Day",
+    search: "Search",
+    clear: "Show everything",
+    tabsLabel: "What to show",
+    tabs: { all: "All", sms: "SMS", codes: "OTP", calls: "Calls", unsent: "Not sent or no answer" },
+    none: "You have not sent anything yet.",
+    noneFound: "Nothing matches this search.",
+    notPhone: "“{find}” is not a whole mobile number. Type it like this: 01712345678.",
+    phone: "Mobile",
+    what: "What",
+    from: "From",
+    when: "When",
+    result: "Result",
+    cost: "Cost",
+    seconds: "{count} seconds",
+    dash: "-",
+    number: {
+      title: "Look up a number",
+      text: "When someone complains about an SMS or a call, type their number to see which customer sent what. The log will say that you looked this number up.",
+      customer: "Sent by",
+      none: "Nothing went from us to this number.",
+    },
+  },
+});
+
+export type SentCopy = (typeof sentCopy)["bn"];
