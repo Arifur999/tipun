@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import "@/styles/tipun-panel.css";
 import { KeepFresh } from "@/components/shared/KeepFresh";
-import type { PanelLink } from "./PanelLinks";
+import type { MenuLink } from "./PanelMenu";
 import { PanelNav } from "./PanelNav";
 
 interface PanelFrameProps {
   /** Whose panel this is, under the logo */
   area: string;
-  links: PanelLink[];
+  links: MenuLink[];
   children: ReactNode;
 }
 

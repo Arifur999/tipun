@@ -5,11 +5,11 @@ import { LogoMark } from "@/components/shared/Logo";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
-import { PanelLinks, type PanelLink } from "./PanelLinks";
+import { PanelMenu, type MenuLink } from "./PanelMenu";
 import { PanelUser } from "./PanelUser";
 
 /** The black menu of a panel. The parts that depend on the address or the person arrive a moment later. */
-export async function PanelNav({ area, links }: { area: string; links: PanelLink[] }) {
+export async function PanelNav({ area, links }: { area: string; links: MenuLink[] }) {
   const { lang, t } = await getCopy(panelCopy);
   return (
     <nav aria-label={t.menuLabel} className="panel-nav on-dark">
@@ -29,7 +29,7 @@ export async function PanelNav({ area, links }: { area: string; links: PanelLink
             </span>
           ))}
         >
-          <PanelLinks lang={lang} links={links} />
+          <PanelMenu lang={lang} links={links} />
         </Suspense>
       </div>
       <Suspense>

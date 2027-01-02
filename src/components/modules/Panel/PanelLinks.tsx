@@ -11,7 +11,7 @@ export interface PanelLink {
   label: string;
   icon: IconName;
   /** The start page: it counts only on itself, every other link also on the pages below it */
-  isStart?: true;
+  isStart?: true | undefined;
 }
 
 export function PanelLinks({ lang, links }: { lang: Lang; links: PanelLink[] }) {
