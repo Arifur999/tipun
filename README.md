@@ -19,6 +19,7 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/login`                                    | Password, then a code. A device can be remembered for 30 days                                         |
 | `/forgot-password`, `/reset-password`       | Ask for a link by mail, set a new password                                                            |
 | `/confirm-email`                            | Opens from the mail after sign up                                                                     |
+| `/join`                                     | Opens from the SMS for someone who was invited to a team                                              |
 | `/dashboard`                                | The customer panel. The account, the balance and the campaign that is running now                     |
 | `/dashboard/recharge`                       | Add money to the balance, with a receipt for each payment, and an SMS when it runs low                |
 | `/dashboard/kyc`                            | Hand in the NID and the business papers, and see where they are                                       |
@@ -34,6 +35,9 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/dashboard/contacts`                       | Upload number lists, see who is in them, and keep the people who asked to stop                        |
 | `/dashboard/api-keys`                       | API keys for the customer's own software, and the webhook that tells it what happened                 |
 | `/dashboard/api-keys/[id]`                  | One key: its name, the servers it works from and its daily limit                                      |
+| `/dashboard/api-keys/missed`                | Messages the customer's server did not take, with a button to send them again                         |
+| `/dashboard/team`                           | People with a login of their own in this account, and who of them may send                            |
+| `/dashboard/help`                           | How to reach us, and where to look first                                                              |
 | `/admin`                                    | For a Super Admin: sales, cost and profit, what waits for a look, and the button that stops everyone  |
 | `/admin/kyc`, `/admin/kyc/[id]`             | Compare the papers with what the customer typed, then approve or send back                            |
 | `/admin/recharges`                          | Match bank transfers with the bank statement, and find any recharge                                   |
@@ -41,6 +45,7 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/admin/campaigns`                          | Read campaigns that look like spam before they go out, and choose what holds one back                 |
 | `/admin/voices`                             | Listen to recordings before calls may play them, and take an approval back                            |
 | `/admin/areas`                              | Orders by area: give a price, and write down how many people were reached                             |
+| `/admin/news`                               | Write a notice to every customer, in the panel and by mail                                            |
 | `/admin/watch`                              | Accounts that tried to send a threat or a scam: let go, warn or ban                                   |
 | `/admin/numbers`                            | Who sent something to a number, for someone who complains                                             |
 | `/admin/customers`, `/admin/customers/[id]` | Find a customer, correct a balance, a number or a name, agree on a price, suspend or close an account |
