@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { moveCampaignAction } from "@/app/[lang]/dashboard/campaigns/_action";
 import { ActionButton } from "@/components/shared/ActionButton";
+import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { campaignsCopy } from "@/copy/campaigns";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
@@ -25,32 +26,36 @@ export async function LiveCard({ maySend }: { maySend: boolean }) {
     { name: t.live.spent, value: formatMoney(lang, campaign.spentSoFar) },
   ];
   return (
-    <section className="card ink on-dark row gap-x-10 gap-y-5 md:p-7">
-      {campaign.state === "LIVE" && !campaign.waitsFor && <KeepLooking seconds={secondsUntilNews(campaign)} />}
-      <div className="stack min-w-0 flex-[2_1_300px] items-start gap-1.5">
-        <span className="chip">{t.states[campaign.state]}</span>
-        <h2 className="t2 max-w-full text-[26px] break-words">{campaign.name}</h2>
-        <p className="text-on-ink">{t.live.text.replace("{people}", count(campaign.people)).replace("{sent}", count(campaign.counts.SENT))}</p>
-      </div>
-      {facts.map((fact) => (
-        <div key={fact.name} className="stack flex-[1_1_130px]">
-          <span className="text-on-ink">{fact.name}</span>
-          <strong className="num text-[34px] leading-tight">{fact.value}</strong>
+    <FocusOnChange value={isPaused} onlyWhenLost>
+      <section className="card ink on-dark row gap-x-10 gap-y-5 md:p-7">
+        {campaign.state === "LIVE" && !campaign.waitsFor && <KeepLooking seconds={secondsUntilNews(campaign)} />}
+        <div className="stack min-w-0 flex-[2_1_300px] items-start gap-1.5">
+          <span className="chip">{t.states[campaign.state]}</span>
+          <h2 className="t2 max-w-full text-[26px] break-words outline-none" data-focus tabIndex={-1}>
+            {campaign.name}
+          </h2>
+          <p className="text-on-ink">{t.live.text.replace("{people}", count(campaign.people)).replace("{sent}", count(campaign.counts.SENT))}</p>
         </div>
-      ))}
-      <div className="row gap-2.5">
-        {campaign.state !== "REVIEW" && (maySend || !isPaused) && (
-          <ActionButton
-            lang={lang}
-            errors={errorsCopy[lang]}
-            label={isPaused ? t.resume : t.pause}
-            action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
-          />
-        )}
-        <Link href={localHref(lang, `/dashboard/campaigns/${campaign.id}`)} className="btn btn-line" prefetch={false}>
-          {t.live.open}
-        </Link>
-      </div>
-    </section>
+        {facts.map((fact) => (
+          <div key={fact.name} className="stack flex-[1_1_130px]">
+            <span className="text-on-ink">{fact.name}</span>
+            <strong className="num text-[34px] leading-tight">{fact.value}</strong>
+          </div>
+        ))}
+        <div className="row gap-2.5">
+          {campaign.state !== "REVIEW" && (maySend || !isPaused) && (
+            <ActionButton
+              lang={lang}
+              errors={errorsCopy[lang]}
+              label={isPaused ? t.resume : t.pause}
+              action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
+            />
+          )}
+          <Link href={localHref(lang, `/dashboard/campaigns/${campaign.id}`)} className="btn btn-line" prefetch={false}>
+            {t.live.open}
+          </Link>
+        </div>
+      </section>
+    </FocusOnChange>
   );
 }

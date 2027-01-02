@@ -11,6 +11,7 @@ import { SmsTable } from "@/components/modules/Campaign/SmsTable";
 import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
 import { ActionButton } from "@/components/shared/ActionButton";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
+import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { readPage } from "@/components/shared/Pager";
 import { readTab } from "@/components/shared/Tabs";
 import { campaignsCopy } from "@/copy/campaigns";
@@ -46,48 +47,52 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
     <div className="stack gap-5">
       {state === "LIVE" && !campaign.waitsFor && <KeepLooking seconds={secondsUntilNews(campaign)} />}
       {!isOver && <StoppedNotice me={me} />}
-      <div className="row justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="t1 break-words">{campaign.name}</h1>
-          <p role="status" className="text-muted">
-            {campaign.refusedFor
-              ? t.refused.replace("{reason}", () => campaign.refusedFor ?? "")
-              : t.status[status].replace("{time}", time ? formatDateTime(lang, time) : "")}
-          </p>
-        </div>
-        <div className="row gap-2.5">
-          <Link href={localHref(lang, "/dashboard/campaigns")} className="btn btn-white">
-            {t.all}
-          </Link>
-          {(state === "LIVE" || (isPaused && maySend)) && (
-            <ActionButton
-              lang={lang}
-              errors={errorsCopy[lang]}
-              label={isPaused ? t.resume : t.pause}
-              action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
-            />
-          )}
-          {isOver ? (
-            <>
-              <ExcelButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} hasCalls={call !== null} name={campaign.name} />
-              <Link href={copyHref} className="btn btn-black" prefetch={false}>
-                {t.again}
-              </Link>
-            </>
-          ) : (
-            maySend && (
-              <ConfirmButton
+      <FocusOnChange value={`${isPaused} ${state === "CANCELLED"}`} onlyWhenLost>
+        <div className="row justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="t1 break-words outline-none" data-focus tabIndex={-1}>
+              {campaign.name}
+            </h1>
+            <p role="status" className="text-muted">
+              {campaign.refusedFor
+                ? t.refused.replace("{reason}", () => campaign.refusedFor ?? "")
+                : t.status[status].replace("{time}", time ? formatDateTime(lang, time) : "")}
+            </p>
+          </div>
+          <div className="row gap-2.5">
+            <Link href={localHref(lang, "/dashboard/campaigns")} className="btn btn-white">
+              {t.all}
+            </Link>
+            {(state === "LIVE" || (isPaused && maySend)) && (
+              <ActionButton
                 lang={lang}
                 errors={errorsCopy[lang]}
-                label={t.cancel}
-                sure={t.cancelSure}
-                no={t.no}
-                action={cancelCampaignAction.bind(null, { id: campaign.id })}
+                label={isPaused ? t.resume : t.pause}
+                action={moveCampaignAction.bind(null, { id: campaign.id, to: isPaused ? "ACTIVE" : "PAUSED" })}
               />
-            )
-          )}
+            )}
+            {isOver ? (
+              <>
+                <ExcelButton lang={lang} t={t} errors={errorsCopy[lang]} id={campaign.id} hasCalls={call !== null} name={campaign.name} />
+                <Link href={copyHref} className="btn btn-black" prefetch={false}>
+                  {t.again}
+                </Link>
+              </>
+            ) : (
+              maySend && (
+                <ConfirmButton
+                  lang={lang}
+                  errors={errorsCopy[lang]}
+                  label={t.cancel}
+                  sure={t.cancelSure}
+                  no={t.no}
+                  action={cancelCampaignAction.bind(null, { id: campaign.id })}
+                />
+              )
+            )}
+          </div>
         </div>
-      </div>
+      </FocusOnChange>
       <Results lang={lang} t={t} campaign={campaign} />
       {call && <CallResults lang={lang} t={t.calls} call={call} calls={campaign.calls} nextCallAt={campaign.nextCallAt} />}
       <section className="card stack min-w-0 gap-2">

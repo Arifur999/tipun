@@ -17,7 +17,9 @@ export async function StoppedNotice({ me }: { me: Me }) {
   const { lang, t } = await getCopy(securityCopy);
   return (
     <section className="card row justify-between gap-x-6 gap-y-3 border-2 border-ink">
-      <h2 className="font-semibold">{t.sending.title}</h2>
+      <h2 className="font-semibold outline-none" data-focus tabIndex={-1}>
+        {t.sending.title}
+      </h2>
       {isOwner(me) ? (
         <Link href={localHref(lang, "/dashboard/security")} className="btn btn-black">
           {t.sending.go}
