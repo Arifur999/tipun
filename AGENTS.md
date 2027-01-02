@@ -33,7 +33,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - **Two languages, one set of pages.** Pages live in `src/app/[lang]`. Bangla is served at the plain address, English under `/en` (`src/proxy.ts`). Build links with `localHref(lang, "/pricing")`, never by hand.
 - **No visible text in components.** Text lives in `src/copy/*.ts` through `defineCopy({ bn, en })`. Server Components read it with `getCopy()`; Client Components get their part as a prop.
 - **Numbers and money go through `src/lib/format.ts`**, so Bangla pages show Bangla digits. Public pages take prices only from `src/data/rates.ts`, the panel takes them from the API. `/admin/prices` warns when the two differ.
-- **White, black and greys only.** Use the tokens in `globals.css` (`bg-ink`, `text-muted`). Shared pieces (`btn`, `card`, `field`, `tbl`) are in `src/styles/tipun-base.css`.
+- **White, black and greys only.** Use the tokens in `globals.css` (`bg-ink`, `text-muted`). The one exception is the `G` of Google on its button, which Google wants in its own colours. Shared pieces (`btn`, `card`, `field`, `tbl`) are in `src/styles/tipun-base.css`.
 - `app/` holds only pages, layouts, `error.tsx`, `global-not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
 - **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
 - **Errors are codes** from the API. Their words are in `src/copy/errors.ts`, and `failureText()` fills in the waiting time.
@@ -57,6 +57,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - Money goes back the way it came in. No form asks for a number or an account to send it to, because a stolen login would then empty the balance.
 - `POLICY.reopenDays` is `REOPEN_DAYS` in the API. Change both together.
 - A row in `CustomerChanges` that goes away once its work is done belongs in the `value` of the `FocusOnChange` there, or the cursor is lost with it.
+- Google sends people back to `/login/google` with a code that works once. `lib/googleBack` uses it once, also when React starts the page twice, and then takes it out of the address. The API decides what comes next; the website never looks at who it is. The address also stands in the Google console, so never rename that page.
 - Links in mails carry their token behind a `#`, so no server sees it. The page reads it when its button is pressed (`lib/linkToken`).
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.

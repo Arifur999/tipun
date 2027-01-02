@@ -17,13 +17,14 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/terms`, `/privacy`, `/refund`             | What customers agree to, what we keep about people, when money comes back. A draft for now            |
 | `/signup`                                   | Open an account: form, then a code sent to the mobile                                                 |
 | `/login`                                    | Password, then a code. A device can be remembered for 30 days                                         |
+| `/login/google`                             | Where Google sends people back to: on to the code, the sign up form or the security page              |
 | `/forgot-password`, `/reset-password`       | Ask for a link by mail, set a new password                                                            |
 | `/confirm-email`                            | Opens from the mail after sign up                                                                     |
 | `/join`                                     | Opens from the SMS for someone who was invited to a team                                              |
 | `/dashboard`                                | The customer panel. The account, the balance and the campaign that is running now                     |
 | `/dashboard/recharge`                       | Add money to the balance, with a receipt for each payment, and an SMS when it runs low                |
 | `/dashboard/kyc`                            | Hand in the NID and the business papers, and see where they are                                       |
-| `/dashboard/security`                       | Stop all sending, the limit for a day, password, email, authenticator app, devices and activity       |
+| `/dashboard/security`                       | Stop all sending, the limit for a day, password, Google, email, authenticator app, devices, activity  |
 | `/dashboard/balance`                        | Everything that came in or went out                                                                   |
 | `/dashboard/balance/payouts`                | Ask back money that was not spent, and see where it is                                                |
 | `/dashboard/messages`                       | Every SMS, code and call that went out, by day, kind or number                                        |
@@ -65,6 +66,8 @@ pnpm dev
 ```
 
 Open http://localhost:3000. For login and sign up, also start [tipun-backend](https://github.com/Arifur999/tipun-backend) and give both the same `WEB_APP_KEY`. The code that would go out by SMS shows up in the backend's terminal.
+
+"Continue with Google" shows up with `GOOGLE_LOGIN=1`, once the backend has its two Google keys. The Google console has to know `/login/google` and `/en/login/google` of this website as redirect addresses. The login pages are built ahead of time, so build again after a change.
 
 A live site needs `NEXT_PUBLIC_SITE_URL`, and `BEHIND_PROXY=1` when it runs behind your own proxy (see `.env.example`). Its login works only over https: a browser drops the cookies on a plain `http://` address other than localhost.
 
