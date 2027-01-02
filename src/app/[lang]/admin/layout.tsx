@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { PanelFrame } from "@/components/modules/Panel/PanelFrame";
 import type { PanelLink } from "@/components/modules/Panel/PanelLinks";
 import { adminCopy } from "@/copy/admin";
+import { newsCopy } from "@/copy/news";
 import { getCopy } from "@/lib/copy";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The panel of a Super Admin. */
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  const { t } = await getCopy(adminCopy);
+  const { lang, t } = await getCopy(adminCopy);
   const links: PanelLink[] = [
     { href: "/admin", label: t.menu.today, icon: "grid", isStart: true },
     { href: "/admin/kyc", label: t.menu.kyc, icon: "id" },
@@ -25,6 +26,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     { href: "/admin/customers", label: t.menu.customers, icon: "people" },
     { href: "/admin/numbers", label: t.menu.numbers, icon: "search" },
     { href: "/admin/prices", label: t.menu.prices, icon: "tag" },
+    { href: "/admin/news", label: newsCopy[lang].title, icon: "mail" },
     { href: "/admin/log", label: t.menu.log, icon: "list" },
     { href: "/admin/security", label: t.menu.security, icon: "shield" },
   ];
