@@ -37,7 +37,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - `app/` holds only pages, layouts, `error.tsx`, `global-not-found.tsx` and `_action.ts`. Everything else lives in `src/components/modules/<Domain>/`.
 - **Layering is `component -> _action.ts -> service -> httpClient`.** The browser never talks to the API and never sees its address. Actions never throw; they return an `ActionResult`.
 - **Errors are codes** from the API. Their words are in `src/copy/errors.ts`, and `failureText()` fills in the waiting time.
-- The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()` first, which asks the API. Pages under `/admin` call `requireAdmin()`: a Super Admin without an authenticator app only gets to `/admin/security`.
+- The proxy only checks that a login cookie exists. Every panel page still calls `requireMe()` first, which asks the API (`pageGuards.test.ts` looks at all of them). Pages under `/admin` call `requireAdmin()`: a Super Admin without an authenticator app only gets to `/admin/security`.
 - The API is told the visitor's address from the last part of `x-forwarded-for`, but only on Vercel or with `BEHIND_PROXY=1`. Without a proxy that sets it, a visitor could make one up and get around the limits on login.
 - Tables in the panel go through `DataTable`, which turns rows into short lists on a phone. A new panel page needs its own `loading.tsx`, and `requireMe()` first.
 - Uploaded number lists are read in the browser (`lib/numberFile`). Our server gets only names and numbers, never the file.
@@ -50,7 +50,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - Text boxes with a `value` use `useEarlyText` (`Field` does), so words typed before the page is ready are kept.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser. "Now" is the moment the button is pressed, not the moment the page was opened.
 - The warning after a harmful text (`WarningNotice`) says what was wrong and that the account can be banned. No text for customers may say that one of us reads, reviews or watches what they send.
-- `/admin/customers/[id]/messages` is written in the log when it opens, so only a plain `<a>` leads there. A search on `/admin/numbers` is written down too.
+- `/admin/customers/[id]/messages` is written in the log when it opens, so only a plain `<a>` leads there. A search on `/admin/numbers` is written down too. Both ask `askedHere`, so a link on another site cannot do that for a Super Admin.
 - A monthly fee is only for a customer we agreed on one with. `MonthFeeNotice` says when it is taken next, and the cost of a campaign names it. The refund page and the terms say how it works, so they change with `takeFee` in the API.
 - An order by area (`/dashboard/areas`) shows the price before anything is paid, and says yes to exactly that price. Never promise that everyone in an area is reached.
 - A bank transfer can come after its recharge was cancelled. Then a Super Admin finds it by its number on `/admin/recharges` and adds it there.
