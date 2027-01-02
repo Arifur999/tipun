@@ -10,31 +10,27 @@ import { useSubmit } from "@/hooks/useSubmit";
 import { failureText } from "@/lib/failureText";
 import { formatNumber } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
-import { cleanName, type FoundPeople } from "@/lib/numberFile";
+import { cleanName, type FoundPeople as Found } from "@/lib/numberFile";
 import type { SavedList } from "@/types/contacts.types";
 import { MAX_LIST_NAME } from "@/zod/contacts.validation";
-
-const LINES_SHOWN = 10;
-const PEOPLE_SHOWN = 3;
+import { FoundPeople } from "./FoundPeople";
 
 interface FoundListProps {
   lang: Lang;
   t: ContactsCopy;
   errors: ErrorsCopy;
   file: string;
-  found: FoundPeople;
+  found: Found;
   onSaved: (saved: SavedList) => void;
   onCancel: () => void;
 }
 
-/** What is in the file, before anything is saved. */
+/** What is in the file, and a name to save it under. */
 export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: FoundListProps) {
   const [name, setName] = useState(() => cleanName(file.replace(/\.[^.]+$/, ""), MAX_LIST_NAME));
   const { pending, failure, submit, isWrong } = useSubmit();
   const form = useFocusProblem(failure);
-  const count = (value: number) => formatNumber(lang, value);
   const nameTaken = failure?.code === "ALREADY_EXISTS";
-  const lines = found.wrongLines.slice(0, LINES_SHOWN).map(count).join(", ") + (found.wrongLines.length > LINES_SHOWN ? " …" : "");
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -44,27 +40,7 @@ export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: F
 
   return (
     <form ref={form} method="post" onSubmit={save} noValidate className="well stack gap-3 md:p-5">
-      <div role="status" className="stack gap-3">
-        <strong className="text-lg break-words">{t.found.replace("{rows}", count(found.rows)).replace("{file}", () => file)}</strong>
-        <div className="row gap-2">
-          <span className="chip chip-ink">{t.good.replace("{count}", count(found.people.length))}</span>
-          {found.repeated > 0 && <span className="chip chip-line">{t.repeated.replace("{count}", count(found.repeated))}</span>}
-          {found.wrongLines.length > 0 && <span className="chip chip-line">{t.wrong.replace("{count}", count(found.wrongLines.length))}</span>}
-        </div>
-      </div>
-      <div className="stack gap-2">
-        <p className="text-muted">{t.firstOnes}</p>
-        <ul className="stack gap-1">
-          {found.people.slice(0, PEOPLE_SHOWN).map((person) => (
-            <li key={person.phone} className="row gap-x-4 gap-y-0">
-              <span className="num">{person.phone}</span>
-              <strong className="min-w-0 break-words">{person.name || t.noName}</strong>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {lines && <p>{t.wrongLines.replace("{lines}", lines)}</p>}
-      <p className="text-muted">{t.leftOut}</p>
+      <FoundPeople lang={lang} t={t} file={file} found={found} />
       <Field
         label={t.listName}
         name="listName"
@@ -81,7 +57,7 @@ export function FoundList({ lang, t, errors, file, found, onSaved, onCancel }: F
       )}
       <div className="row gap-2.5">
         <button type="submit" className="btn btn-black" aria-disabled={pending}>
-          {t.save.replace("{count}", count(found.people.length))}
+          {t.save.replace("{count}", formatNumber(lang, found.people.length))}
         </button>
         <button type="button" className="btn btn-white" aria-disabled={pending} onClick={() => !pending && onCancel()}>
           {t.cancel}
