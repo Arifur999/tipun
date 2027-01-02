@@ -21,4 +21,8 @@ describe("newsSchema", () => {
     expect(fields({ en: { title: "New prices", text: "" } })).toEqual(["en.text"]);
     expect(fields({ en: { title: "", text: "SMS cost less." } })).toEqual(["en.title"]);
   });
+
+  it("marks a text with a tab from a spreadsheet, like the API does", () => {
+    expect(fields({ bn: { ...words, text: "SMS\tcost less." } })).toEqual(["bn.text"]);
+  });
 });

@@ -15,7 +15,13 @@ const title = z
 const text = z
   .string()
   .transform((value) => value.replace(/\r\n?/g, "\n").trim())
-  .pipe(z.string().min(3).max(MAX_NEWS));
+  .pipe(
+    z
+      .string()
+      .min(3)
+      .max(MAX_NEWS)
+      .regex(/^(?:\P{Cc}|\n)*$/u),
+  );
 const words = z.object({ title, text });
 const isEmpty = (value: { title: string; text: string }) => !value.title.trim() && !value.text.trim();
 
