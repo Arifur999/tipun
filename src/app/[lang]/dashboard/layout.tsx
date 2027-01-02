@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { OpenNews } from "@/components/modules/News/OpenNews";
 import { PanelFrame } from "@/components/modules/Panel/PanelFrame";
 import type { PanelLink } from "@/components/modules/Panel/PanelLinks";
 import { panelCopy } from "@/copy/panel";
@@ -29,6 +30,9 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   ];
   return (
     <PanelFrame area={t.area} links={links}>
+      <Suspense>
+        <OpenNews />
+      </Suspense>
       {children}
     </PanelFrame>
   );
