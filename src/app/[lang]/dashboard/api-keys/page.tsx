@@ -27,7 +27,7 @@ export default async function ApiKeysPage() {
           <h1 className="t1">{t.title}</h1>
           <p className="text-muted">{t.text}</p>
         </div>
-        <Link href={localHref(lang, "/docs")} className="btn btn-white">
+        <Link href={localHref(lang, "/dashboard/docs")} className="btn btn-white">
           {t.docs}
         </Link>
       </div>

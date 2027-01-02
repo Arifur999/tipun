@@ -26,8 +26,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     { href: "/dashboard/kyc", label: t.kyc, icon: "id", forOwner: true },
     { href: "/dashboard/team", label: t.team, icon: "person", forOwner: true },
     { href: "/dashboard/security", label: t.security, icon: "shield" },
-    { href: "/docs", label: t.docs, icon: "code" },
-    { href: "/pricing", label: t.pricing, icon: "tag" },
+    { href: "/dashboard/docs", label: t.docs, icon: "code" },
+    { href: "/dashboard/pricing", label: t.pricing, icon: "tag" },
     { href: "/dashboard/help", label: t.help, icon: "help" },
   ];
   return (

@@ -11,9 +11,10 @@ import { PanelUser } from "./PanelUser";
 /** The black menu of a panel. The parts that depend on the address or the person arrive a moment later. */
 export async function PanelNav({ area, links }: { area: string; links: MenuLink[] }) {
   const { lang, t } = await getCopy(panelCopy);
+  const start = links.find(({ isStart }) => isStart)?.href ?? "/";
   return (
     <nav aria-label={t.menuLabel} className="panel-nav on-dark">
-      <Link href={localHref(lang, "/")} className="panel-brand">
+      <Link href={localHref(lang, start)} className="panel-brand">
         <LogoMark inverted />
         <span className="leading-tight">
           <strong className="text-xl">Tipun</strong>

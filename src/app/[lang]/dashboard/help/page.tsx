@@ -21,7 +21,7 @@ export default async function HelpPage() {
     { ...t.topics.safety, href: "/dashboard/security" },
     { ...t.topics.recharge, href: "/dashboard/recharge" },
     { ...t.topics.unsent, href: "/dashboard/messages" },
-    { ...t.topics.software, href: "/docs" },
+    { ...t.topics.software, href: "/dashboard/docs" },
     { ...t.topics.refund, href: "/refund" },
   ];
   return (
