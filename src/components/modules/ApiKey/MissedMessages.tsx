@@ -13,7 +13,7 @@ import { webhookService } from "@/services/webhook.services";
 export async function MissedMessages({ page }: { page: number }) {
   const [{ lang, t: copy }, missed] = await Promise.all([getCopy(apiKeysCopy), webhookService.missed(page)]);
   const t = copy.missed;
-  const words = { lang, errors: errorsCopy[lang] };
+  const words = { lang, errors: { ...errorsCopy[lang], ALREADY_DONE: t.soon } };
   return (
     <FocusOnChange value={missed.total}>
       <section className="card stack min-w-0 gap-4">

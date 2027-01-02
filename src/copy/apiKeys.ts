@@ -97,6 +97,7 @@ export const apiKeysCopy = defineCopy({
       over: "আর হবে না",
       again: "আবার পাঠান",
       all: "সব আবার পাঠান",
+      soon: "পৌঁছে গেছে, নয়তো কয়েক মিনিটের মধ্যে নিজে থেকেই আবার যাবে।",
     },
     webhook: {
       title: "Webhook",
@@ -217,6 +218,7 @@ export const apiKeysCopy = defineCopy({
       over: "We have stopped",
       again: "Send again",
       all: "Send all again",
+      soon: "It has arrived, or it goes out again by itself within a few minutes.",
     },
     webhook: {
       title: "Webhook",
