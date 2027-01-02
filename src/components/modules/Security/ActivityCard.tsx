@@ -22,11 +22,13 @@ export async function ActivityCard({ page }: { page: number }) {
         <DataTable
           label={t.title}
           columns={[{ name: t.what }, { name: t.who }, { name: t.where }, { name: t.when }]}
-          rows={items.map(({ id, action, by, ip, userAgent, at }) => ({
+          rows={items.map(({ id, action, by, name, ip, userAgent, at }) => ({
             id,
             cells: [
               t.actions[action as KnownAction] ?? t.other,
-              t.by[by],
+              <span key="who" className="break-words">
+                {by === "TEAM" ? name : t.by[by]}
+              </span>,
               [deviceName(userAgent), ip].filter(Boolean).join(", ") || "-",
               formatDateTime(lang, at),
             ],

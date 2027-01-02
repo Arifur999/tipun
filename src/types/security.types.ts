@@ -48,8 +48,10 @@ export interface Warning {
 export interface Activity {
   id: string;
   action: string;
-  /** UNKNOWN is someone who tried to get in. TIPUN is one of us. */
-  by: "YOU" | "TIPUN" | "UNKNOWN";
+  /** UNKNOWN is someone who tried to get in. TIPUN is one of us. TEAM is someone else who works in this account. */
+  by: "YOU" | "TEAM" | "TIPUN" | "UNKNOWN";
+  /** Who of the team */
+  name: string | null;
   ip: string | null;
   userAgent: string | null;
   at: string;
