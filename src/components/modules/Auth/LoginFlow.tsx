@@ -2,48 +2,37 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { finishLoginAction, loginAction, resendLoginCodeAction } from "@/app/[lang]/(auth)/_action";
+import { loginAction } from "@/app/[lang]/(auth)/_action";
 import type { AuthCopy } from "@/copy/auth";
 import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
 import { leaveTo } from "@/lib/leaveTo";
+import type { LoginStep } from "@/types/auth.types";
 import { AuthForm } from "./AuthForm";
-import { CodeStep } from "./CodeStep";
+import { GoogleButton } from "./GoogleButton";
+import { SecondStep } from "./SecondStep";
 import { Field } from "@/components/shared/Field";
 import { PasswordField } from "@/components/shared/PasswordField";
 
-export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
+interface LoginFlowProps {
+  lang: Lang;
+  t: AuthCopy;
+  errors: ErrorsCopy;
+  withGoogle: boolean;
+}
+
+export function LoginFlow({ lang, t: copy, errors, withGoogle }: LoginFlowProps) {
   const { login: t, wrong } = copy;
-  /** Where the code is, once the password was right */
-  const [second, setSecond] = useState<"sms" | "app" | "backup" | null>(null);
-  const [phone, setPhone] = useState("");
-  const [mayRemember, setMayRemember] = useState(true);
+  /** There once the password was right */
+  const [second, setSecond] = useState<LoginStep | null>(null);
   const { pending, failure, submit, isWrong } = useSubmit();
-  const openPanel = () => leaveTo(localHref(lang, "/dashboard"));
 
   const start = (form: FormData) =>
     submit(
       () => loginAction({ identifier: String(form.get("identifier")), password: String(form.get("password")) }),
-      (data) => {
-        if (data.step === "done") return openPanel();
-        setPhone(data.phone ?? "");
-        setMayRemember(!data.everyTime);
-        setSecond(data.step === "app" ? "app" : "sms");
-      },
+      (step) => (step.step === "done" ? leaveTo(localHref(lang, "/dashboard")) : setSecond(step)),
     );
-
-  const ways = {
-    sms: { title: t.codeTitle.replace("{phone}", phone), help: copy.code.help, problem: wrong.code, resend: resendLoginCodeAction },
-    app: { title: t.appTitle, help: t.appHelp, problem: wrong.code, other: { label: t.useBackup, onPress: () => setSecond("backup") } },
-    backup: {
-      title: t.backupTitle,
-      help: t.backupHelp,
-      problem: wrong.backupCode,
-      isBackup: true,
-      other: { label: t.useApp, onPress: () => setSecond("app") },
-    },
-  };
 
   return (
     <>
@@ -65,6 +54,7 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
         }
       >
         <h1 className="t1">{t.title}</h1>
+        {withGoogle && <GoogleButton lang={lang} t={copy.google} errors={errors} />}
         <Field
           label={t.identifier}
           name="identifier"
@@ -90,29 +80,7 @@ export function LoginFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; 
         </PasswordField>
       </AuthForm>
 
-      {second && (
-        <CodeStep
-          // Another way in starts with an empty box
-          key={second}
-          lang={lang}
-          t={copy.code}
-          {...ways[second]}
-          errors={errors}
-          submitLabel={t.codeSubmit}
-          backLabel={t.codeBack}
-          onBack={() => setSecond(null)}
-          verify={(code, form) => finishLoginAction({ code, rememberDevice: form.has("rememberDevice") })}
-          onDone={openPanel}
-        >
-          {mayRemember && (
-            <label className="check">
-              <input type="checkbox" name="rememberDevice" />
-              {t.remember}
-            </label>
-          )}
-          <p className="hint">{t.lockNote}</p>
-        </CodeStep>
-      )}
+      {second && <SecondStep lang={lang} t={copy} errors={errors} first={second} onBack={() => setSecond(null)} />}
     </>
   );
 }
