@@ -119,7 +119,7 @@ export interface Flag {
   id: string;
   kind: "CAMPAIGN" | "API" | "VOICE" | "AREA";
   /** MARKED means one of us said so */
-  rule: "HARM" | "SCAM" | "MARKED";
+  rule: "HARM" | "SCAM" | "MARKED" | "BULK";
   /** The text, or the name of a recording */
   text: string;
   times: number;
