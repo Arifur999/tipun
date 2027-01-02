@@ -5,12 +5,17 @@ const SESSION = /^(?:__Host-)?tipun\.session_token$/;
 
 export const isSessionCookie = (name: string) => SESSION.test(name);
 
-/** Only the cookies the API gave us. Whatever else the browser sends stays here. */
+/** Large ones are cut in parts that end in .0, .1 and so on */
+const PAIR = /^[ \t]*((?:__Host-)?tipun\.[a-z_]+(?:\.\d+)?=.*)$/;
+
+/**
+ * Only the cookies the API gave us. Whatever else the browser sends stays here. Only spaces and tabs in front of a name are cut off, never with trim():
+ * that one also takes away signs that a browser counts as part of the name, and a cookie of another subdomain would become one of ours.
+ */
 export const cookiesForApi = (header: string | null) =>
   (header ?? "")
     .split(";")
-    .map((pair) => pair.trim())
-    .filter((pair) => PREFIX.test(pair))
+    .flatMap((pair) => PAIR.exec(pair)?.[1]?.trimEnd() ?? [])
     .join("; ");
 
 /** Reads one Set-Cookie line of the API, or null for a cookie that is not ours. Scripts can never read it, whatever the line says. */

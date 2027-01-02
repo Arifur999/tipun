@@ -6,7 +6,15 @@ describe("cookiesForApi", () => {
     expect(cookiesForApi("theme=dark; tipun.session_token=a.b%3D; __Host-tipun.two_factor=c; nottipun.x=1")).toBe(
       "tipun.session_token=a.b%3D; __Host-tipun.two_factor=c",
     );
+    expect(cookiesForApi("tipun.session_data.0=c=d;\ttipun.trust_device=e ;")).toBe("tipun.session_data.0=c=d; tipun.trust_device=e");
     expect(cookiesForApi(null)).toBe("");
+  });
+
+  it("does not make a cookie of another subdomain into the API's own", () => {
+    for (const sign of ["\u00a0", "\u2000", "\ufeff", "\v", "\f", "\u0085", "x"]) {
+      expect(cookiesForApi(`${sign}__Host-tipun.session_token=planted; __Host-tipun.session_token=real`)).toBe("__Host-tipun.session_token=real");
+      if (sign !== "x") expect(cookiesForApi(`__Host-tipun.session_token${sign}=planted`)).toBe("");
+    }
   });
 });
 
