@@ -51,7 +51,7 @@ export const docsCopy = defineCopy({
       check: "আমরাই পাঠিয়েছি কি না, মিলিয়ে নিন",
       checkText: "`X-Signature` এ সময় আর সই থাকে। `body` হবে রিকোয়েস্টের হুবহু লেখাটা, JSON খোলার আগে।",
       again:
-        "200 থেকে 299 এর মধ্যে উত্তর না পেলে আমরা ১ দিন ধরে আরও সর্বোচ্চ ৬ বার পাঠাই। তাই একই বার্তা দুবার আসতে পারে। `X-Event-Id` একই থাকলে দ্বিতীয়টা বাদ দিন। বার্তা আগে পরে আসতে পারে, কোনটা আগের তা `at` দেখে বুঝবেন।",
+        "200 থেকে 299 এর মধ্যে উত্তর না পেলে আমরা ১ দিন ধরে আরও সর্বোচ্চ ৬ বার পাঠাই। তারপরও না পৌঁছালে প্যানেলের “API key” পেজ থেকে ৩০ দিন পর্যন্ত আবার পাঠাতে পারবেন। তাই একই বার্তা দুবার আসতে পারে। `X-Event-Id` একই থাকলে দ্বিতীয়টা বাদ দিন। বার্তা আগে পরে আসতে পারে, কোনটা আগের তা `at` দেখে বুঝবেন।",
     },
     errors: {
       code: "কোড",
@@ -132,7 +132,7 @@ export const docsCopy = defineCopy({
       check: "Make sure it came from us",
       checkText: "`X-Signature` holds the time and the signature. `body` is the exact text of the request, before you read the JSON.",
       again:
-        "Without an answer from 200 to 299 we send it up to 6 more times within a day. So the same message can arrive twice. When the `X-Event-Id` is the same, skip the second one. Messages can arrive in another order, so go by the `at`.",
+        "Without an answer from 200 to 299 we send it up to 6 more times within a day. After that you can send it again for 30 days from the “API keys” page in your panel. So the same message can arrive twice. When the `X-Event-Id` is the same, skip the second one. Messages can arrive in another order, so go by the `at`.",
     },
     errors: {
       code: "Code",
