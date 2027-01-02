@@ -2,8 +2,9 @@
 
 import { attempt } from "@/lib/action";
 import { adminService } from "@/services/admin.services";
-import { decideSchema, type DecideInput } from "@/zod/admin.validation";
+import { approvePapersSchema, sendBackPapersSchema, type ApprovePapersInput, type SendBackPapersInput } from "@/zod/admin.validation";
 import { idSchema, type IdInput } from "@/zod/id";
 
 export const showNidAction = async (check: IdInput) => attempt(idSchema, check, adminService.nid);
-export const decideAction = async (decision: DecideInput) => attempt(decideSchema, decision, adminService.decide);
+export const approvePapersAction = async (form: ApprovePapersInput) => attempt(approvePapersSchema, form, adminService.approvePapers);
+export const sendBackPapersAction = async (form: SendBackPapersInput) => attempt(sendBackPapersSchema, form, adminService.sendBackPapers);

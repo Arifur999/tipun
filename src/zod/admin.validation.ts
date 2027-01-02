@@ -26,8 +26,9 @@ export const fineSchema = z.object({ id, seenAt, password });
 export const warnSchema = z.object({ id, seenAt, reason, password });
 export const withPasswordSchema = z.object({ id, password });
 export const paperSchema = z.object({ id, kind: z.enum(KYC_FILES) });
-/** The time says which papers were looked at. An empty reason approves. */
-export const decideSchema = z.object({ id, submittedAt: z.iso.datetime(), reason: reason.nullable() });
+/** The time says which papers were looked at. */
+export const approvePapersSchema = z.object({ id, submittedAt: seenAt, password });
+export const sendBackPapersSchema = z.object({ id, submittedAt: seenAt, reason });
 export const acceptSchema = z.object({
   id,
   bank: z
@@ -106,7 +107,8 @@ export type RefuseInput = z.input<typeof refuseSchema>;
 export type FineInput = z.input<typeof fineSchema>;
 export type WarnInput = z.input<typeof warnSchema>;
 export type WithPasswordInput = z.input<typeof withPasswordSchema>;
-export type DecideInput = z.input<typeof decideSchema>;
+export type ApprovePapersInput = z.input<typeof approvePapersSchema>;
+export type SendBackPapersInput = z.input<typeof sendBackPapersSchema>;
 export type AcceptInput = z.input<typeof acceptSchema>;
 export type ForgetLinkInput = z.input<typeof forgetLinkSchema>;
 export type AskPayoutInput = z.input<typeof askPayoutSchema>;

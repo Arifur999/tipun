@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { acceptSchema, balanceSchema, decideSchema, ownPricesSchema, paperSchema, pricesSchema, reasonSchema } from "./admin.validation";
+import {
+  acceptSchema,
+  approvePapersSchema,
+  balanceSchema,
+  ownPricesSchema,
+  paperSchema,
+  pricesSchema,
+  reasonSchema,
+  sendBackPapersSchema,
+} from "./admin.validation";
 
 const id = "0190a5a0-0000-7000-8000-000000000000";
 const password = "rickshaw-mango-7-river";
@@ -39,7 +48,13 @@ describe("admin forms", () => {
   it("wants a reason in words, on one line", () => {
     expect(reasonSchema.parse({ id, reason: " সেলফিটা ঝাপসা। " }).reason).toBe("সেলফিটা ঝাপসা।");
     for (const reason of ["", "  a ", "x".repeat(201), "two\nlines"]) expect(wrong(reasonSchema.safeParse({ id, reason }))).toEqual(["reason"]);
-    expect(decideSchema.parse({ id, submittedAt: "2026-12-31T10:00:00.000Z", reason: null }).reason).toBeNull();
+  });
+
+  it("approves papers only with a password, and sends them back only with a reason", () => {
+    const seen = { id, submittedAt: "2026-12-31T10:00:00.000Z" };
+    expect(approvePapersSchema.safeParse({ ...seen, password }).success).toBe(true);
+    expect(wrong(approvePapersSchema.safeParse({ ...seen, password: "" }))).toEqual(["password"]);
+    expect(wrong(sendBackPapersSchema.safeParse({ ...seen, reason: null }))).toEqual(["reason"]);
   });
 
   it("knows only the papers a customer can hand in", () => {

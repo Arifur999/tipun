@@ -25,7 +25,8 @@ import type { AreaTab, AreaToDo } from "@/types/area.types";
 import type { VoiceToHear } from "@/types/voice.types";
 import type {
   AcceptInput,
-  DecideInput,
+  ApprovePapersInput,
+  SendBackPapersInput,
   FineInput,
   LogInput,
   PricesInput,
@@ -65,7 +66,8 @@ export const adminService = {
   /** Both are written in the log before anything is shown */
   nid: ({ id }: IdInput) => httpClient.post<{ nid: string }>(`${at("kyc", id)}/nid`),
   paper: ({ id, kind }: z.output<typeof paperSchema>) => httpClient.getFile(`${at("kyc", id)}/files/${kind}`),
-  decide: ({ id, ...decision }: DecideInput) => httpClient.post<undefined>(`${at("kyc", id)}/decide`, decision),
+  approvePapers: ({ id, ...form }: ApprovePapersInput) => httpClient.post<undefined>(`${at("kyc", id)}/approve`, form),
+  sendBackPapers: ({ id, ...form }: SendBackPapersInput) => httpClient.post<undefined>(`${at("kyc", id)}/send-back`, form),
 
   recharges: (tab: RechargeTab, find: string, page: number) => httpClient.getPage<RechargeToCheck>("/admin/recharges", { tab, find, page }),
   acceptRecharge: ({ id, ...payment }: AcceptInput) => httpClient.post<undefined>(`${at("recharges", id)}/accept`, payment),
