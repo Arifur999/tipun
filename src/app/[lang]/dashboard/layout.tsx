@@ -28,6 +28,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     { href: "/dashboard/security", label: t.security, icon: "shield" },
     { href: "/docs", label: t.docs, icon: "code" },
     { href: "/pricing", label: t.pricing, icon: "tag" },
+    { href: "/dashboard/help", label: t.help, icon: "help" },
   ];
   return (
     <PanelFrame area={t.area} links={links}>
