@@ -11,7 +11,7 @@ import { ListenButton } from "./ListenButton";
 
 const LOOK: Record<VoiceStatus, string> = { WAITING: "", APPROVED: "chip-ink", REFUSED: "chip-line" };
 
-export async function VoiceList({ voices }: { voices: Voice[] }) {
+export async function VoiceList({ voices, canDelete }: { voices: Voice[]; canDelete: boolean }) {
   const { lang, t } = await getCopy(voicesCopy);
   return (
     <FocusOnChange value={voices.length} onlyWhenLost>
@@ -35,15 +35,17 @@ export async function VoiceList({ voices }: { voices: Voice[] }) {
               {refusedFor && <p className="break-words">{t.reason.replace("{reason}", () => refusedFor)}</p>}
               <div className="row gap-2.5">
                 <ListenButton src={localHref(lang, `/dashboard/voices/${id}/sound`)} label={t.play} about={name} failedText={t.playFailed} />
-                <ConfirmButton
-                  lang={lang}
-                  errors={errorsCopy[lang]}
-                  label={t.remove}
-                  sure={t.removeSure}
-                  no={t.no}
-                  about={name}
-                  action={deleteVoiceAction.bind(null, { id })}
-                />
+                {canDelete && (
+                  <ConfirmButton
+                    lang={lang}
+                    errors={errorsCopy[lang]}
+                    label={t.remove}
+                    sure={t.removeSure}
+                    no={t.no}
+                    about={name}
+                    action={deleteVoiceAction.bind(null, { id })}
+                  />
+                )}
               </div>
             </li>
           ))}

@@ -4,6 +4,7 @@ import { AreaForm } from "@/components/modules/Area/AreaForm";
 import { AreaList } from "@/components/modules/Area/AreaList";
 import { KycNotice } from "@/components/modules/Kyc/KycNotice";
 import { WarningNotice } from "@/components/modules/Security/WarningNotice";
+import { AskOwner } from "@/components/modules/Team/AskOwner";
 import { readPage } from "@/components/shared/Pager";
 import { areasCopy } from "@/copy/areas";
 import { districtsCopy } from "@/copy/districts";
@@ -32,6 +33,7 @@ export default async function AreasPage({ searchParams }: PageProps<"/[lang]/das
     voiceService.all(),
     walletService.get(),
   ]);
+  const maySend = me.business?.maySend ?? false;
   return (
     <div className="stack gap-5">
       <div>
@@ -40,8 +42,9 @@ export default async function AreasPage({ searchParams }: PageProps<"/[lang]/das
       </div>
       <KycNotice me={me} />
       <WarningNotice me={me} />
+      {!maySend && <AskOwner about="send" />}
       {/* On a phone the orders are far below the form */}
-      {orders.items.some(({ status }) => status === "PRICED") && (
+      {maySend && orders.items.some(({ status }) => status === "PRICED") && (
         <p className="card row justify-between gap-3 border-2 border-text">
           <strong className="font-semibold">{t.answer}</strong>
           <a href="#orders" className="btn btn-black">
@@ -50,7 +53,7 @@ export default async function AreasPage({ searchParams }: PageProps<"/[lang]/das
         </p>
       )}
       <div className="row items-start gap-5">
-        {me.business?.level !== "STARTER" && (
+        {maySend && me.business?.level !== "STARTER" && (
           <AreaForm
             lang={lang}
             t={t.form}
@@ -73,7 +76,7 @@ export default async function AreasPage({ searchParams }: PageProps<"/[lang]/das
           <p className="border-t border-line-ink pt-4 text-on-ink">{t.honest}</p>
         </aside>
       </div>
-      <AreaList orders={orders} balance={wallet.balance} />
+      <AreaList orders={orders} balance={wallet.balance} maySend={maySend} />
     </div>
   );
 }

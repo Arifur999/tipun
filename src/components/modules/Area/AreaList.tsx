@@ -7,7 +7,7 @@ import type { Page } from "@/types/api.types";
 import { AreaCard } from "./AreaCard";
 
 /** The orders by area, the newest first. */
-export async function AreaList({ orders, balance }: { orders: Page<AreaOrder>; balance: string }) {
+export async function AreaList({ orders, balance, maySend }: { orders: Page<AreaOrder>; balance: string; maySend: boolean }) {
   const { t } = await getCopy(areasCopy);
   return (
     <FocusOnChange value={orders.items.map(({ status }) => status).join()} onlyWhenLost>
@@ -17,7 +17,7 @@ export async function AreaList({ orders, balance }: { orders: Page<AreaOrder>; b
         </h2>
         {orders.items.length === 0 && <p className="card text-muted">{t.none}</p>}
         {orders.items.map((order) => (
-          <AreaCard key={order.id} order={order} balance={balance} />
+          <AreaCard key={order.id} order={order} balance={balance} maySend={maySend} />
         ))}
         <Pager path="/dashboard/areas" page={orders.page} totalPage={orders.totalPage} at="orders" />
       </section>
