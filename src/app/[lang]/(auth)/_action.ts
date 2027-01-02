@@ -2,6 +2,7 @@
 
 import { attempt } from "@/lib/action";
 import { authService } from "@/services/auth.services";
+import { teamService } from "@/services/team.services";
 import type { ActionResult } from "@/types/api.types";
 import {
   emailSchema,
@@ -18,6 +19,7 @@ import {
   type NewPasswordInput,
   type SignupCodeInput,
 } from "@/zod/auth.validation";
+import { joinSchema } from "@/zod/team.validation";
 
 /** A link that lost its end on the way here is as good as an old one. */
 async function withLink<T>(answer: Promise<ActionResult<T>>): Promise<ActionResult<T>> {
@@ -43,3 +45,8 @@ export const confirmEmailAction = async (token: string) => withLink(attempt(toke
 export const forgotPasswordAction = async (email: string) => attempt(emailSchema, { email }, (data) => authService.forgotPassword(data.email));
 
 export const resetPasswordAction = async (form: NewPasswordInput) => withLink(attempt(newPasswordSchema, form, authService.resetPassword));
+
+export const lookAtInviteAction = async (token: string) => withLink(attempt(tokenSchema, { token }, (data) => teamService.look(data.token)));
+
+/** Like the sign up form: the page sends what was typed, and the schema decides. */
+export const joinTeamAction = async (form: unknown) => withLink(attempt(joinSchema, form, teamService.join));
