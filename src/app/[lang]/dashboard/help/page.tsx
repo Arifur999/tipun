@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Facts } from "@/components/shared/Facts";
 import { helpCopy } from "@/copy/help";
-import { COMPANY } from "@/data/company";
+import { COMPANY, WHATSAPP_NUMBER } from "@/data/company";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
 import { requireMe } from "@/lib/session";
@@ -52,6 +52,7 @@ export default async function HelpPage() {
           <Facts
             rows={[
               { name: t.phone, value: phone },
+              ...(WHATSAPP_NUMBER ? [{ name: "WhatsApp", value: `+${WHATSAPP_NUMBER}` }] : []),
               { name: t.email, value: email },
             ]}
           />
