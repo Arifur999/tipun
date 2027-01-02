@@ -57,11 +57,12 @@ export function SignupFlow({ lang, t: copy, errors, withGoogle, googleEmail }: S
             <Link href={localHref(lang, "/login")} className="auth-link">
               {t.login}
             </Link>
+            {googleEmail && <span className="block text-sm text-muted">{copy.google.haveText}</span>}
           </p>
         }
       >
         <h1 className="t1 outline-none" {...(googleEmail && { tabIndex: -1, ref: takeCursor })}>
-          {t.title}
+          {googleEmail ? copy.google.newTitle : t.title}
         </h1>
         {withGoogle && <GoogleButton lang={lang} t={copy.google} errors={errors} />}
         {googleEmail && (

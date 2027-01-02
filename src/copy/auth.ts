@@ -81,7 +81,9 @@ export const authCopy = defineCopy({
       waitText: "Google থেকে উত্তর নিচ্ছি।",
       failed: "Google দিয়ে হলো না",
       toSecurity: "নিরাপত্তা পেজে ফিরুন",
-      newText: "এই ইমেইল Google থেকে এসেছে। আগে থেকে অ্যাকাউন্ট থাকলে পাসওয়ার্ড দিয়ে লগইন করুন, তারপর “নিরাপত্তা” পেজে Google যোগ করুন।",
+      newTitle: "আর একটু বাকি",
+      newText: "Google-এর কাজ হয়ে গেছে। এটা দিয়ে এখানে এখনো অ্যাকাউন্ট খোলা হয়নি, তাই নিচের ঘরগুলো একবার পূরণ করুন। এরপর থেকে Google দিয়েই লগইন হবে।",
+      haveText: "লগইন করে “নিরাপত্তা” পেজে Google যোগ করতে পারবেন।",
       passwordHint: "টাকা বা নিরাপত্তার কাজে এটা লাগবে। Google ছাড়াও এটা দিয়ে লগইন করা যাবে।",
     },
     code: {
@@ -200,7 +202,9 @@ export const authCopy = defineCopy({
       waitText: "We are waiting for Google.",
       failed: "Google login did not work",
       toSecurity: "Back to Security",
-      newText: "This email comes from Google. If you already have an account, log in with your password and connect Google on the “Security” page.",
+      newTitle: "Almost done",
+      newText: "Google worked. It has no account here yet, so fill in these fields once. From then on you can log in with Google.",
+      haveText: "After you log in, you can connect Google on the “Security” page.",
       passwordHint: "You need it for money and security. It also lets you log in without Google.",
     },
     code: {
