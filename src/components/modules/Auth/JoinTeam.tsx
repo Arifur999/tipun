@@ -11,12 +11,10 @@ import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
 import { leaveTo } from "@/lib/leaveTo";
 import { linkToken } from "@/lib/linkToken";
+import { takeCursor } from "@/lib/takeCursor";
 import type { Invite } from "@/types/team.types";
 import { AgreeText } from "./AgreeText";
 import { AuthForm } from "./AuthForm";
-
-/** Out here, so React runs it once. A new function on every render would take the cursor out of the form each time. */
-const takeCursor = (title: HTMLElement | null) => title?.focus();
 
 interface JoinTeamProps {
   lang: Lang;
