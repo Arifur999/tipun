@@ -27,6 +27,7 @@ export const privacyCopy = defineCopy<Policy>({
         title: "কী তথ্য রাখি",
         pairs: [
           ["অ্যাকাউন্ট", "ব্যবসার নাম, মোবাইল, ইমেইল আর ভাষা। পাসওয়ার্ড এমনভাবে রাখা হয় যে আমরাও পড়তে পারি না।"],
+          ["টিমের লোক", "যাঁদের টিমে ডাকা হয়, তাঁদের নাম আর মোবাইল। যোগ দিলে ইমেইল আর পাসওয়ার্ডও, একই নিয়মে।"],
           ["পরিচয়", "NID-র নাম, নম্বর আর ছবি, সেলফি। ব্যবসার কাগজ দিলে সেগুলোও, আর মালিক অন্য কেউ হলে তাঁর NID। নম্বর আর কাগজ এনক্রিপ্ট করা থাকে।"],
           ["যা পাঠান", "নম্বরের তালিকা, নাম, SMS-এর লেখা, কলের রেকর্ডিং, এলাকার অর্ডার, আর কখন কার কাছে গেছে।"],
           ["উত্তর", "কে কনফার্ম বা বাতিল করেছেন, কে বন্ধ করতে বলেছেন, কলে কোন বোতাম চেপেছেন আর কল কত সেকেন্ড চলেছে। কলের কথা আমরা রেকর্ড করি না।"],
@@ -71,6 +72,8 @@ export const privacyCopy = defineCopy<Policy>({
         pairs: [
           ["OTP", "কোডটা পড়া যায় এমনভাবে রাখা হয় না, আর মেয়াদ শেষের ৭ দিন পরে মুছে যায়। কোন নম্বরে গেছে, সেটা পাঠানো SMS-এর হিসাবে থাকে।"],
           ["অ্যাকাউন্ট খোলা শেষ না করলে যা লিখেছিলেন", "২ ঘণ্টার মধ্যে মুছে যায়"],
+          ["টিমে ডাকা, কিন্তু যোগ দেননি এমন কারও নাম আর নম্বর", "লিংকের মেয়াদ ২ দিন, তারপর মুছে যায়"],
+          ["টিম থেকে বাদ পড়া কারও লগইন", "সাথে সাথে মুছে যায়। তাঁর নাম আর নম্বর কাজের লগের সাথে থাকে।"],
           ["টেস্ট key দিয়ে করা SMS আর কল", "৩০ দিন"],
           ["webhook-এ পাঠানো খবর", "৩০ দিন"],
           ["যে কাগজ জমা দেননি বা ফেরত এসেছে", "৯০ দিন"],
@@ -140,6 +143,7 @@ export const privacyCopy = defineCopy<Policy>({
         title: "What we keep",
         pairs: [
           ["Account", "Business name, mobile number, email and language. Passwords are stored in a way that even we cannot read."],
+          ["People in a team", "The name and mobile number of everyone who is invited. Once they join also their email and password, kept the same way."],
           [
             "Identity",
             "The name, number and photos of your NID, and a selfie. Your business papers too, if you hand them in, and the NID of the owner if that is somebody else. The number and the papers are encrypted.",
@@ -202,6 +206,8 @@ export const privacyCopy = defineCopy<Policy>({
             "The code is never stored in a readable way, and it is deleted 7 days after it runs out. The number it went to stays in the list of SMS that were sent.",
           ],
           ["What you typed for an account you did not finish opening", "Deleted within 2 hours"],
+          ["Name and number of someone invited to a team who never joined", "The link works for 2 days and it is deleted after that"],
+          ["The login of someone removed from a team", "Deleted at once. Their name and number stay with the activity log."],
           ["SMS and calls made with a test key", "30 days"],
           ["Messages to a webhook", "30 days"],
           ["Papers you never handed in, or that were sent back", "90 days"],
