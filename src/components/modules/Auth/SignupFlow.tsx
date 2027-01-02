@@ -14,6 +14,7 @@ import { AgreeText } from "./AgreeText";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
 import { GoogleButton } from "./GoogleButton";
+import { GooglePerson } from "./GooglePerson";
 import { Field } from "@/components/shared/Field";
 import { PasswordField } from "@/components/shared/PasswordField";
 
@@ -65,12 +66,7 @@ export function SignupFlow({ lang, t: copy, errors, withGoogle, googleEmail }: S
           {googleEmail ? copy.google.newTitle : t.title}
         </h1>
         {withGoogle && <GoogleButton lang={lang} t={copy.google} errors={errors} />}
-        {googleEmail && (
-          <div className="well">
-            <p className="font-semibold break-words">{googleEmail}</p>
-            <p className="text-muted">{copy.google.newText}</p>
-          </div>
-        )}
+        {googleEmail && <GooglePerson lang={lang} t={copy.google} errors={errors} email={googleEmail} />}
         <div className="stack items-start gap-2">
           <span id={kindLabel} className="text-[15px] font-medium">
             {t.kind}
