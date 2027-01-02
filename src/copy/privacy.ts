@@ -72,7 +72,7 @@ export const privacyCopy = defineCopy<Policy>({
         pairs: [
           ["OTP", "কোডটা পড়া যায় এমনভাবে রাখা হয় না, আর মেয়াদ শেষের ৭ দিন পরে মুছে যায়। কোন নম্বরে গেছে, সেটা পাঠানো SMS-এর হিসাবে থাকে।"],
           ["অ্যাকাউন্ট খোলা শেষ না করলে যা লিখেছিলেন", "২ ঘণ্টার মধ্যে মুছে যায়"],
-          ["টিমে ডাকা, কিন্তু যোগ দেননি এমন কারও নাম আর নম্বর", "লিংকের মেয়াদ ২ দিন, তারপর মুছে যায়"],
+          ["টিমে ডাকা, কিন্তু যোগ দেননি এমন কারও নাম আর নম্বর", "লিংকের মেয়াদ ২ দিন, তারপর ডাকটা মুছে যায়। নাম আর নম্বর কাজের লগের সাথে থাকে।"],
           ["টিম থেকে বাদ পড়া কারও লগইন", "সাথে সাথে মুছে যায়। তাঁর নাম আর নম্বর কাজের লগের সাথে থাকে।"],
           ["টেস্ট key দিয়ে করা SMS আর কল", "৩০ দিন"],
           ["webhook-এ পাঠানো খবর", "৩০ দিন"],
@@ -206,7 +206,10 @@ export const privacyCopy = defineCopy<Policy>({
             "The code is never stored in a readable way, and it is deleted 7 days after it runs out. The number it went to stays in the list of SMS that were sent.",
           ],
           ["What you typed for an account you did not finish opening", "Deleted within 2 hours"],
-          ["Name and number of someone invited to a team who never joined", "The link works for 2 days and it is deleted after that"],
+          [
+            "Name and number of someone invited to a team who never joined",
+            "The link works for 2 days, then the invite is deleted. The name and number stay with the activity log.",
+          ],
           ["The login of someone removed from a team", "Deleted at once. Their name and number stay with the activity log."],
           ["SMS and calls made with a test key", "30 days"],
           ["Messages to a webhook", "30 days"],
