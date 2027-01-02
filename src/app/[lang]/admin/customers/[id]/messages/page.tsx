@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { DataTable } from "@/components/shared/DataTable";
 import { Pager, readPage } from "@/components/shared/Pager";
 import { adminCopy } from "@/copy/admin";
+import { askedHere } from "@/lib/askedHere";
 import { getCopy } from "@/lib/copy";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
@@ -19,6 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SentTextsPage({ params, searchParams }: PageProps<"/[lang]/admin/customers/[id]/messages">) {
   await requireAdmin();
   const [{ lang, t }, { id }, query] = await Promise.all([getCopy(adminCopy), params, searchParams]);
+  // A link on another site must not write in the log for them
+  if (!askedHere({ headers: await headers() })) redirect(localHref(lang, `/admin/customers/${encodeURIComponent(id)}`));
   const [customer, texts] = await orNotFound(Promise.all([adminService.customer(id), adminService.messages(id, readPage(query.page))]));
   return (
     <div className="stack gap-5">
