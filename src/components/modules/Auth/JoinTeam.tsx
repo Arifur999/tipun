@@ -15,6 +15,9 @@ import type { Invite } from "@/types/team.types";
 import { AgreeText } from "./AgreeText";
 import { AuthForm } from "./AuthForm";
 
+/** Out here, so React runs it once. A new function on every render would take the cursor out of the form each time. */
+const takeCursor = (title: HTMLElement | null) => title?.focus();
+
 interface JoinTeamProps {
   lang: Lang;
   t: TeamCopy["join"];
@@ -45,7 +48,7 @@ export function JoinTeam({ lang, t, auth, errors }: JoinTeamProps) {
   return (
     <AuthForm key="join" {...words} submitLabel={t.submit} onSubmit={join}>
       {/* The button that was pressed is gone, so the cursor comes here */}
-      <h1 className="t1 break-words" tabIndex={-1} ref={(title) => title?.focus()}>
+      <h1 className="t1 break-words" tabIndex={-1} ref={takeCursor}>
         {t.business.replace("{business}", () => invite.business)}
       </h1>
       <p className="break-words text-muted">{t.login.replace("{phone}", invite.phone).replace("{name}", () => invite.name)}</p>
