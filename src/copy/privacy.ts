@@ -27,6 +27,7 @@ export const privacyCopy = defineCopy<Policy>({
         title: "কী তথ্য রাখি",
         pairs: [
           ["অ্যাকাউন্ট", "ব্যবসার নাম, মোবাইল, ইমেইল আর ভাষা। পাসওয়ার্ড এমনভাবে রাখা হয় যে আমরাও পড়তে পারি না।"],
+          ["Google", "Google দিয়ে লগইন করলে সেই Google অ্যাকাউন্টের ইমেইল আর আইডি নম্বর। নাম, ছবি, মেইল বা কন্টাক্ট আমরা চাই না।"],
           ["টিমের লোক", "যাঁদের টিমে ডাকা হয়, তাঁদের নাম আর মোবাইল। যোগ দিলে ইমেইল আর পাসওয়ার্ডও, একই নিয়মে।"],
           ["পরিচয়", "NID-র নাম, নম্বর আর ছবি, সেলফি। ব্যবসার কাগজ দিলে সেগুলোও, আর মালিক অন্য কেউ হলে তাঁর NID। নম্বর আর কাগজ এনক্রিপ্ট করা থাকে।"],
           ["যা পাঠান", "নম্বরের তালিকা, নাম, SMS-এর লেখা, কলের রেকর্ডিং, এলাকার অর্ডার, আর কখন কার কাছে গেছে।"],
@@ -55,6 +56,7 @@ export const privacyCopy = defineCopy<Policy>({
           ["এলাকায় পাঠানোর কোম্পানি", "এলাকা, লেখা বা রেকর্ডিং, আর কাদের কাছে যাবে।"],
           ["পেমেন্ট কোম্পানি", "কত টাকা আর রসিদ নম্বর।"],
           ["ইমেইল আর সার্ভারের কোম্পানি", `তারা আমাদের হয়ে তথ্য রাখে বা পাঠায়। সার্ভার ${POLICY_GAPS.bn.serverPlace}।`],
+          ["Google", "Google দিয়ে লগইন করলে Google জানে যে আপনি Tipun-এ লগইন করছেন। এর বাইরে আমরা কিছু পাঠাই না।"],
           ["যে ব্যবসা SMS পাঠিয়েছে", "আপনি লিংকে বা কলে যে উত্তর দিয়েছেন, আর বন্ধ করতে বললে সেটাও।"],
           ["পুলিশ, আদালত বা সরকারি সংস্থা", "শুধু আইন অনুযায়ী চাইলে।"],
         ],
@@ -91,6 +93,7 @@ export const privacyCopy = defineCopy<Policy>({
           ["লগইন", "৭ দিন, তারপর আবার পাসওয়ার্ড লাগে"],
           ["“এই ডিভাইস ৩০ দিন মনে রাখুন”", "শেষ লগইনের পর ৩০ দিন, শুধু আপনি টিক দিলে"],
           ["লগইনের কোড দেওয়ার সময়", "১০ মিনিট"],
+          ["Google দিয়ে লগইন করার সময়", "১৫ মিনিট। নতুন অ্যাকাউন্ট খুললে ৩০ মিনিট।"],
         ],
       },
       rights: {
@@ -143,6 +146,7 @@ export const privacyCopy = defineCopy<Policy>({
         title: "What we keep",
         pairs: [
           ["Account", "Business name, mobile number, email and language. Passwords are stored in a way that even we cannot read."],
+          ["Google", "If you log in with Google: the email and the ID number of that Google account. We do not ask for your name, photo, mail or contacts."],
           ["People in a team", "The name and mobile number of everyone who is invited. Once they join also their email and password, kept the same way."],
           [
             "Identity",
@@ -186,6 +190,7 @@ export const privacyCopy = defineCopy<Policy>({
           ["Companies that send by area", "The area, the text or recording, and who it is meant for."],
           ["Payment companies", "The amount and the receipt number."],
           ["Email and server companies", `They store or send data for us. The servers are in ${POLICY_GAPS.en.serverPlace}.`],
+          ["Google", "If you log in with Google, it knows that you log in to Tipun. We send it nothing else."],
           ["The business that sent you an SMS", "The answer you gave through the link or in the call, and that you asked it to stop if you did."],
           ["Police, courts or public authorities", "Only when they ask for it under the law."],
         ],
@@ -228,6 +233,7 @@ export const privacyCopy = defineCopy<Policy>({
           ["Login", "7 days, then we ask for the password again"],
           ["“Remember this device for 30 days”", "30 days after your last login, only if you tick it"],
           ["While you enter the login code", "10 minutes"],
+          ["While you log in with Google", "15 minutes, or 30 minutes when you open a new account"],
         ],
       },
       rights: {
