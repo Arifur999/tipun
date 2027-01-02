@@ -31,7 +31,7 @@ export default async function CampaignsPage({ searchParams }: PageProps<"/[lang]
         </Link>
       </div>
       <StoppedNotice me={me} />
-      <LiveCard />
+      <LiveCard maySend={me.business?.maySend ?? false} />
       <CampaignTable tab={readTab(CAMPAIGN_TABS, tab)} page={readPage(page)} />
     </div>
   );

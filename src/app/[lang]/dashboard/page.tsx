@@ -36,7 +36,7 @@ export default async function DashboardPage() {
       <WarningNotice me={me} />
       <StoppedNotice me={me} />
       {business && <PriceNotice senderName={business.senderName} />}
-      {business && <LiveCard />}
+      {business && <LiveCard maySend={business.maySend} />}
       {business ? <Overview me={me} level={business.level} /> : <AccountCard me={me} />}
     </div>
   );

@@ -10,8 +10,8 @@ import { campaignService } from "@/services/campaign.services";
 import { KeepLooking } from "./KeepLooking";
 import { secondsUntilNews } from "./progress";
 
-/** The campaign that is running right now. Nothing at all when there is none. */
-export async function LiveCard() {
+/** The campaign that is running right now. Nothing at all when there is none. Everyone may pause it, going on is sending. */
+export async function LiveCard({ maySend }: { maySend: boolean }) {
   const { lang, t } = await getCopy(campaignsCopy);
   const [newest] = (await campaignService.all("live", 1)).items;
   if (!newest) return null;
@@ -39,7 +39,7 @@ export async function LiveCard() {
         </div>
       ))}
       <div className="row gap-2.5">
-        {campaign.state !== "REVIEW" && (
+        {campaign.state !== "REVIEW" && (maySend || !isPaused) && (
           <ActionButton
             lang={lang}
             errors={errorsCopy[lang]}
