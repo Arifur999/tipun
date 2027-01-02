@@ -7,7 +7,9 @@ import {
   changeKeySchema,
   createKeySchema,
   turnKeySchema,
+  againSchema,
   webhookSchema,
+  type AgainInput,
   type ChangeKeyInput,
   type CreateKeyInput,
   type TurnKeyInput,
@@ -25,4 +27,5 @@ export const removeKeyAction = async (apiKey: IdInput) => attempt(idSchema, apiK
 export const saveWebhookAction = async (form: WebhookInput) => attempt(webhookSchema, form, webhookService.save);
 export const changeSecretAction = async (form: PasswordOnlyInput) => attempt(passwordOnlySchema, form, webhookService.changeSecret);
 export const testWebhookAction = async () => attempt(nothingSchema, undefined, webhookService.test);
+export const bringAgainAction = async (message: AgainInput) => attempt(againSchema, message, webhookService.again);
 export const removeWebhookAction = async () => attempt(nothingSchema, undefined, webhookService.remove);

@@ -61,7 +61,11 @@ export const turnKeySchema = z.object({ id: z.uuid(), on: z.boolean(), password:
 /** The API also refuses an address inside a private network */
 export const webhookSchema = z.object({ url: z.string().trim().pipe(z.url().max(500)), password });
 
+/** Null brings every message again that did not arrive */
+export const againSchema = z.object({ id: z.uuid().nullable() });
+
 export type CreateKeyInput = z.input<typeof createKeySchema>;
 export type ChangeKeyInput = z.input<typeof changeKeySchema>;
 export type TurnKeyInput = z.input<typeof turnKeySchema>;
 export type WebhookInput = z.input<typeof webhookSchema>;
+export type AgainInput = z.input<typeof againSchema>;

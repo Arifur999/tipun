@@ -39,6 +39,22 @@ export interface Webhook {
   /** How their server answered last. Null together with a `lastAt` means not at all. */
   lastStatus: number | null;
   lastAt: string | null;
+  /** How many messages of the last 30 days did not arrive */
+  missed: number;
+}
+
+/** A message the customer's server did not take */
+export interface MissedMessage {
+  id: string;
+  /** Such as "sms.sent" */
+  event: string;
+  /** The number it is about */
+  to?: string;
+  /** Null when there was no answer */
+  lastStatus: number | null;
+  /** When we try again by ourselves. Null when we have stopped. */
+  nextAt: string | null;
+  createdAt: string;
 }
 
 export interface NewSecret {
