@@ -39,6 +39,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
 
   const isOver = state === "FINISHED" || state === "CANCELLED";
   const isPaused = state === "PAUSED";
+  const maySend = me.business?.maySend ?? false;
   const status = campaign.waitsFor ?? (isOnlyCalling(campaign) ? "CALLS" : state);
   const time = state === "NEXT" ? startAt : settledAt;
   return (
@@ -58,7 +59,7 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
           <Link href={localHref(lang, "/dashboard/campaigns")} className="btn btn-white">
             {t.all}
           </Link>
-          {(state === "LIVE" || isPaused) && (
+          {(state === "LIVE" || (isPaused && maySend)) && (
             <ActionButton
               lang={lang}
               errors={errorsCopy[lang]}
@@ -74,14 +75,16 @@ export default async function CampaignPage({ params, searchParams }: PageProps<"
               </Link>
             </>
           ) : (
-            <ConfirmButton
-              lang={lang}
-              errors={errorsCopy[lang]}
-              label={t.cancel}
-              sure={t.cancelSure}
-              no={t.no}
-              action={cancelCampaignAction.bind(null, { id: campaign.id })}
-            />
+            maySend && (
+              <ConfirmButton
+                lang={lang}
+                errors={errorsCopy[lang]}
+                label={t.cancel}
+                sure={t.cancelSure}
+                no={t.no}
+                action={cancelCampaignAction.bind(null, { id: campaign.id })}
+              />
+            )
           )}
         </div>
       </div>

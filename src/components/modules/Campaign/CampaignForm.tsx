@@ -36,6 +36,8 @@ interface CampaignFormProps {
   voices: Voice[] | null;
   /** A draft to go on with, or an older campaign to copy. Only a draft has an id. */
   first: { id?: string; listId: string | null; text: string; asBrand: boolean; startAt: string | null; call: CampaignDetail["call"] };
+  /** Someone in the team who may not send saves a draft for somebody else */
+  maySend: boolean;
   times: StartTimes;
   /** The name their SMS may go out under, or null */
   senderName: string | null;
@@ -49,7 +51,7 @@ interface CampaignFormProps {
  * Pick a list, write the SMS, pick a time. The first press on "start" saves a draft and shows the exact cost,
  * the second one starts it for at most that much. Every change in between asks for the cost again.
  */
-export function CampaignForm({ lang, t, errors, lists, voices, first, times, senderName, prices, balance, sampleLink }: CampaignFormProps) {
+export function CampaignForm({ lang, t, errors, lists, voices, first, maySend, times, senderName, prices, balance, sampleLink }: CampaignFormProps) {
   const router = useRouter();
   const [draftId, setDraftId] = useState(first.id);
   const [listId, setListId] = useState(first.listId);
@@ -111,14 +113,14 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
   };
 
   const start = async (agreed: CampaignPrice) => {
-    const started = await startCampaignAction({ id: agreed.id, maxCost: agreed.total });
+    const started = await startCampaignAction({ id: agreed.id, maxCost: agreed.total, savedAt: agreed.savedAt });
     if (!started.success && (started.code === "PRICE_CHANGED" || started.code === "START_PASSED")) setPrice(null);
     return started;
   };
   const onStart = (event: FormEvent) => {
     event.preventDefault();
     if (!isReady() || pending) return;
-    if (!price) return submit(save, setPrice);
+    if (!price || !maySend) return submit(save, setPrice);
     submit(
       () => start(price),
       () => {
@@ -148,6 +150,9 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
       },
     );
   };
+
+  const canStart = price && isEnough && price.people > 0;
+  const said = tested ? t.form.tested : price && !maySend ? t.form.draftSaved : canStart ? t.form.again : "";
 
   return (
     <form method="post" onSubmit={onStart} noValidate className="row items-start gap-5">
@@ -204,16 +209,18 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, times, sen
             {failureText(lang, errors, failure)}
           </p>
         )}
-        {isEnough && price?.people !== 0 && (
+        {(!maySend || (isEnough && price?.people !== 0)) && (
           <button type="submit" className="btn btn-big btn-white" aria-disabled={pending} onClick={ignoreDoubleClick}>
-            {price ? t.form.sure.replace("{count}", formatNumber(lang, price.people)) : t.form.go}
+            {!maySend ? t.form.saveDraft : price ? t.form.sure.replace("{count}", formatNumber(lang, price.people)) : t.form.go}
           </button>
         )}
-        <button type="button" className="btn btn-line" aria-disabled={pending} onClick={onTest}>
-          {t.form.test}
-        </button>
+        {maySend && (
+          <button type="button" className="btn btn-line" aria-disabled={pending} onClick={onTest}>
+            {t.form.test}
+          </button>
+        )}
         <p role="status" className="text-on-ink empty:sr-only">
-          {tested ? t.form.tested : price && isEnough && price.people > 0 ? t.form.again : ""}
+          {said}
         </p>
         {first.id && (
           <ConfirmButton

@@ -15,7 +15,7 @@ export const campaignService = {
   remove: ({ id }: IdInput) => httpClient.remove(pathOf(id)),
   test: ({ id }: IdInput) => httpClient.post<undefined>(`${pathOf(id)}/test`),
   // Every text is checked and written down before the answer, and a big list takes a while
-  start: ({ id, maxCost }: StartInput) => httpClient.post<undefined>(`${pathOf(id)}/start`, { maxCost }, 60_000),
+  start: ({ id, ...agreed }: StartInput) => httpClient.post<undefined>(`${pathOf(id)}/start`, agreed, 60_000),
   move: ({ id, to }: MoveInput) => httpClient.post<undefined>(`${pathOf(id)}/move`, { to }),
   cancel: ({ id }: IdInput) => httpClient.post<undefined>(`${pathOf(id)}/cancel`),
 };

@@ -17,6 +17,8 @@ export type ResultTab = (typeof RESULT_TABS)[number];
 
 /** What a draft costs if it starts now. Amounts are text with both paisa digits, such as "222.00". */
 export interface CampaignPrice {
+  /** When it was saved like this. Starting sends it back, so nothing starts that someone else wrote since. */
+  savedAt: string;
   id: string;
   /** Null is as soon as someone presses start */
   startAt: string | null;

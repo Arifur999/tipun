@@ -71,6 +71,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
         lists={lists}
         voices={callsAreOn ? voices.filter(({ status }) => status === "APPROVED") : null}
         first={first}
+        maySend={me.business?.maySend ?? false}
         times={startTimes()}
         senderName={me.business?.senderName ?? null}
         prices={wallet.prices}
