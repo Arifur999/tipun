@@ -87,6 +87,19 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* a word between two lines */
+  .auth-or {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--color-muted);
+  }
+  .auth-or::before,
+  .auth-or::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--color-line);
+  }
   .auth-code {
     min-height: 66px;
     font-family: var(--font-mono);
