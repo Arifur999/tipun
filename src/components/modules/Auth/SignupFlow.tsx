@@ -8,14 +8,25 @@ import type { ErrorsCopy } from "@/copy/errors";
 import { useSubmit } from "@/hooks/useSubmit";
 import { localHref, type Lang } from "@/lib/i18n";
 import { leaveTo } from "@/lib/leaveTo";
+import { takeCursor } from "@/lib/takeCursor";
 import type { BusinessKind } from "@/types/auth.types";
 import { AgreeText } from "./AgreeText";
 import { AuthForm } from "./AuthForm";
 import { CodeStep } from "./CodeStep";
+import { GoogleButton } from "./GoogleButton";
 import { Field } from "@/components/shared/Field";
 import { PasswordField } from "@/components/shared/PasswordField";
 
-export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy; errors: ErrorsCopy }) {
+interface SignupFlowProps {
+  lang: Lang;
+  t: AuthCopy;
+  errors: ErrorsCopy;
+  withGoogle?: boolean;
+  /** They came through Google, and this is the email it gave us. The API has it too, so the form does not send it. */
+  googleEmail?: string;
+}
+
+export function SignupFlow({ lang, t: copy, errors, withGoogle, googleEmail }: SignupFlowProps) {
   const { signup: t, wrong } = copy;
   const [kind, setKind] = useState<BusinessKind>("OWN_BUSINESS");
   const [signupId, setSignupId] = useState<string | null>(null);
@@ -49,7 +60,16 @@ export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy;
           </p>
         }
       >
-        <h1 className="t1">{t.title}</h1>
+        <h1 className="t1 outline-none" {...(googleEmail && { tabIndex: -1, ref: takeCursor })}>
+          {t.title}
+        </h1>
+        {withGoogle && <GoogleButton lang={lang} t={copy.google} errors={errors} />}
+        {googleEmail && (
+          <div className="well">
+            <p className="font-semibold break-words">{googleEmail}</p>
+            <p className="text-muted">{copy.google.newText}</p>
+          </div>
+        )}
         <div className="stack items-start gap-2">
           <span id={kindLabel} className="text-[15px] font-medium">
             {t.kind}
@@ -79,13 +99,16 @@ export function SignupFlow({ lang, t: copy, errors }: { lang: Lang; t: AuthCopy;
           hint={t.phoneHint}
           problem={isWrong("phone") && wrong.phone}
         />
-        <Field label={t.email} name="email" type="email" placeholder={copy.emailPlaceholder} autoComplete="email" problem={isWrong("email") && wrong.email} />
+        {!googleEmail && (
+          <Field label={t.email} name="email" type="email" placeholder={copy.emailPlaceholder} autoComplete="email" problem={isWrong("email") && wrong.email} />
+        )}
         <PasswordField
           label={t.password}
           name="password"
           placeholder={t.passwordPlaceholder}
           autoComplete="new-password"
           showLabel={copy.showPassword}
+          hint={googleEmail && copy.google.passwordHint}
           problem={isWrong("password") && wrong.newPassword}
         />
         <div>
