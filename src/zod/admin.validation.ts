@@ -69,13 +69,13 @@ export const changePhoneSchema = z.object({ id, phone: phoneSchema, reason, pass
 export const changeEmailSchema = z.object({ id, email, reason, password });
 /** `form` is made once per form, so pressing twice moves the money once. */
 export const balanceSchema = z.object({ id, form: z.uuid(), way: z.enum(["ADD", "TAKE"]), amount: taka, reason, password });
-/** An empty box goes back to the usual price. */
+/** An empty box goes back to the usual price, and is no monthly fee. */
 const ownPrice = z
   .string()
   .trim()
   .transform((text) => text || null)
   .pipe(taka.nullable());
-export const ownPricesSchema = z.object({ id, SMS: ownPrice, BRAND_SMS: ownPrice, CALL_MINUTE: ownPrice, password });
+export const ownPricesSchema = z.object({ id, SMS: ownPrice, BRAND_SMS: ownPrice, CALL_MINUTE: ownPrice, monthFee: ownPrice, password });
 /** Without a customer it is the log of everyone. */
 export const logSchema = z.object({ tab: z.enum(LOG_TABS), customer: z.union([z.uuid(), z.literal("")]) });
 /** A number of people as someone types it: ৪,০০০ or 4000 */

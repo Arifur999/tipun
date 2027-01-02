@@ -178,6 +178,8 @@ export interface CustomerDetail extends Customer {
   createdAt: string;
   /** The usual price of each service, and the one we agreed on with them */
   prices: { service: Service; usual: string; own: string | null }[];
+  /** For every month in which they send something */
+  monthFee: string | null;
   /** The name their SMS may go out under, and the one they asked for with their papers */
   sender: { on: string | null; asked: string | null };
   /** Since when they stopped their own sending */

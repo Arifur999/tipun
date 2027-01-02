@@ -14,8 +14,9 @@ describe("admin forms", () => {
   });
 
   it("goes back to the usual price when the box is empty", () => {
-    const form = { id, SMS: "০.৩৫", BRAND_SMS: " ", CALL_MINUTE: "", password };
-    expect(ownPricesSchema.parse(form)).toMatchObject({ SMS: "0.35", BRAND_SMS: null, CALL_MINUTE: null });
+    const form = { id, SMS: "০.৩৫", BRAND_SMS: " ", CALL_MINUTE: "", monthFee: "১০০০", password };
+    expect(ownPricesSchema.parse(form)).toMatchObject({ SMS: "0.35", BRAND_SMS: null, CALL_MINUTE: null, monthFee: "1000" });
+    expect(ownPricesSchema.parse({ ...form, monthFee: "" }).monthFee).toBeNull();
     expect(wrong(ownPricesSchema.safeParse({ ...form, CALL_MINUTE: "0.555" }))).toEqual(["CALL_MINUTE"]);
   });
 

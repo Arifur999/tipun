@@ -10,7 +10,7 @@ const inWords = (note: string, names: Record<string, string>) => note.replace(/[
 
 /** The API writes notes in a short form of its own. This puts them into words and leaves what a person typed as it is. */
 function noteText(lang: Lang, action: string, note: string) {
-  const { kyc, rules, prices, log } = adminCopy[lang];
+  const { kyc, rules, prices, ownPrice, log } = adminCopy[lang];
   const words = log.notes;
   if (action.startsWith("kyc.")) {
     const names: Record<string, string> = { ...kyc.steps, ...paperNames(lang) };
@@ -19,14 +19,15 @@ function noteText(lang: Lang, action: string, note: string) {
   if (action === "rules.changed") return note === "off: -" ? words.allOn : words.off.replace("{names}", inWords(note.replace("off: ", ""), rules.names));
   if (action === "price.changed") return inWords(note, prices.services).replace(/\((?=\d)/g, `(${words.buy} `);
   if (action === "price.agreed") {
-    const names: Record<string, string> = prices.services;
-    const priceOf = (price: string) => (price === "-" ? words.usual : formatFineRate(lang, Number(price)));
-    return note.replace(/([A-Z_]+) (\S+) > ([^\s,]+)/g, (_, service: string, from: string, to: string) =>
-      words.price
+    const names: Record<string, string> = { ...prices.services, MONTH_FEE: ownPrice.monthFee };
+    return note.replace(/([A-Z_]+) (\S+) > ([^\s,]+)/g, (_, service: string, from: string, to: string) => {
+      const none = service === "MONTH_FEE" ? words.noFee : words.usual;
+      const priceOf = (price: string) => (price === "-" ? none : formatFineRate(lang, Number(price)));
+      return words.price
         .replace("{service}", names[service] ?? service)
         .replace("{from}", priceOf(from))
-        .replace("{to}", priceOf(to)),
-    );
+        .replace("{to}", priceOf(to));
+    });
   }
   if (action === "sender.changed") {
     const [from = "", to = ""] = note.split(" > ").map((name) => (name === "-" ? words.noName : name));

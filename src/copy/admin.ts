@@ -444,7 +444,10 @@ export const adminCopy = defineCopy({
     },
     ownPrice: {
       title: "এই কাস্টমারের আলাদা দাম",
-      usual: "সবার যে দাম, সেটাই।",
+      usual: "সবার যে দাম, সেটাই। মাসিক ফি নেই।",
+      monthFee: "মাসিক ফি",
+      monthFeeHint:
+        "মাসের প্রথম SMS বা কলের সাথে একবার কাটে, কিছু না পাঠালে কাটে না। এ মাসে কিছু পাঠিয়ে থাকলে সামনের মাস থেকে। খালি মানে ফি নেই। আগে কাস্টমারের সাথে কথা বলে নিন।",
       own: "আলাদা ঠিক করা: {prices}।",
       taka: "টাকা",
       usualIs: "সবার দাম {price}",
@@ -538,6 +541,7 @@ export const adminCopy = defineCopy({
         name: "{from} থেকে {to}",
         noName: "নাম ছাড়া",
         usual: "সবার দাম",
+        noFee: "ফি নেই",
         buy: "কেনা",
       },
       actions: {
@@ -1008,7 +1012,10 @@ export const adminCopy = defineCopy({
     },
     ownPrice: {
       title: "Own prices for this customer",
-      usual: "The usual prices.",
+      usual: "The usual prices, no monthly fee.",
+      monthFee: "Monthly fee",
+      monthFeeHint:
+        "Taken once, with the first SMS or call of a month. A month with nothing sent is free. If they already sent something this month, it starts with the next. Empty is no fee. Agree on it with them first.",
       own: "Agreed with them: {prices}.",
       taka: "taka",
       usualIs: "Usually {price}",
@@ -1103,6 +1110,7 @@ export const adminCopy = defineCopy({
         name: "from {from} to {to}",
         noName: "no name",
         usual: "the usual price",
+        noFee: "no fee",
         buy: "bought at",
       },
       actions: {

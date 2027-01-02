@@ -8,10 +8,11 @@ import { formatMoney } from "@/lib/format";
 import type { CustomerDetail } from "@/types/admin.types";
 import type { AdminWords } from "./adminWords";
 
-/** The prices we agreed on with one customer. An empty box is the usual price. */
-export function OwnPricesRow({ customer: { id, prices }, ...words }: AdminWords & { customer: CustomerDetail }) {
+/** The prices and the monthly fee we agreed on with one customer. An empty box is the usual price, and no fee. */
+export function OwnPricesRow({ customer: { id, prices, monthFee }, ...words }: AdminWords & { customer: CustomerDetail }) {
   const { lang, t } = words;
   const agreed = prices.flatMap(({ service, own }) => (own ? [`${t.prices.services[service]} ${formatMoney(lang, own)}`] : []));
+  if (monthFee) agreed.push(`${t.ownPrice.monthFee} ${formatMoney(lang, monthFee)}`);
   return (
     <SettingRow
       title={t.ownPrice.title}
@@ -38,11 +39,28 @@ export function OwnPricesRow({ customer: { id, prices }, ...words }: AdminWords 
                   problem={isWrong(service) && t.ownPrice.problem}
                 />
               ))}
+              <Field
+                label={`${t.ownPrice.monthFee} (${t.ownPrice.taka})`}
+                name="monthFee"
+                inputMode="decimal"
+                autoComplete="off"
+                maxLength={12}
+                defaultValue={monthFee ?? ""}
+                hint={t.ownPrice.monthFeeHint}
+                problem={isWrong("monthFee") && t.ownPrice.problem}
+              />
               <p className="text-muted">{t.ownPrice.hint}</p>
             </>
           )}
           action={(read) =>
-            setOwnPricesAction({ id, SMS: read("SMS"), BRAND_SMS: read("BRAND_SMS"), CALL_MINUTE: read("CALL_MINUTE"), password: read("password") })
+            setOwnPricesAction({
+              id,
+              SMS: read("SMS"),
+              BRAND_SMS: read("BRAND_SMS"),
+              CALL_MINUTE: read("CALL_MINUTE"),
+              monthFee: read("monthFee"),
+              password: read("password"),
+            })
           }
           onDone={() => done(t.ownPrice.saved)}
         />

@@ -7,7 +7,7 @@ import type { CustomerDetail } from "@/types/admin.types";
 export async function CustomerFacts({ customer }: { customer: CustomerDetail }) {
   const { lang, t: copy } = await getCopy(adminCopy);
   const t = copy.customers;
-  const { owner, team, stoppedAt, heldAt, sender } = customer;
+  const { owner, team, monthFee, stoppedAt, heldAt, sender } = customer;
   return (
     <section className="card min-w-0 flex-[5_1_340px] md:p-7">
       <h2 className="t2 mb-3">{t.details}</h2>
@@ -20,6 +20,7 @@ export async function CustomerFacts({ customer }: { customer: CustomerDetail }) 
             name: copy.prices.services[service],
             value: own ? t.ownPrice.replace("{price}", formatMoney(lang, own)) : formatMoney(lang, usual),
           })),
+          ...(monthFee ? [{ name: copy.ownPrice.monthFee, value: formatMoney(lang, monthFee) }] : []),
           ...(sender.on ? [{ name: copy.sender.title, value: sender.on }] : []),
           { name: t.level, value: t.levels[customer.level] },
           { name: t.liveKeys, value: formatNumber(lang, customer.liveKeys) },
