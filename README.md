@@ -38,6 +38,8 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and T
 | `/dashboard/api-keys/[id]`                  | One key: its name, the servers it works from and its daily limit                                      |
 | `/dashboard/api-keys/missed`                | Messages the customer's server did not take, with a button to send them again                         |
 | `/dashboard/team`                           | People with a login of their own in this account, and who of them may send                            |
+| `/dashboard/docs`                           | The same as `/docs`, inside the panel                                                                 |
+| `/dashboard/pricing`                        | What this customer pays, also when we agreed on other prices                                          |
 | `/dashboard/help`                           | How to reach us, and where to look first                                                              |
 | `/admin`                                    | For a Super Admin: sales, cost and profit, what waits for a look, and the button that stops everyone  |
 | `/admin/kyc`, `/admin/kyc/[id]`             | Compare the papers with what the customer typed, then approve or send back                            |
