@@ -35,7 +35,7 @@ describe("proxy", () => {
 
   it("lets the panel through with a login cookie, and with no other", () => {
     expect(visit("/dashboard", "tipun.session_token=x").headers.get("x-middleware-rewrite")).toBe("http://tipun.test/bn/dashboard");
-    expect(visit("/dashboard", "__Secure-tipun.session_token=x").headers.get("x-middleware-rewrite")).toBe("http://tipun.test/bn/dashboard");
+    expect(visit("/dashboard", "__Host-tipun.session_token=x").headers.get("x-middleware-rewrite")).toBe("http://tipun.test/bn/dashboard");
     expect(visit("/dashboard", "session_token=x; theme=dark").headers.get("location")).toBe("http://tipun.test/login");
   });
 

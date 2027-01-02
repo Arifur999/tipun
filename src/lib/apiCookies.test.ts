@@ -3,8 +3,8 @@ import { cookiesForApi, isSessionCookie, lastAddress, loginCookies, readSetCooki
 
 describe("cookiesForApi", () => {
   it("passes on only the API's own cookies", () => {
-    expect(cookiesForApi("theme=dark; tipun.session_token=a.b%3D; __Secure-tipun.two_factor=c; nottipun.x=1")).toBe(
-      "tipun.session_token=a.b%3D; __Secure-tipun.two_factor=c",
+    expect(cookiesForApi("theme=dark; tipun.session_token=a.b%3D; __Host-tipun.two_factor=c; nottipun.x=1")).toBe(
+      "tipun.session_token=a.b%3D; __Host-tipun.two_factor=c",
     );
     expect(cookiesForApi(null)).toBe("");
   });
@@ -12,8 +12,8 @@ describe("cookiesForApi", () => {
 
 describe("readSetCookie", () => {
   it("keeps the value and how long it lasts", () => {
-    const cookie = readSetCookie("__Secure-tipun.session_token=abc.d%2Be%3D; Max-Age=604800; Path=/; HttpOnly; Secure; SameSite=Lax");
-    expect(cookie).toMatchObject({ name: "__Secure-tipun.session_token", value: "abc.d+e=", maxAge: 604800, secure: true });
+    const cookie = readSetCookie("__Host-tipun.session_token=abc.d%2Be%3D; Max-Age=604800; Path=/; HttpOnly; Secure; SameSite=Lax");
+    expect(cookie).toMatchObject({ name: "__Host-tipun.session_token", value: "abc.d+e=", maxAge: 604800, secure: true });
   });
 
   it("removes a cookie the API removes", () => {
@@ -44,16 +44,16 @@ describe("loginCookies", () => {
     for (const cookie of ended) expect(cookie).toMatchObject({ value: "", maxAge: 0, path: "/" });
   });
 
-  it("asks for https on a live site, or a browser would not take a __Secure- cookie away", () => {
+  it("asks for https on a live site, or a browser would not take a __Host- cookie away", () => {
     vi.stubEnv("NODE_ENV", "production");
-    expect(loginCookies([{ name: "__Secure-tipun.session_token" }])).toMatchObject([{ secure: true, maxAge: 0 }]);
+    expect(loginCookies([{ name: "__Host-tipun.session_token" }])).toMatchObject([{ secure: true, maxAge: 0 }]);
     vi.unstubAllEnvs();
   });
 });
 
 describe("isSessionCookie", () => {
   it("knows the login cookie, with and without https", () => {
-    expect(["tipun.session_token", "__Secure-tipun.session_token"].every(isSessionCookie)).toBe(true);
+    expect(["tipun.session_token", "__Host-tipun.session_token"].every(isSessionCookie)).toBe(true);
     expect(["tipun.two_factor", "x-tipun.session_token"].some(isSessionCookie)).toBe(false);
   });
 });

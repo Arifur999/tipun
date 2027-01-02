@@ -1,6 +1,7 @@
-const PREFIX = /^(?:__Secure-)?tipun\./;
+/** On a live site the API puts __Host- in front, so no other subdomain can set one of these. */
+const PREFIX = /^(?:__Host-)?tipun\./;
 
-const SESSION = /^(?:__Secure-)?tipun\.session_token$/;
+const SESSION = /^(?:__Host-)?tipun\.session_token$/;
 
 export const isSessionCookie = (name: string) => SESSION.test(name);
 
