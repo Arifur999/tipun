@@ -25,10 +25,11 @@ export function InviteCard({ max, ...words }: InviteCardProps) {
   return (
     <section className="card md:p-7">
       <ul>
-        <SettingRow title={t.title} text={t.text} change={t.open} close={words.t.close}>
+        <SettingRow title={t.title} heading="h2" text={t.text} change={t.open} close={words.t.close}>
           {(done) => (
             <PasswordForm
               {...words}
+              errors={{ ...words.errors, ALREADY_EXISTS: t.alreadyIn }}
               submitLabel={t.send}
               before={(isWrong) => (
                 <>

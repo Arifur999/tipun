@@ -36,6 +36,7 @@ export const teamCopy = defineCopy({
       maySendHint: "টিক না দিলে তিনি তালিকা আর খসড়া তৈরি করবেন, কিন্তু কিছু পাঠাতে পারবেন না। পরে বদলানো যায়।",
       send: "লিংক পাঠান",
       sent: "SMS পাঠানো হয়েছে।",
+      alreadyIn: "এই নম্বর আগেই আপনার টিমে আছে।",
       full: "টিমে {max} জন পর্যন্ত নেওয়া যায়। নতুন কাউকে নিতে আগে একজনকে বাদ দিন।",
     },
     who: {
@@ -97,6 +98,7 @@ export const teamCopy = defineCopy({
       maySendHint: "Without this they can prepare lists and drafts, but nothing goes out. You can change it later.",
       send: "Send the link",
       sent: "The SMS has been sent.",
+      alreadyIn: "This number is already in your team.",
       full: "A team holds up to {max} people. Remove someone first to add another.",
     },
     who: {
