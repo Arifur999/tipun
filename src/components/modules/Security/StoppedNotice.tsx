@@ -12,21 +12,23 @@ import { StoppedByUs } from "./StoppedByUs";
 export async function StoppedNotice({ me }: { me: Me }) {
   if (!me.business) return null;
   const { stoppedAt, stoppedByUs } = await safetyService.mine();
-  if (stoppedByUs) return <StoppedByUs />;
-  if (!stoppedAt) return null;
+  if (!stoppedAt) return stoppedByUs ? <StoppedByUs /> : null;
   const { lang, t } = await getCopy(securityCopy);
   return (
-    <section className="card row justify-between gap-x-6 gap-y-3 border-2 border-ink">
-      <h2 className="font-semibold outline-none" data-focus tabIndex={-1}>
-        {t.sending.title}
-      </h2>
-      {isOwner(me) ? (
-        <Link href={localHref(lang, "/dashboard/security")} className="btn btn-black">
-          {t.sending.go}
-        </Link>
-      ) : (
-        <p className="text-muted">{teamCopy[lang].askOwner.stopped}</p>
-      )}
-    </section>
+    <>
+      {stoppedByUs && <StoppedByUs />}
+      <section className="card row justify-between gap-x-6 gap-y-3 border-2 border-ink">
+        <h2 className="font-semibold outline-none" data-focus tabIndex={-1}>
+          {t.sending.title}
+        </h2>
+        {isOwner(me) ? (
+          <Link href={localHref(lang, "/dashboard/security")} className="btn btn-black">
+            {t.sending.go}
+          </Link>
+        ) : (
+          <p className="text-muted">{teamCopy[lang].askOwner.stopped}</p>
+        )}
+      </section>
+    </>
   );
 }
