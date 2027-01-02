@@ -12,8 +12,16 @@ import { localHref } from "@/lib/i18n";
 import { orNotFound } from "@/lib/orNotFound";
 import { contactsService } from "@/services/contacts.services";
 
+interface PeopleTableProps {
+  listId: string;
+  /** Nobody can bring someone back who was taken out, so that is for those who may send */
+  mayRemove: boolean;
+  page: number;
+  find: string;
+}
+
 /** Everyone in a list, or only the ones someone looked for. */
-export async function PeopleTable({ listId, page, find }: { listId: string; page: number; find: string }) {
+export async function PeopleTable({ listId, mayRemove, page, find }: PeopleTableProps) {
   const { lang, t } = await getCopy(contactsCopy);
   const people = await orNotFound(contactsService.people(listId, page, find));
   const path = `/dashboard/contacts/${listId}`;
@@ -38,7 +46,7 @@ export async function PeopleTable({ listId, page, find }: { listId: string; page
         ) : (
           <DataTable
             label={t.inList}
-            columns={[{ name: t.name }, { name: t.phone }, { name: t.state }, { name: t.action }]}
+            columns={[{ name: t.name }, { name: t.phone }, { name: t.state }, ...(mayRemove ? [{ name: t.action }] : [])]}
             rows={people.items.map(({ id, name, phone, stopped }) => ({
               id,
               cells: [
@@ -49,16 +57,20 @@ export async function PeopleTable({ listId, page, find }: { listId: string; page
                 <span key="state" className={`chip ${stopped ? "chip-ink" : ""}`.trim()}>
                   {stopped ? t.quiet : t.gets}
                 </span>,
-                <ConfirmButton
-                  key="remove"
-                  lang={lang}
-                  errors={errorsCopy[lang]}
-                  label={t.remove}
-                  sure={t.removeSure}
-                  no={t.no}
-                  about={name ?? phone}
-                  action={removePersonAction.bind(null, { listId, id })}
-                />,
+                ...(mayRemove
+                  ? [
+                      <ConfirmButton
+                        key="remove"
+                        lang={lang}
+                        errors={errorsCopy[lang]}
+                        label={t.remove}
+                        sure={t.removeSure}
+                        no={t.no}
+                        about={name ?? phone}
+                        action={removePersonAction.bind(null, { listId, id })}
+                      />,
+                    ]
+                  : []),
               ],
             }))}
           />

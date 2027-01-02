@@ -53,6 +53,8 @@ export interface CampaignDetail extends Campaign {
   /** The name it goes out under. Null means our usual number. */
   sender: string | null;
   hasLink: boolean;
+  /** Whether you may delete it while it is a draft */
+  mayDelete: boolean;
   /** Who does not answer the SMS gets a call. The name is gone when the recording was deleted. */
   call: { voiceId: string | null; name: string | null; after: CallAfter } | null;
   /** When the next person gets a call, if they have not answered by then */

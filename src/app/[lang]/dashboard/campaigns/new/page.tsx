@@ -50,6 +50,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
   const isDraft = older?.state === "DRAFT";
   const first = {
     id: isDraft ? older.id : undefined,
+    mayDelete: isDraft && older.mayDelete,
     listId: lists.find((list) => list.id === wanted)?.id ?? null,
     text: older?.text ?? "",
     asBrand: Boolean(older?.sender),
@@ -78,7 +79,7 @@ export default async function NewCampaignPage({ searchParams }: PageProps<"/[lan
         senderName={me.business?.senderName ?? null}
         prices={wallet.prices}
         balance={wallet.balance}
-        sampleLink={`${SITE_URL}/r/xxxxxxxx`}
+        sampleLink={`${SITE_URL}/r/xxxxxxxxxx`}
       />
     </div>
   );

@@ -54,7 +54,12 @@ export default async function ListPage({ params, searchParams }: PageProps<"/[la
       </div>
       <PersonForm lang={lang} t={t} errors={errorsCopy[lang]} listId={id} />
       <ListChanges lang={lang} t={t} errors={errorsCopy[lang]} list={list} />
-      <PeopleTable listId={id} page={readPage(page)} find={typeof find === "string" ? find.trim().slice(0, 60) : ""} />
+      <PeopleTable
+        listId={id}
+        mayRemove={me.business?.maySend ?? false}
+        page={readPage(page)}
+        find={typeof find === "string" ? find.trim().slice(0, 60) : ""}
+      />
     </div>
   );
 }

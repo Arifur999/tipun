@@ -35,7 +35,7 @@ interface CampaignFormProps {
   /** The recordings we have approved. Null while calls are not possible at all. */
   voices: Voice[] | null;
   /** A draft to go on with, or an older campaign to copy. Only a draft has an id. */
-  first: { id?: string; listId: string | null; text: string; asBrand: boolean; startAt: string | null; call: CampaignDetail["call"] };
+  first: { id?: string; mayDelete: boolean; listId: string | null; text: string; asBrand: boolean; startAt: string | null; call: CampaignDetail["call"] };
   /** Someone in the team who may not send saves a draft for somebody else */
   maySend: boolean;
   times: StartTimes;
@@ -222,7 +222,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, maySend, t
         <p role="status" className="text-on-ink empty:sr-only">
           {said}
         </p>
-        {first.id && (
+        {first.id && first.mayDelete && (
           <ConfirmButton
             lang={lang}
             errors={errors}
