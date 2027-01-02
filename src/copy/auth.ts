@@ -10,7 +10,7 @@ export const authCopy = defineCopy({
     showPassword: "পাসওয়ার্ড দেখান",
     /** Shown under a field that needs another look */
     wrong: {
-      businessName: "২ থেকে ৮০ অক্ষরের মধ্যে নাম লিখুন।",
+      businessName: "২ থেকে ৮০ অক্ষরের মধ্যে নাম লিখুন। “Tipun” নামটা দেওয়া যাবে না।",
       phone: "১১ সংখ্যার মোবাইল নম্বর লিখুন, যেমন 01712345678।",
       email: "পুরো ইমেইল ঠিকানা লিখুন।",
       newPassword: "কমপক্ষে ১২ অক্ষর লাগবে।",
@@ -130,7 +130,7 @@ export const authCopy = defineCopy({
     emailPlaceholder: "name@company.com",
     showPassword: "Show password",
     wrong: {
-      businessName: "Write a name of 2 to 80 characters.",
+      businessName: "Write a name of 2 to 80 characters. It cannot be “Tipun”.",
       phone: "Write an 11-digit mobile number, such as 01712345678.",
       email: "Write the full email address.",
       newPassword: "Use at least 12 characters.",

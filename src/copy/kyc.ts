@@ -26,7 +26,7 @@ export const kycCopy = defineCopy({
       businessNameProblem: "২ থেকে ৮০ অক্ষরের মধ্যে নাম লিখুন।",
       senderName: "SMS-এ যে নাম দেখাতে চান",
       senderHint: "ইংরেজিতে সর্বোচ্চ {max} অক্ষর। এখন {count}টি। না চাইলে খালি রাখুন।",
-      senderProblem: "৩ থেকে ১১টা ইংরেজি অক্ষর বা সংখ্যা দিন, অন্তত একটা অক্ষর থাকতে হবে।",
+      senderProblem: "৩ থেকে ১১টা ইংরেজি অক্ষর বা সংখ্যা দিন, অন্তত একটা অক্ষর থাকতে হবে। “Tipun” নামটা দেওয়া যাবে না।",
     },
     files: {
       NID_FRONT: { name: "NID-এর সামনের পাশ", note: "চার কোনা আর সব লেখা যেন দেখা যায়" },
@@ -98,7 +98,7 @@ export const kycCopy = defineCopy({
       businessNameProblem: "Write a name of 2 to 80 characters.",
       senderName: "Name you want on the SMS",
       senderHint: "Up to {max} English characters. Now {count}. Leave it empty if you do not want one.",
-      senderProblem: "Use 3 to 11 English letters or digits, with at least one letter.",
+      senderProblem: "Use 3 to 11 English letters or digits, with at least one letter. It cannot be “Tipun”.",
     },
     files: {
       NID_FRONT: { name: "Front of the NID", note: "All four corners, text easy to read" },
