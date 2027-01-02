@@ -114,6 +114,13 @@ export const walletCopy = defineCopy({
       due: "এরপর যে SMS, কল বা ক্যাম্পেইন শুরু করবেন, তার সাথে এই মাসের ফি কাটবে। যে মাসে কিছু শুরু করবেন না, সে মাসে ফি নেই।",
       taken: "এ মাসে আর ফি কাটবে না। পরের ফি কাটবে সামনের মাসের প্রথম SMS, কল বা ক্যাম্পেইনের সাথে। যে মাসে কিছু শুরু করবেন না, সে মাসে ফি নেই।",
     },
+    ownPrices: {
+      title: "আপনার দাম",
+      text: "যতটুকু পাঠাবেন ততটুকুই কাটবে। কল কেউ না ধরলে টাকা কাটে না।",
+      area: "এলাকা ধরে SMS বা কল",
+      byOrder: "আগে জানাব",
+      note: "বাংলা SMS ৭০ অক্ষর পর্যন্ত একটি SMS ধরা হয়, ইংরেজি ১৬০ অক্ষর পর্যন্ত। একটা কল সর্বোচ্চ ১ মিনিট চলে, ধরলে ১ মিনিটের দাম কাটে।",
+    },
     nextPrices: { title: "{date} থেকে নতুন দাম", line: "{service} {price}, এখন {now}" },
     services: { SMS: "একটা SMS", BRAND_SMS: "নিজের নামে একটা SMS", CALL_MINUTE: "এক মিনিট কল" },
     asked: "যত টাকার রিচার্জ ছিল",
@@ -233,6 +240,13 @@ export const walletCopy = defineCopy({
       due: "The next SMS, call or campaign you start takes the fee for this month along. A month in which you start nothing is free.",
       taken:
         "No more fee is taken this month. The next one comes with the first SMS, call or campaign of next month. A month in which you start nothing is free.",
+    },
+    ownPrices: {
+      title: "Your prices",
+      text: "We take only for what you send. A call nobody answers costs nothing.",
+      area: "SMS or calls by area",
+      byOrder: "Told first",
+      note: "A Bangla SMS holds up to 70 characters, an English one up to 160. A call lasts 1 minute at most, and one that is answered costs 1 minute.",
     },
     nextPrices: { title: "New prices from {date}", line: "{service} {price}, now {now}" },
     services: { SMS: "One SMS", BRAND_SMS: "One SMS under your name", CALL_MINUTE: "One minute of calling" },
