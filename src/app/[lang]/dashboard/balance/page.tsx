@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EntryTable } from "@/components/modules/Wallet/EntryTable";
+import { MonthFeeNotice } from "@/components/modules/Wallet/MonthFeeNotice";
 import { readPage } from "@/components/shared/Pager";
 import { walletCopy } from "@/copy/wallet";
 import { getCopy } from "@/lib/copy";
@@ -28,6 +29,7 @@ export default async function BalancePage({ searchParams }: PageProps<"/[lang]/d
           </Link>
         )}
       </div>
+      <MonthFeeNotice />
       <EntryTable page={readPage((await searchParams).page)} />
     </div>
   );

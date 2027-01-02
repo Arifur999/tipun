@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KycNotice } from "@/components/modules/Kyc/KycNotice";
 import { LowBalanceCard } from "@/components/modules/Wallet/LowBalanceCard";
+import { MonthFeeNotice } from "@/components/modules/Wallet/MonthFeeNotice";
 import { PriceNotice } from "@/components/modules/Wallet/PriceNotice";
 import { RechargeForm } from "@/components/modules/Wallet/RechargeForm";
 import { RechargeTable } from "@/components/modules/Wallet/RechargeTable";
@@ -35,6 +36,7 @@ export default async function RechargePage({ searchParams }: PageProps<"/[lang]/
         </Link>
       </div>
       <KycNotice me={me} />
+      <MonthFeeNotice />
       <PriceNotice senderName={me.business?.senderName ?? null} />
       {me.business?.level !== "STARTER" && <RechargeForm lang={lang} t={t} errors={errorsCopy[lang]} wallet={wallet} />}
       {isOwner(me) && <LowBalanceCard lang={lang} t={t} errors={errorsCopy[lang]} balance={wallet.balance} lowBalance={wallet.lowBalance} />}
