@@ -1,4 +1,4 @@
-import { finishGoogleAction } from "@/app/[lang]/(auth)/_action";
+import { finishGoogleAction, unfinishedGoogleAction } from "@/app/[lang]/(auth)/_action";
 import type { ActionResult } from "@/types/api.types";
 import type { GoogleStep } from "@/types/auth.types";
 
@@ -13,7 +13,11 @@ let asked: { address: string; answer: Promise<GoogleBack | null> } | null = null
 async function ask(address: string): Promise<GoogleBack | null> {
   const said = new URLSearchParams(address);
   const [code, state] = [said.get("code"), said.get("state")];
-  if (!code && !said.has("error")) return null;
+  if (!code && !said.has("error")) {
+    const result = await unfinishedGoogleAction().catch(() => null);
+    asked = null;
+    return result?.success ? { fromSecurity: false, result } : null;
+  }
   const answer = async (): Promise<GoogleBack["result"]> => {
     // They pressed "Cancel" there, or Google had a problem
     if (said.has("error")) return { success: false, code: "GOOGLE_FAILED" };
@@ -29,7 +33,7 @@ async function ask(address: string): Promise<GoogleBack | null> {
 
 /**
  * Who came back from Google. Its code works only once, so a page that starts twice gets the same answer.
- * Null when nobody did: the page was loaded again, opened by hand or opened in the other language.
+ * Without a code the page was loaded again or opened in the other language: then an unfinished sign up goes on. Null when there is none.
  */
 export function finishGoogle() {
   const address = window.location.search;

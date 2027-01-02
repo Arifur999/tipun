@@ -48,6 +48,8 @@ export const startGoogleAction = async (form: LanguageInput) => attempt(language
 
 export const finishGoogleAction = async (form: GoogleBackInput) => attempt(googleBackSchema, form, authService.finishGoogle);
 
+export const unfinishedGoogleAction = async () => attempt(nothingSchema, undefined, authService.unfinishedGoogle);
+
 export const confirmEmailAction = async (token: string) => withLink(attempt(tokenSchema, { token }, (data) => authService.confirmEmail(data.token)));
 
 export const forgotPasswordAction = async (email: string) => attempt(emailSchema, { email }, (data) => authService.forgotPassword(data.email));

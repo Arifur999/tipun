@@ -57,7 +57,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - Money goes back the way it came in. No form asks for a number or an account to send it to, because a stolen login would then empty the balance.
 - `POLICY.reopenDays` is `REOPEN_DAYS` in the API. Change both together.
 - A row in `CustomerChanges` that goes away once its work is done belongs in the `value` of the `FocusOnChange` there, or the cursor is lost with it.
-- Google sends people back to `/login/google` with a code that works once. `lib/googleBack` uses it once, also when React starts the page twice, and then takes it out of the address. The API decides what comes next; the website never looks at who it is. The address also stands in the Google console, so never rename that page.
+- Google sends people back to `/login/google` with a code that works once. `lib/googleBack` uses it once, also when React starts the page twice, and then takes it out of the address. Opened again without a code, the page goes on with an unfinished sign up, or to `/login`. The API decides what comes next; the website never looks at who it is. The address also stands in the Google console, so never rename that page.
 - Links in mails carry their token behind a `#`, so no server sees it. The page reads it when its button is pressed (`lib/linkToken`).
 - Opening `/r/[code]` must not answer anything: phones and mail apps open links on their own. Only a button press counts.
 - Anything that cannot be undone goes through `ConfirmButton`, a small change that can be undone through `ActionButton`.

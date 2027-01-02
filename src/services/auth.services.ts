@@ -12,6 +12,8 @@ export const authService = {
   /** Where at Google this browser has to go */
   startGoogle: (form: LanguageInput) => httpClient.post<{ url: string }>("/auth/google", form),
   finishGoogle: (form: GoogleBackInput) => httpClient.post<GoogleStep>("/auth/google/back", form),
+  /** The sign up form of someone who came back from Google and then opened the page again */
+  unfinishedGoogle: () => httpClient.get<GoogleStep>("/auth/google/unfinished"),
   me: () => httpClient.get<Me>("/auth/me"),
   logout: () => httpClient.post<undefined>("/auth/logout"),
   resendConfirmMail: () => httpClient.post<undefined>("/auth/email/resend"),
