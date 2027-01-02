@@ -22,7 +22,7 @@ export function NewsForm({ news, times, ...words }: NewsFormProps) {
   return (
     <section className="card md:p-7">
       <ul>
-        <SettingRow title={news.title} text={null} change={t.write} close={t.close}>
+        <SettingRow title={news.title} heading="h2" text={null} change={t.write} close={t.close}>
           {(done) => <Form {...words} news={news} times={times} onDone={() => done(news.sent)} />}
         </SettingRow>
       </ul>

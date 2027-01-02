@@ -6,6 +6,8 @@ import { useUntilLeave } from "@/hooks/useUntilLeave";
 
 interface SettingRowProps {
   title: string;
+  /** `h2` where nothing else stands between this row and the title of the page */
+  heading?: "h2" | "h3";
   text: ReactNode;
   change: string;
   close: string;
@@ -14,7 +16,7 @@ interface SettingRowProps {
 }
 
 /** One setting: what it is now and a button that opens the form to change it. */
-export function SettingRow({ title, text, change, close, children }: SettingRowProps) {
+export function SettingRow({ title, heading: Heading = "h3", text, change, close, children }: SettingRowProps) {
   const router = useRouter();
   const button = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useUntilLeave(false);
@@ -35,7 +37,7 @@ export function SettingRow({ title, text, change, close, children }: SettingRowP
     <li className="stack gap-3 border-t border-line py-4 first:border-0 first:pt-0 last:pb-0">
       <div className="row justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 flex-[1_1_240px]">
-          <h3 className="font-semibold">{title}</h3>
+          <Heading className="font-semibold">{title}</Heading>
           <div className="break-words text-muted">{text}</div>
         </div>
         <button
