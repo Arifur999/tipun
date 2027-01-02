@@ -237,7 +237,7 @@ export const adminCopy = defineCopy({
         yesSure: "হ্যাঁ, পাঠানো শুরু হোক",
         no: "পাঠাবেন না",
         reason: "কেন পাঠাবেন না",
-        reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন। সব টাকা ব্যালেন্সে ফিরে যাবে।",
+        reasonHint: "কাস্টমার এই লেখাটাই SMS-এ পাবেন। সব SMS আর কলের দাম ব্যালেন্সে ফিরে যাবে।",
       },
       releaseNote:
         "ছাড়লে এই লেখার ওয়েবসাইট এই কাস্টমারের জন্য চেনা হয়ে যাবে, পরে আর আটকাবে না। ছোট করা লিংক সব সময় আটকায়। শুরুর সময় এক দিনের বেশি আগে পার হয়ে থাকলে ক্যাম্পেইন থেমে থাকবে, আর কাস্টমার SMS পাবেন।",
@@ -447,7 +447,7 @@ export const adminCopy = defineCopy({
       usual: "সবার যে দাম, সেটাই। মাসিক ফি নেই।",
       monthFee: "মাসিক ফি",
       monthFeeHint:
-        "মাসের প্রথম SMS বা কলের সাথে একবার কাটে, কিছু না পাঠালে কাটে না। এ মাসে কিছু পাঠিয়ে থাকলে সামনের মাস থেকে। খালি মানে ফি নেই। আগে কাস্টমারের সাথে কথা বলে নিন।",
+        "মাসের প্রথম SMS, কল বা ক্যাম্পেইনের সাথে একবার কাটে, কিছু শুরু না করলে কাটে না। এ মাসে কিছু পাঠিয়ে থাকলে সামনের মাস থেকে। খালি মানে ফি নেই। আগে কাস্টমারের সাথে কথা বলে নিন।",
       own: "আলাদা ঠিক করা: {prices}।",
       taka: "টাকা",
       usualIs: "সবার দাম {price}",
@@ -803,7 +803,7 @@ export const adminCopy = defineCopy({
         yesSure: "Yes, start sending",
         no: "Do not send",
         reason: "Why it is not sent",
-        reasonHint: "The customer gets exactly this text by SMS. All the money goes back to the balance.",
+        reasonHint: "The customer gets exactly this text by SMS. The price of all its SMS and calls goes back to the balance.",
       },
       releaseNote:
         "After that, the website in this text counts as known for this customer and is not held again. Shortened links always are. If it should have started more than a day ago, it stays paused and the customer gets an SMS.",
@@ -1015,7 +1015,7 @@ export const adminCopy = defineCopy({
       usual: "The usual prices, no monthly fee.",
       monthFee: "Monthly fee",
       monthFeeHint:
-        "Taken once, with the first SMS or call of a month. A month with nothing sent is free. If they already sent something this month, it starts with the next. Empty is no fee. Agree on it with them first.",
+        "Taken once, with the first SMS, call or campaign of a month. A month in which they start nothing is free. If they already sent something this month, it starts with the next. Empty is no fee. Agree on it with them first.",
       own: "Agreed with them: {prices}.",
       taka: "taka",
       usualIs: "Usually {price}",

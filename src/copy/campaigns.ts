@@ -126,7 +126,7 @@ export const campaignsCopy = defineCopy({
       FINISHED: "{time} এ শেষ হয়েছে।",
       CANCELLED: "বাতিল করা হয়েছে। বাকি টাকা ব্যালেন্সে ফিরে গেছে।",
     },
-    refused: "আমরা এটা পাঠাইনি, সব টাকা ব্যালেন্সে ফিরে গেছে। কারণ: {reason}",
+    refused: "আমরা এটা পাঠাইনি। সব SMS আর কলের দাম ব্যালেন্সে ফিরে গেছে। কারণ: {reason}",
     results: {
       title: "কী হলো",
       confirmed: "কনফার্ম করেছেন",
@@ -315,7 +315,7 @@ export const campaignsCopy = defineCopy({
       FINISHED: "Finished on {time}.",
       CANCELLED: "Cancelled. The rest of the money is back in your balance.",
     },
-    refused: "We did not send this, and all the money is back in your balance. The reason: {reason}",
+    refused: "We did not send this. The price of all its SMS and calls is back in your balance. The reason: {reason}",
     results: {
       title: "What came of it",
       confirmed: "Confirmed",

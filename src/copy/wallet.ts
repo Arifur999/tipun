@@ -111,8 +111,8 @@ export const walletCopy = defineCopy({
     recharge: "রিচার্জ করুন",
     monthFee: {
       title: "মাসিক ফি {amount}",
-      due: "পরের SMS বা কলের সাথে এই মাসের ফি কাটবে। কোনো মাসে কিছু না পাঠালে ফি নেই।",
-      taken: "পরের ফি কাটবে সামনের মাসের প্রথম SMS বা কলের সাথে। কোনো মাসে কিছু না পাঠালে ফি নেই।",
+      due: "এরপর যে SMS, কল বা ক্যাম্পেইন শুরু করবেন, তার সাথে এই মাসের ফি কাটবে। যে মাসে কিছু শুরু করবেন না, সে মাসে ফি নেই।",
+      taken: "এই মাসের ফি কাটা হয়ে গেছে। পরের ফি কাটবে সামনের মাসের প্রথম SMS, কল বা ক্যাম্পেইনের সাথে। যে মাসে কিছু শুরু করবেন না, সে মাসে ফি নেই।",
     },
     nextPrices: { title: "{date} থেকে নতুন দাম", line: "{service} {price}, এখন {now}" },
     services: { SMS: "একটা SMS", BRAND_SMS: "নিজের নামে একটা SMS", CALL_MINUTE: "এক মিনিট কল" },
@@ -230,8 +230,9 @@ export const walletCopy = defineCopy({
     recharge: "Recharge",
     monthFee: {
       title: "Monthly fee {amount}",
-      due: "Your next SMS or call takes the fee for this month along. A month in which you send nothing is free.",
-      taken: "The next fee comes with the first SMS or call of next month. A month in which you send nothing is free.",
+      due: "The next SMS, call or campaign you start takes the fee for this month along. A month in which you start nothing is free.",
+      taken:
+        "The fee for this month is paid. The next one comes with the first SMS, call or campaign of next month. A month in which you start nothing is free.",
     },
     nextPrices: { title: "New prices from {date}", line: "{service} {price}, now {now}" },
     services: { SMS: "One SMS", BRAND_SMS: "One SMS under your name", CALL_MINUTE: "One minute of calling" },
