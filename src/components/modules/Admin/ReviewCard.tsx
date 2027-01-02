@@ -67,7 +67,7 @@ export function ReviewCard({ campaign, ...words }: AdminWords & { campaign: Camp
         {...words}
         about={business.name}
         words={t.campaigns.answer}
-        yes={{ label: t.campaigns.answer.yes, sure: t.campaigns.answer.yesSure, action: releaseCampaignAction.bind(null, { id }) }}
+        yes={{ label: t.campaigns.answer.yes, sure: t.campaigns.answer.yesSure, withPassword: (password) => releaseCampaignAction({ id, password }) }}
         onNo={(reason, harmful) => refuseCampaignAction({ id, reason, harmful })}
       >
         {doubts.includes("LINK") && <p className="text-muted">{t.campaigns.releaseNote}</p>}

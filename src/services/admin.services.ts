@@ -78,7 +78,7 @@ export const adminService = {
   refusePayout: ({ id, reason }: ReasonInput) => httpClient.post<undefined>(`${at("payouts", id)}/refuse`, { reason }),
 
   campaigns: (page: number) => httpClient.getPage<CampaignToRead>("/admin/campaigns", { page }),
-  releaseCampaign: ({ id }: IdInput) => httpClient.post<undefined>(`${at("campaigns", id)}/release`),
+  releaseCampaign: ({ id, password }: WithPasswordInput) => httpClient.post<undefined>(`${at("campaigns", id)}/release`, { password }),
   refuseCampaign: ({ id, ...refusal }: RefuseInput) => httpClient.post<undefined>(`${at("campaigns", id)}/refuse`, refusal),
   voices: (tab: VoiceTab, page: number) => httpClient.getPage<VoiceToHear>("/admin/voices", { tab, page }),
   voiceSound: ({ id }: IdInput) => httpClient.getFile(`${at("voices", id)}/sound`),
