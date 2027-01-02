@@ -21,6 +21,11 @@ describe("signupSchema", () => {
     expect(wrongFields({ phone })).toEqual([]);
   });
 
+  it("needs no email from someone who came through Google, but never takes an empty box", () => {
+    expect(wrongFields({ email: undefined })).toEqual([]);
+    expect(wrongFields({ email: "" })).toEqual(["email"]);
+  });
+
   it.each([
     ["phone", { phone: "0171234567" }],
     ["email", { email: "nusrat@" }],

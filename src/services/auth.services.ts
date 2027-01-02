@@ -1,6 +1,6 @@
 import { httpClient } from "@/lib/httpClient";
-import type { LoginStep, Me } from "@/types/auth.types";
-import type { LoginCodeInput, LoginInput, NewPasswordInput, SignupCodeInput, SignupInput } from "@/zod/auth.validation";
+import type { GoogleStep, LoginStep, Me } from "@/types/auth.types";
+import type { GoogleBackInput, LanguageInput, LoginCodeInput, LoginInput, NewPasswordInput, SignupCodeInput, SignupInput } from "@/zod/auth.validation";
 
 export const authService = {
   startSignup: (form: SignupInput) => httpClient.post<{ signupId: string }>("/auth/signup", form),
@@ -9,6 +9,9 @@ export const authService = {
   login: (form: LoginInput) => httpClient.post<LoginStep>("/auth/login", form),
   resendLoginCode: () => httpClient.post<undefined>("/auth/login/resend"),
   finishLogin: (form: LoginCodeInput) => httpClient.post<undefined>("/auth/login/verify", form),
+  /** Where at Google this browser has to go */
+  startGoogle: (form: LanguageInput) => httpClient.post<{ url: string }>("/auth/google", form),
+  finishGoogle: (form: GoogleBackInput) => httpClient.post<GoogleStep>("/auth/google/back", form),
   me: () => httpClient.get<Me>("/auth/me"),
   logout: () => httpClient.post<undefined>("/auth/logout"),
   resendConfirmMail: () => httpClient.post<undefined>("/auth/email/resend"),

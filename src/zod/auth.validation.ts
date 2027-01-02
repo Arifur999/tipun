@@ -32,20 +32,26 @@ export const businessNameSchema = z
   .max(80)
   .regex(/^[^\p{Cc}<>]+$/u);
 
+export const language = z.enum(LANGS);
+
 export const signupSchema = z.object({
   kind: z.enum(["OWN_BUSINESS", "SOFTWARE_COMPANY"]),
   businessName: businessNameSchema,
   phone: phoneSchema,
-  email,
+  /** Left out by someone who came through Google: the API knows it from there */
+  email: email.optional(),
   password: newPassword,
   acceptedTerms: z.literal(true),
-  language: z.enum(LANGS),
+  language,
 });
 
 export const signupIdSchema = z.object({ signupId: z.uuid() });
 export const signupCodeSchema = z.object({ signupId: z.uuid(), code: codeSchema });
 export const loginSchema = z.object({ identifier: z.string().trim().min(1).max(254), password });
 export const loginCodeSchema = z.object({ code: secondCodeSchema, rememberDevice: z.boolean() });
+export const languageSchema = z.object({ language });
+/** What Google put in the address it sent someone back to */
+export const googleBackSchema = z.object({ code: z.string().min(1).max(2000), state: z.string().min(1).max(200) });
 export const emailSchema = z.object({ email });
 const token = z.string().regex(/^[\w-]{10,200}$/);
 export const newPasswordSchema = z.object({ token, password: newPassword });
@@ -56,4 +62,6 @@ export type SignupInput = z.input<typeof signupSchema>;
 export type SignupCodeInput = z.input<typeof signupCodeSchema>;
 export type LoginInput = z.input<typeof loginSchema>;
 export type LoginCodeInput = z.input<typeof loginCodeSchema>;
+export type LanguageInput = z.input<typeof languageSchema>;
+export type GoogleBackInput = z.input<typeof googleBackSchema>;
 export type NewPasswordInput = z.input<typeof newPasswordSchema>;

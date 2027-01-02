@@ -11,6 +11,9 @@ export interface LoginStep {
   everyTime?: boolean;
 }
 
+/** After Google a login goes on as after the password. "new": no account yet, so the sign up form is next. "connected": it opens this account from now on. */
+export type GoogleStep = LoginStep | { step: "new"; email: string } | { step: "connected" };
+
 /** The logged-in person */
 export interface Me {
   id: string;

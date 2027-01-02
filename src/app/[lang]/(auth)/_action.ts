@@ -6,6 +6,8 @@ import { teamService } from "@/services/team.services";
 import type { ActionResult } from "@/types/api.types";
 import {
   emailSchema,
+  googleBackSchema,
+  languageSchema,
   loginCodeSchema,
   loginSchema,
   newPasswordSchema,
@@ -14,6 +16,8 @@ import {
   signupIdSchema,
   signupSchema,
   tokenSchema,
+  type GoogleBackInput,
+  type LanguageInput,
   type LoginCodeInput,
   type LoginInput,
   type NewPasswordInput,
@@ -39,6 +43,10 @@ export const loginAction = async (form: LoginInput) => attempt(loginSchema, form
 export const resendLoginCodeAction = async () => attempt(nothingSchema, undefined, authService.resendLoginCode);
 
 export const finishLoginAction = async (form: LoginCodeInput) => attempt(loginCodeSchema, form, authService.finishLogin);
+
+export const startGoogleAction = async (form: LanguageInput) => attempt(languageSchema, form, authService.startGoogle);
+
+export const finishGoogleAction = async (form: GoogleBackInput) => attempt(googleBackSchema, form, authService.finishGoogle);
 
 export const confirmEmailAction = async (token: string) => withLink(attempt(tokenSchema, { token }, (data) => authService.confirmEmail(data.token)));
 
