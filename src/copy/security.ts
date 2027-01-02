@@ -70,6 +70,17 @@ export const securityCopy = defineCopy({
       emailSame: "এই ইমেইলই আপনার চালু আছে, তাই নতুন লিংক লাগেনি।",
       code: "অ্যাপের কোড বা একটা ব্যাকআপ কোড",
       codeProblem: "অ্যাপের ৬ সংখ্যা লিখুন, বা একটা ব্যাকআপ কোড যেমন abcde-FGHIJ।",
+      google: {
+        off: "যোগ করা নেই। যোগ করলে পাসওয়ার্ডের জায়গায় Google দিয়েও লগইন করা যাবে।",
+        on: "{email} দিয়ে লগইন করা যায়। পাসওয়ার্ড বদলালে Google আবার যোগ করতে হবে।",
+        add: "যোগ করুন",
+        addText: "নতুন ডিভাইসে কোড আগের মতোই লাগবে।",
+        go: "Google-এ যান",
+        remove: "Google সরান",
+        keep: "থাক",
+        removeText: "এরপর শুধু পাসওয়ার্ড দিয়ে লগইন করা যাবে। পাসওয়ার্ড মনে আছে কি না আগে দেখে নিন।",
+        removed: "Google সরানো হয়েছে।",
+      },
     },
     /** Said instead of the words in `login` to someone who may not go without the app */
     adminLogin: {
@@ -161,6 +172,8 @@ export const securityCopy = defineCopy({
         "app.on": "অথেনটিকেটর অ্যাপ চালু",
         "app.off": "অথেনটিকেটর অ্যাপ বন্ধ",
         "app.new_codes": "নতুন ব্যাকআপ কোড",
+        "google.connected": "Google যোগ",
+        "google.removed": "Google সরানো",
         "recharge.started": "রিচার্জ শুরু",
         "list.changed": "নম্বরের তালিকা বদল",
         "list.saved": "নম্বরের তালিকা যোগ",
@@ -284,6 +297,17 @@ export const securityCopy = defineCopy({
       emailSame: "This is the email you already use, so there was no need for a new link.",
       code: "Code from the app, or a backup code",
       codeProblem: "Write the 6 digits from the app, or a backup code such as abcde-FGHIJ.",
+      google: {
+        off: "Not connected. Connect it to log in with Google in place of the password.",
+        on: "You can log in with {email}. After a new password you have to connect Google again.",
+        add: "Connect",
+        addText: "A new device still needs the code.",
+        go: "Go to Google",
+        remove: "Remove Google",
+        keep: "Keep it",
+        removeText: "After this only the password works. Make sure you remember it.",
+        removed: "Google is removed.",
+      },
     },
     adminLogin: {
       appOn:
@@ -375,6 +399,8 @@ export const securityCopy = defineCopy({
         "app.on": "Authenticator app on",
         "app.off": "Authenticator app off",
         "app.new_codes": "New backup codes",
+        "google.connected": "Google connected",
+        "google.removed": "Google removed",
         "recharge.started": "Recharge started",
         "list.changed": "Contact list changed",
         "list.saved": "Contact list added",

@@ -14,6 +14,8 @@ export interface Account {
   passwordChangedAt: string;
   /** The authenticator app. `backupCodes` is how many codes for a lost phone are left. */
   app: { on: boolean; backupCodes: number };
+  /** The Google account that opens this one in place of the password */
+  googleEmail: string | null;
   devices: Device[];
   /** Other browsers that log in without a code, also ones that are logged out now */
   remembered: number;

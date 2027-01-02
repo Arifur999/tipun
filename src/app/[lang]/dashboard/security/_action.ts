@@ -9,12 +9,14 @@ import {
   appCodeSchema,
   changeEmailSchema,
   changePasswordSchema,
+  connectGoogleSchema,
   limitSchema,
   passwordOnlySchema,
   withCodeSchema,
   type AppCodeInput,
   type ChangeEmailInput,
   type ChangePasswordInput,
+  type ConnectGoogleInput,
   type LimitInput,
   type PasswordOnlyInput,
   type WithCodeInput,
@@ -26,6 +28,9 @@ export const setLimitAction = async (form: LimitInput) => attempt(limitSchema, f
 
 export const changePasswordAction = async (form: ChangePasswordInput) => attempt(changePasswordSchema, form, accountService.changePassword);
 export const changeEmailAction = async (form: ChangeEmailInput) => attempt(changeEmailSchema, form, accountService.changeEmail);
+
+export const connectGoogleAction = async (form: ConnectGoogleInput) => attempt(connectGoogleSchema, form, accountService.connectGoogle);
+export const disconnectGoogleAction = async () => attempt(nothingSchema, undefined, accountService.disconnectGoogle);
 
 export const closeAccountAction = async (form: PasswordOnlyInput) => attempt(passwordOnlySchema, form, accountService.close);
 
