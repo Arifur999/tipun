@@ -7,7 +7,7 @@ import type { CustomerDetail } from "@/types/admin.types";
 export async function CustomerFacts({ customer }: { customer: CustomerDetail }) {
   const { lang, t: copy } = await getCopy(adminCopy);
   const t = copy.customers;
-  const { owner, stoppedAt, heldAt, sender } = customer;
+  const { owner, team, stoppedAt, heldAt, sender } = customer;
   return (
     <section className="card min-w-0 flex-[5_1_340px] md:p-7">
       <h2 className="t2 mb-3">{t.details}</h2>
@@ -29,6 +29,7 @@ export async function CustomerFacts({ customer }: { customer: CustomerDetail }) 
           { name: t.phone, value: owner.phone },
           { name: t.email, value: owner.emailVerified ? owner.email : [owner.email, t.notConfirmed].filter(Boolean).join(", ") },
           { name: t.login, value: owner.appOn ? t.withApp : t.withSms },
+          ...team.map(({ name, phone, maySend }) => ({ name: t.teamMember, value: [name, phone, maySend && t.maySend].filter(Boolean).join(", ") })),
         ]}
       />
     </section>

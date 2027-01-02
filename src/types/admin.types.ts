@@ -1,5 +1,6 @@
 import type { BusinessKind } from "./auth.types";
 import type { AccountLevel, KycFileKind, KycStep } from "./kyc.types";
+import type { Member } from "./team.types";
 import type { PaymentMethod, Payout, Recharge, Service, WalletEntry } from "./wallet.types";
 
 /** What a Super Admin sees. Amounts are text with both paisa digits, such as "222.00". */
@@ -198,6 +199,8 @@ export interface CustomerDetail extends Customer {
   /** Until when a closed account can be opened again. What it held is deleted after that. */
   reopenUntil: string | null;
   owner: { name: string; phone: string; email: string; emailVerified: boolean; appOn: boolean };
+  /** Who else can log in to this account */
+  team: Pick<Member, "name" | "phone" | "maySend" | "joinedAt">[];
   /** The last changes of the balance */
   entries: WalletEntry[];
 }
