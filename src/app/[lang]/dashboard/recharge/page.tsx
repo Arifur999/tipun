@@ -11,7 +11,7 @@ import { walletCopy } from "@/copy/wallet";
 import { getCopy } from "@/lib/copy";
 import { formatMoney } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
-import { requireMe } from "@/lib/session";
+import { isOwner, requireMe } from "@/lib/session";
 import { walletService } from "@/services/wallet.services";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,7 +37,7 @@ export default async function RechargePage({ searchParams }: PageProps<"/[lang]/
       <KycNotice me={me} />
       <PriceNotice senderName={me.business?.senderName ?? null} />
       {me.business?.level !== "STARTER" && <RechargeForm lang={lang} t={t} errors={errorsCopy[lang]} wallet={wallet} />}
-      <LowBalanceCard lang={lang} t={t} errors={errorsCopy[lang]} balance={wallet.balance} lowBalance={wallet.lowBalance} />
+      {isOwner(me) && <LowBalanceCard lang={lang} t={t} errors={errorsCopy[lang]} balance={wallet.balance} lowBalance={wallet.lowBalance} />}
       <RechargeTable page={readPage(page)} />
     </div>
   );

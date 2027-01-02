@@ -21,13 +21,15 @@ interface Facts {
   level: AccountLevel;
   /** Only known when the business papers are the next step */
   papers: Kyc["PAPERS"] | null;
+  /** Someone in the team has no keys to look after */
+  isOwner: boolean;
 }
 
 /** What a customer should look at now, the most urgent first. Before the NID is checked nobody can recharge or send, so then it is what they can already prepare. */
-export function todosOf(lang: Lang, t: OverviewCopy["todo"], { overview: { answers, days }, wallet, level, papers }: Facts): Todo[] {
+export function todosOf(lang: Lang, t: OverviewCopy["todo"], { overview: { answers, days }, wallet, level, papers, isOwner }: Facts): Todo[] {
   if (level === "STARTER") {
     return [
-      { title: t.tryKey, text: t.tryKeyText, href: "/dashboard/api-keys", go: t.goKey },
+      ...(isOwner ? [{ title: t.tryKey, text: t.tryKeyText, href: "/dashboard/api-keys", go: t.goKey }] : []),
       { title: t.addList, text: t.addListText, href: "/dashboard/contacts", go: t.goList },
     ];
   }

@@ -5,7 +5,7 @@ import { readPage } from "@/components/shared/Pager";
 import { walletCopy } from "@/copy/wallet";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
-import { requireMe } from "@/lib/session";
+import { isOwner, requireMe } from "@/lib/session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getCopy(walletCopy);
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BalancePage({ searchParams }: PageProps<"/[lang]/dashboard/balance">) {
-  await requireMe();
+  const me = await requireMe();
   const { lang, t } = await getCopy(walletCopy);
   return (
     <div className="stack gap-5">
@@ -22,9 +22,11 @@ export default async function BalancePage({ searchParams }: PageProps<"/[lang]/d
           <h1 className="t1">{t.entries.title}</h1>
           <p className="text-muted">{t.entries.text}</p>
         </div>
-        <Link href={localHref(lang, "/dashboard/balance/payouts")} className="btn btn-white">
-          {t.payouts.open}
-        </Link>
+        {isOwner(me) && (
+          <Link href={localHref(lang, "/dashboard/balance/payouts")} className="btn btn-white">
+            {t.payouts.open}
+          </Link>
+        )}
       </div>
       <EntryTable page={readPage((await searchParams).page)} />
     </div>

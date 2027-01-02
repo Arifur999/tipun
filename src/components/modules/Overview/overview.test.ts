@@ -15,6 +15,7 @@ const facts = (change: Partial<Parameters<typeof todosOf>[2]> = {}) => ({
   wallet: { balance: "500.00", prices },
   level: "FULL" as const,
   papers: null,
+  isOwner: true,
   ...change,
 });
 const titles = (change: Parameters<typeof facts>[0]) => todosOf("en", t.todo, facts(change)).map(({ title }) => title);
@@ -66,4 +67,8 @@ describe("what became of a message", () => {
     [{ ...about, kind: "CALL", status: "ANSWERED", pressed: null }, "Answered"],
     [{ ...about, kind: "CALL", status: "MISSED", pressed: null }, "No answer"],
   ])("%o", (message, words) => expect(resultOf("en", t.latest, campaignsCopy.en.replies, message)).toBe(words));
+
+  it("leads nobody but the owner to the API keys", () => {
+    expect(titles({ level: "STARTER", isOwner: false })).toEqual([t.todo.addList]);
+  });
 });

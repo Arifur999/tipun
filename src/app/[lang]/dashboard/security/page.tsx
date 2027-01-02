@@ -6,6 +6,7 @@ import { LimitCard } from "@/components/modules/Security/LimitCard";
 import { LoginCard } from "@/components/modules/Security/LoginCard";
 import { StoppedByUs } from "@/components/modules/Security/StoppedByUs";
 import { StoppedCard } from "@/components/modules/Security/StoppedCard";
+import { StoppedNotice } from "@/components/modules/Security/StoppedNotice";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
 import { FocusOnChange } from "@/components/shared/FocusOnChange";
 import { readPage } from "@/components/shared/Pager";
@@ -13,7 +14,7 @@ import { StartOver } from "@/components/shared/StartOver";
 import { errorsCopy } from "@/copy/errors";
 import { securityCopy } from "@/copy/security";
 import { getCopy } from "@/lib/copy";
-import { requireMe } from "@/lib/session";
+import { isOwner, requireMe } from "@/lib/session";
 import { accountService } from "@/services/account.services";
 import { safetyService } from "@/services/safety.services";
 import { stopSendingAction } from "./_action";
@@ -32,6 +33,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/
     // Someone who belongs to no customer has nothing to send or to spend
     me.business ? safetyService.mine() : null,
   ]);
+  const isMine = isOwner(me);
   const words = { lang, t, errors: errorsCopy[lang] };
   return (
     <div className="stack gap-5">
@@ -47,12 +49,13 @@ export default async function SecurityPage({ searchParams }: PageProps<"/[lang]/
             </div>
           )}
         </div>
-        {safety?.stoppedByUs && <StoppedByUs />}
-        {safety?.stoppedAt && <StoppedCard {...words} stoppedAt={safety.stoppedAt} />}
+        {isMine && safety?.stoppedByUs && <StoppedByUs />}
+        {!isMine && <StoppedNotice me={me} />}
+        {isMine && safety?.stoppedAt && <StoppedCard {...words} stoppedAt={safety.stoppedAt} />}
       </FocusOnChange>
       <div className="row items-start gap-5">
         <LoginCard me={me} account={account} />
-        {safety && (
+        {isMine && safety && (
           <StartOver>
             <LimitCard {...words} safety={safety} />
           </StartOver>

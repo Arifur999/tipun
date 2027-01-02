@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { securityCopy } from "@/copy/security";
+import { teamCopy } from "@/copy/team";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
+import { isOwner } from "@/lib/session";
 import type { Me } from "@/types/auth.types";
 import { safetyService } from "@/services/safety.services";
 import { StoppedByUs } from "./StoppedByUs";
@@ -16,9 +18,13 @@ export async function StoppedNotice({ me }: { me: Me }) {
   return (
     <section className="card row justify-between gap-x-6 gap-y-3 border-2 border-ink">
       <h2 className="font-semibold">{t.sending.title}</h2>
-      <Link href={localHref(lang, "/dashboard/security")} className="btn btn-black">
-        {t.sending.go}
-      </Link>
+      {isOwner(me) ? (
+        <Link href={localHref(lang, "/dashboard/security")} className="btn btn-black">
+          {t.sending.go}
+        </Link>
+      ) : (
+        <p className="text-muted">{teamCopy[lang].askOwner.stopped}</p>
+      )}
     </section>
   );
 }
