@@ -23,7 +23,7 @@ export const docsCopy = defineCopy({
       test: "টেস্ট key দিয়ে 0000 এ শেষ হওয়া নম্বরে পাঠালে `failed` পাবেন। এভাবে সেই অবস্থাও মিলিয়ে নিতে পারবেন।",
     },
     otp: {
-      text: "কোড বানানো, পাঠানো আর মেলানো আমরা করি। `length` ৪ থেকে ৮, `language` হয় `bn` বা `en`, আর `brand` না দিলে আপনার ব্যবসার নাম যায়। `brand`-এ লিংক বা ফোন নম্বর দেওয়া যায় না। আপনার ব্যবসার নামে এর কোনোটা থাকলে `brand` দিতেই হবে।",
+      text: "কোড বানানো, পাঠানো আর মেলানো আমরা করি। `length` ৬ থেকে ৮, `language` হয় `bn` বা `en`, আর `brand` না দিলে আপনার ব্যবসার নাম যায়। `brand`-এ লিংক বা ফোন নম্বর দেওয়া যায় না। আপনার ব্যবসার নামে এর কোনোটা থাকলে `brand` দিতেই হবে।",
       check: "মানুষটা যে কোড লিখলেন, সেটা মেলান",
       rules:
         "একটা কোড ৫ মিনিট চলে, একবারই কাজ করে, আর ৫ বার ভুল হলে বন্ধ হয়ে যায়। এক নম্বরে ১০ মিনিটে ৫টা আর দিনে ২০টার বেশি কোড যায় না। টেস্ট key দিয়ে কোড হয় 12345678-এর প্রথম সংখ্যাগুলো: ৬ সংখ্যার হলে 123456।",
@@ -104,7 +104,7 @@ export const docsCopy = defineCopy({
       test: "With a test key, an SMS to a number that ends in 0000 becomes `failed`, so you can try that too.",
     },
     otp: {
-      text: "We make, send and check the code. `length` is 4 to 8, `language` is `bn` or `en`, and without a `brand` we use the name of your business. A `brand` cannot hold a link or a phone number. If the name of your business has one, a `brand` is needed.",
+      text: "We make, send and check the code. `length` is 6 to 8, `language` is `bn` or `en`, and without a `brand` we use the name of your business. A `brand` cannot hold a link or a phone number. If the name of your business has one, a `brand` is needed.",
       check: "Check the code the person typed",
       rules:
         "A code works for 5 minutes, works once, and closes after 5 wrong tries. One number gets at most 5 codes in 10 minutes and 20 a day. With a test key the code is the first digits of 12345678, so 123456 for a code of 6.",
