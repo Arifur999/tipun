@@ -19,14 +19,16 @@ export function CostCard({ lang, t, price, estimate, balance, children }: CostCa
   const count = (value: number) => formatNumber(lang, value);
   const { total, callTotal } = price ?? estimate;
   const hasCalls = Number(callTotal) > 0;
+  const fee = Number(price?.fee ?? 0);
   const from = price?.minParts ?? estimate.parts;
   const to = price?.maxParts ?? estimate.parts;
   const missing = price ? Number(total) - Number(balance) : 0;
   const people = count(price?.people ?? estimate.people);
   const rows = [
-    { name: t.smsFor.replace("{people}", people), value: formatMoney(lang, (Number(total) - Number(callTotal)).toFixed(2)) },
+    { name: t.smsFor.replace("{people}", people), value: formatMoney(lang, (Number(total) - Number(callTotal) - fee).toFixed(2)) },
     { name: t.each, value: from === to ? t.parts.replace("{count}", count(to)) : t.partsFromTo.replace("{from}", count(from)).replace("{to}", count(to)) },
     ...(hasCalls ? [{ name: t.callsFor.replace("{people}", people), value: formatMoney(lang, callTotal) }] : []),
+    ...(fee > 0 ? [{ name: t.monthFee, value: formatMoney(lang, fee.toFixed(2)) }] : []),
     ...(price ? [{ name: t.startsAt, value: price.startAt ? formatDateTime(lang, price.startAt) : t.times.now }] : []),
     { name: t.balance, value: formatMoney(lang, balance) },
   ];

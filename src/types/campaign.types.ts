@@ -30,6 +30,8 @@ export interface CampaignPrice {
   /** The SMS and the calls together, and only the calls if everyone has to be called */
   total: string;
   callTotal: string;
+  /** The monthly fee, if this is the first thing they send in a month. Mostly "0.00". */
+  fee: string;
   balance: string;
 }
 
