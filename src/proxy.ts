@@ -22,7 +22,8 @@ export function proxy(request: NextRequest) {
   if (lang !== DEFAULT_LANG) return NextResponse.next();
 
   if (path !== pathname) {
-    url.pathname = path;
+    // Two of them in front would be the address of another site
+    url.pathname = path.replace(/^[/\\]+/, "/");
     return NextResponse.redirect(url, 308);
   }
   url.pathname = path === "/" ? `/${DEFAULT_LANG}` : `/${DEFAULT_LANG}${path}`;

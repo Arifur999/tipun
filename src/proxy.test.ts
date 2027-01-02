@@ -43,6 +43,8 @@ describe("proxy", () => {
     for (const path of ["/bn//evil.com", "/bn/%2F%2Fevil.com", "/bn/\\evil.com"]) {
       const target = visit(path).headers.get("location") ?? "http://tipun.test";
       expect(new URL(target).host).toBe("tipun.test");
+      // The server sends only what comes after the host
+      expect(new URL(target).pathname).not.toMatch(/^[/\\]{2}/);
     }
   });
 
