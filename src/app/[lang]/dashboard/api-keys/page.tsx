@@ -10,7 +10,7 @@ import { apiKeysCopy } from "@/copy/apiKeys";
 import { errorsCopy } from "@/copy/errors";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
-import { requireMe } from "@/lib/session";
+import { requireOwner } from "@/lib/session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getCopy(apiKeysCopy);
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ApiKeysPage() {
-  const me = await requireMe();
+  const me = await requireOwner();
   const { lang, t } = await getCopy(apiKeysCopy);
   return (
     <div className="stack gap-5">

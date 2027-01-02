@@ -13,7 +13,7 @@ import { getCopy } from "@/lib/copy";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { localHref } from "@/lib/i18n";
 import { orNotFound } from "@/lib/orNotFound";
-import { requireMe } from "@/lib/session";
+import { requireOwner } from "@/lib/session";
 import { apiKeyService } from "@/services/apikey.services";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** One key: whether it is on, what it did and what it is allowed to do. */
 export default async function ApiKeyPage({ params }: PageProps<"/[lang]/dashboard/api-keys/[id]">) {
-  await requireMe();
+  await requireOwner();
   const [{ lang, t }, { id }] = await Promise.all([getCopy(apiKeysCopy), params]);
   const [apiKey, report] = await orNotFound(Promise.all([apiKeyService.one(id), apiKeyService.report(id)]));
   const facts = [

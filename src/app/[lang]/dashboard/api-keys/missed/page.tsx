@@ -5,7 +5,7 @@ import { readPage } from "@/components/shared/Pager";
 import { apiKeysCopy } from "@/copy/apiKeys";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
-import { requireMe } from "@/lib/session";
+import { requireOwner } from "@/lib/session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getCopy(apiKeysCopy);
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** What the customer's server did not take, for the time after it was repaired. */
 export default async function MissedPage({ searchParams }: PageProps<"/[lang]/dashboard/api-keys/missed">) {
-  await requireMe();
+  await requireOwner();
   const [{ lang, t }, { page }] = await Promise.all([getCopy(apiKeysCopy), searchParams]);
   return (
     <div className="stack gap-5">

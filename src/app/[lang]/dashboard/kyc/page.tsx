@@ -9,7 +9,7 @@ import { errorsCopy } from "@/copy/errors";
 import { kycCopy } from "@/copy/kyc";
 import { panelCopy } from "@/copy/panel";
 import { getCopy } from "@/lib/copy";
-import { requireMe } from "@/lib/session";
+import { requireOwner } from "@/lib/session";
 import { kycService } from "@/services/kyc.services";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function KycPage() {
-  const me = await requireMe();
+  const me = await requireOwner();
   const [{ lang, t }, kyc] = await Promise.all([getCopy(kycCopy), kycService.mine()]);
   const shared = { lang, t, errors: errorsCopy[lang] };
   const { IDENTITY: identity, PAPERS: papers } = kyc;

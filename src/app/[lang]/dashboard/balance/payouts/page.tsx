@@ -6,7 +6,7 @@ import { readPage } from "@/components/shared/Pager";
 import { walletCopy } from "@/copy/wallet";
 import { getCopy } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
-import { requireMe } from "@/lib/session";
+import { requireOwner } from "@/lib/session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getCopy(walletCopy);
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PayoutsPage({ searchParams }: PageProps<"/[lang]/dashboard/balance/payouts">) {
-  await requireMe();
+  await requireOwner();
   const [{ lang, t }, { page }] = await Promise.all([getCopy(walletCopy), searchParams]);
   return (
     <div className="stack gap-5">

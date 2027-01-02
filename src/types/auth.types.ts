@@ -31,6 +31,8 @@ export interface Me {
     kind: BusinessKind;
     level: AccountLevel;
     role: "OWNER" | "STAFF";
+    /** Start campaigns, order by area and so on. Always true for the owner. */
+    maySend: boolean;
     /** The name their SMS may go out under, once we have turned it on */
     senderName: string | null;
   } | null;
