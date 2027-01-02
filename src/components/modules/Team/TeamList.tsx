@@ -29,9 +29,8 @@ export async function TeamList({ team: { members, invites } }: { team: Team }) {
                 <div className="min-w-0 flex-[1_1_220px]">
                   <h3 className="font-semibold break-words">{name}</h3>
                   <p className="num">{phone}</p>
-                  <p className="text-muted">
-                    {maySend ? t.maySend : t.mayNotSend}. {t.waiting.replace("{time}", formatDateTime(lang, endsAt))}
-                  </p>
+                  <p>{maySend ? t.maySend : t.mayNotSend}</p>
+                  <p className="text-muted">{t.waiting.replace("{time}", formatDateTime(lang, endsAt))}</p>
                 </div>
                 <span className="chip">{t.invited}</span>
               </div>
