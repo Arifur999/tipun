@@ -14,10 +14,11 @@ interface AreaOfferProps {
   /** Nobody said yes in time */
   isOver: boolean;
   balance: string;
+  maySend: boolean;
 }
 
-/** Our price, and the button that says yes to exactly this price. */
-export async function AreaOffer({ id, offer, isOver, balance }: AreaOfferProps) {
+/** Our price, and the button that says yes to exactly this price. Everyone in the team sees it, because everyone may recharge for it. */
+export async function AreaOffer({ id, offer, isOver, balance, maySend }: AreaOfferProps) {
   const { lang, t } = await getCopy(areasCopy);
   const { people, total, note, until } = offer;
   const missing = Number(total) - Number(balance);
@@ -39,17 +40,19 @@ export async function AreaOffer({ id, offer, isOver, balance }: AreaOfferProps) 
             </Link>
           </div>
         ) : (
-          <div className="row">
-            <ConfirmButton
-              lang={lang}
-              errors={errorsCopy[lang]}
-              label={t.accept}
-              sure={t.acceptSure.replace("{amount}", amount)}
-              no={t.no}
-              about={amount}
-              action={acceptAreaAction.bind(null, { id, people, total })}
-            />
-          </div>
+          maySend && (
+            <div className="row">
+              <ConfirmButton
+                lang={lang}
+                errors={errorsCopy[lang]}
+                label={t.accept}
+                sure={t.acceptSure.replace("{amount}", amount)}
+                no={t.no}
+                about={amount}
+                action={acceptAreaAction.bind(null, { id, people, total })}
+              />
+            </div>
+          )
         ))}
     </div>
   );

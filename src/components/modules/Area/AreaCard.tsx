@@ -15,7 +15,7 @@ export async function AreaCard({ order, balance, maySend }: { order: AreaOrder; 
   const { lang, t } = await getCopy(areasCopy);
   const { id, channel, places, text, voice, people, startAt, note, status, offer, result, refusedFor, createdAt } = order;
   const district = districtsCopy[lang][order.district];
-  const isOpen = maySend && (status === "ASKED" || status === "PRICED" || status === "OVER");
+  const hasPrice = status === "PRICED" || status === "OVER";
   const back = offer && result ? (Number(offer.total) - Number(result.spent)).toFixed(2) : "0";
   return (
     <section className="card stack min-w-0 gap-4 md:p-7" aria-label={district}>
@@ -29,7 +29,7 @@ export async function AreaCard({ order, balance, maySend }: { order: AreaOrder; 
       <div className="row items-start gap-x-10 gap-y-4">
         <div className="stack min-w-0 flex-[3_1_300px] gap-4">
           {text && <p className="well break-words whitespace-pre-wrap">{text}</p>}
-          {isOpen && status !== "ASKED" && offer && <AreaOffer id={id} offer={offer} isOver={status === "OVER"} balance={balance} />}
+          {hasPrice && offer && <AreaOffer id={id} offer={offer} isOver={status === "OVER"} balance={balance} maySend={maySend} />}
           {status === "ACCEPTED" && offer && <p>{t.heldText.replace("{amount}", formatMoney(lang, offer.total))}</p>}
           {result && (
             <p className="font-semibold">
@@ -57,7 +57,7 @@ export async function AreaCard({ order, balance, maySend }: { order: AreaOrder; 
           />
         </div>
       </div>
-      {isOpen && (
+      {maySend && (hasPrice || status === "ASKED") && (
         <div className="row">
           <ConfirmButton
             lang={lang}
