@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { cookiesForApi, isSessionCookie, lastAddress, readSetCookie } from "./apiCookies";
+import { cookiesForApi, isSessionCookie, lastAddress, loginCookies, readSetCookie } from "./apiCookies";
 
 describe("cookiesForApi", () => {
   it("passes on only the API's own cookies", () => {
@@ -33,6 +33,21 @@ describe("readSetCookie", () => {
 
   it("hides the cookie from scripts even when the line forgot to", () => {
     expect(readSetCookie("tipun.x=1; SameSite=None")).toMatchObject({ httpOnly: true, sameSite: "lax", secure: false, maxAge: undefined });
+  });
+});
+
+describe("loginCookies", () => {
+  it("ends the login and forgets who came back from Google, but not that this is a known device", () => {
+    const names = ["tipun.session_token", "tipun.google_person", "tipun.trust_device", "theme"];
+    const ended = loginCookies(names.map((name) => ({ name })));
+    expect(ended.map(({ name }) => name)).toEqual(["tipun.session_token", "tipun.google_person"]);
+    for (const cookie of ended) expect(cookie).toMatchObject({ value: "", maxAge: 0, path: "/" });
+  });
+
+  it("asks for https on a live site, or a browser would not take a __Secure- cookie away", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    expect(loginCookies([{ name: "__Secure-tipun.session_token" }])).toMatchObject([{ secure: true, maxAge: 0 }]);
+    vi.unstubAllEnvs();
   });
 });
 

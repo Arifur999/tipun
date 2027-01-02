@@ -30,5 +30,9 @@ export function readSetCookie(line: string) {
   };
 }
 
+/** What has to be set to end every login in this browser. That it is a known device stays, like after a usual logout. */
+export const loginCookies = (all: { name: string }[]) =>
+  all.flatMap(({ name }) => (name.endsWith(".trust_device") ? [] : (readSetCookie(`${name}=; Max-Age=0`) ?? [])));
+
 /** The address our own proxy saw. It adds itself at the end of the list, while the start can be made up by the visitor. */
 export const lastAddress = (forwardedFor: string | null) => forwardedFor?.split(",").at(-1)?.trim() ?? "";

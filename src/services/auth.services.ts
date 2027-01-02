@@ -1,4 +1,5 @@
-import { httpClient } from "@/lib/httpClient";
+import { forgetLogin } from "@/lib/forgetLogin";
+import { ApiError, httpClient } from "@/lib/httpClient";
 import type { GoogleStep, LoginStep, Me } from "@/types/auth.types";
 import type { GoogleBackInput, LanguageInput, LoginCodeInput, LoginInput, NewPasswordInput, SignupCodeInput, SignupInput } from "@/zod/auth.validation";
 
@@ -15,7 +16,12 @@ export const authService = {
   /** The sign up form of someone who came back from Google and then opened the page again */
   unfinishedGoogle: () => httpClient.get<GoogleStep>("/auth/google/unfinished"),
   me: () => httpClient.get<Me>("/auth/me"),
-  logout: () => httpClient.post<undefined>("/auth/logout"),
+  /** Without an answer from the API the login still ends here, because the next person at this computer may be a stranger. */
+  logout: () =>
+    httpClient.post<undefined>("/auth/logout").catch((error: unknown) => {
+      if (error instanceof ApiError) return forgetLogin();
+      throw error;
+    }),
   resendConfirmMail: () => httpClient.post<undefined>("/auth/email/resend"),
   confirmEmail: (token: string) => httpClient.post<undefined>("/auth/email/confirm", { token }),
   forgotPassword: (email: string) => httpClient.post<undefined>("/auth/password/forgot", { email }),
