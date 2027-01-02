@@ -19,15 +19,17 @@ export async function OpenNews() {
     }),
   ]);
   return (
-    <FocusOnChange value={news.length} onlyWhenLost>
+    <FocusOnChange value={news.map(({ id }) => id).join()} onlyWhenLost>
       <div data-focus tabIndex={-1} className="stack gap-3 outline-none not-empty:mb-5">
         {news.map(({ id, bn, en, createdAt }) => {
           const words = (lang === "en" && en) || bn;
           return (
-            <section key={id} lang={words === bn ? "bn" : undefined} className="card row items-start justify-between gap-x-6 gap-y-3 border-2 border-ink">
+            <section key={id} aria-label={words.title} className="card row items-start justify-between gap-x-6 gap-y-3 border-2 border-ink">
               <div className="min-w-0 flex-[1_1_320px]">
-                <h2 className="t2 break-words">{words.title}</h2>
-                <p className="break-words whitespace-pre-line">{words.text}</p>
+                <div lang={words === bn ? "bn" : undefined}>
+                  <p className="t2 break-words">{words.title}</p>
+                  <p className="break-words whitespace-pre-line">{words.text}</p>
+                </div>
                 <p className="text-sm text-muted">{formatDate(lang, createdAt)}</p>
               </div>
               <ActionButton lang={lang} errors={errorsCopy[lang]} label={t.close} about={words.title} action={closeNewsAction.bind(null, { id })} />
