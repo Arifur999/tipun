@@ -18,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.stoppedTitle };
 }
 
-/** Everyone who asked to stop. Taking a number off again needs their word for it. */
+/** Everyone who asked to stop. Taking a number off again needs their word for it, and is only for people who may send. */
 export default async function StoppedPage({ searchParams }: PageProps<"/[lang]/dashboard/contacts/stopped">) {
-  await requireMe();
+  const maySend = (await requireMe()).business?.maySend ?? false;
   const [{ lang, t }, { page }] = await Promise.all([getCopy(contactsCopy), searchParams]);
   const numbers = await contactsService.stopped(readPage(page));
   return (
@@ -51,7 +51,7 @@ export default async function StoppedPage({ searchParams }: PageProps<"/[lang]/d
                   formatDate(lang, createdAt),
                   byThemself ? (
                     t.byThemself
-                  ) : (
+                  ) : maySend ? (
                     <ConfirmButton
                       key="allow"
                       lang={lang}
@@ -62,6 +62,8 @@ export default async function StoppedPage({ searchParams }: PageProps<"/[lang]/d
                       about={phone}
                       action={allowNumberAction.bind(null, { id })}
                     />
+                  ) : (
+                    t.byYou
                   ),
                 ],
               }))}

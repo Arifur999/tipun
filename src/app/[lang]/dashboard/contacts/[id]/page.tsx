@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The people in one list. */
 export default async function ListPage({ params, searchParams }: PageProps<"/[lang]/dashboard/contacts/[id]">) {
-  await requireMe();
+  const me = await requireMe();
   const [{ lang, t }, { id }, { page, find }] = await Promise.all([getCopy(contactsCopy), params, searchParams]);
   const list = await orNotFound(contactsService.list(id));
   const count = formatNumber(lang, list.people);
@@ -39,15 +39,17 @@ export default async function ListPage({ params, searchParams }: PageProps<"/[la
           <Link href={localHref(lang, "/dashboard/contacts")} className="btn btn-white">
             {t.allLists}
           </Link>
-          <ConfirmButton
-            lang={lang}
-            errors={errorsCopy[lang]}
-            label={t.deleteList}
-            sure={t.deleteSure.replace("{count}", count)}
-            no={t.no}
-            action={deleteListAction.bind(null, { id })}
-            goTo={localHref(lang, "/dashboard/contacts")}
-          />
+          {me.business?.maySend && (
+            <ConfirmButton
+              lang={lang}
+              errors={errorsCopy[lang]}
+              label={t.deleteList}
+              sure={t.deleteSure.replace("{count}", count)}
+              no={t.no}
+              action={deleteListAction.bind(null, { id })}
+              goTo={localHref(lang, "/dashboard/contacts")}
+            />
+          )}
         </div>
       </div>
       <PersonForm lang={lang} t={t} errors={errorsCopy[lang]} listId={id} />
