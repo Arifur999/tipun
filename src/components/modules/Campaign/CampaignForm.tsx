@@ -113,7 +113,7 @@ export function CampaignForm({ lang, t, errors, lists, voices, first, maySend, t
   };
 
   const start = async (agreed: CampaignPrice) => {
-    const started = await startCampaignAction({ id: agreed.id, maxCost: agreed.total, savedAt: agreed.savedAt });
+    const started = await startCampaignAction({ id: agreed.id, maxCost: agreed.total, fee: agreed.fee, savedAt: agreed.savedAt });
     if (!started.success && (started.code === "PRICE_CHANGED" || started.code === "START_PASSED")) setPrice(null);
     return started;
   };

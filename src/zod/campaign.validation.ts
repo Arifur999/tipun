@@ -16,7 +16,8 @@ export const campaignSchema = z.object({
   /** Without it nobody is called */
   call: z.object({ voiceId: z.uuid(), after: z.literal(CALL_AFTER) }).nullable(),
 });
-export const startSchema = z.object({ id: z.uuid(), maxCost: z.string().max(20), savedAt: z.iso.datetime() });
+/** What the customer saw and agreed to: the whole cost, how much of it is the monthly fee, and when the draft was saved */
+export const startSchema = z.object({ id: z.uuid(), maxCost: z.string().max(20), fee: z.string().max(20), savedAt: z.iso.datetime() });
 export const moveSchema = z.object({ id: z.uuid(), to: z.enum(["PAUSED", "ACTIVE"]) });
 export const replySchema = z.object({ code: z.string().regex(/^[A-Za-z0-9]{8}$/), answer: z.enum(["CONFIRMED", "CANCELLED", "STOP", "ALLOW"]) });
 
