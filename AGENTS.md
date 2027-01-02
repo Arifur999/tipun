@@ -51,6 +51,7 @@ CI runs `lint -> format:check -> typecheck -> test -> build`.
 - A campaign starts for the exact cost the customer saw (`maxCost`). When the API answers `PRICE_CHANGED`, show the new cost and ask again. Never start one with a cost worked out in the browser. "Now" is the moment the button is pressed, not the moment the page was opened.
 - The warning after a harmful text (`WarningNotice`) says what was wrong and that the account can be banned. No text for customers may say that one of us reads, reviews or watches what they send.
 - `/admin/customers/[id]/messages` is written in the log when it opens, so only a plain `<a>` leads there. A search on `/admin/numbers` is written down too.
+- A monthly fee is only for a customer we agreed on one with. `MonthFeeNotice` says when it is taken next, and the cost of a campaign names it. The refund page and the terms say how it works, so they change with `takeFee` in the API.
 - An order by area (`/dashboard/areas`) shows the price before anything is paid, and says yes to exactly that price. Never promise that everyone in an area is reached.
 - A bank transfer can come after its recharge was cancelled. Then a Super Admin finds it by its number on `/admin/recharges` and adds it there.
 - Money goes back the way it came in. No form asks for a number or an account to send it to, because a stolen login would then empty the balance.
