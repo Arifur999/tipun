@@ -8,10 +8,10 @@ import { LogoMark } from "@/components/shared/Logo";
 import type { SiteCopy } from "@/copy/site";
 import { localHref, splitPath, type Lang } from "@/lib/i18n";
 
-type HeaderCopy = Pick<SiteCopy, "menuLabel" | "menuButton" | "language" | "home" | "pricing" | "docs" | "login" | "signup">;
+type HeaderCopy = Pick<SiteCopy, "menuLabel" | "menuButton" | "language" | "home" | "pricing" | "docs" | "login" | "signup" | "toPanel">;
 
 /** The rounded white menu bar. On a phone the links fold behind a button. */
-export function SiteHeader({ lang, t }: { lang: Lang; t: HeaderCopy }) {
+export function SiteHeader({ lang, t, isIn }: { lang: Lang; t: HeaderCopy; isIn: boolean }) {
   const { path } = splitPath(usePathname());
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -30,7 +30,7 @@ export function SiteHeader({ lang, t }: { lang: Lang; t: HeaderCopy }) {
     { href: "/", label: t.home },
     { href: "/pricing", label: t.pricing },
     { href: "/docs", label: t.docs },
-    { href: "/login", label: t.login },
+    ...(isIn ? [] : [{ href: "/login", label: t.login }]),
   ];
 
   return (
@@ -64,8 +64,8 @@ export function SiteHeader({ lang, t }: { lang: Lang; t: HeaderCopy }) {
               </Link>
             ))}
             <LangSwitch lang={lang} label={t.language} className="site-lang mx-1" />
-            <Link href={localHref(lang, "/signup")} className="btn btn-black" onClick={close}>
-              {t.signup}
+            <Link href={localHref(lang, isIn ? "/dashboard" : "/signup")} className="btn btn-black" onClick={close}>
+              {isIn ? t.toPanel : t.signup}
             </Link>
           </div>
         </nav>

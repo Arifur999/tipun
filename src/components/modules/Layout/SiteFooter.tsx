@@ -1,36 +1,53 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { LogoMark } from "@/components/shared/Logo";
 import { siteCopy } from "@/copy/site";
 import { COMPANY } from "@/data/company";
 import { getCopy } from "@/lib/copy";
-import { localHref } from "@/lib/i18n";
+import { localHref, type Lang } from "@/lib/i18n";
+import { hasLogin } from "@/lib/session";
+
+interface GroupProps {
+  lang: Lang;
+  title: string;
+  links: { href: string; label: string }[];
+}
+
+const FooterGroup = ({ lang, title, links }: GroupProps) => (
+  <div className="stack flex-[1_1_130px]">
+    <strong className="font-semibold">{title}</strong>
+    {links.map((link) => (
+      <Link key={link.href} href={localHref(lang, link.href)} className="flex min-h-11 items-center py-2 text-muted hover:underline">
+        {link.label}
+      </Link>
+    ))}
+  </div>
+);
+
+/** The way in for a visitor, the way back to the panel for someone with a login. */
+async function AccountGroup({ toPanel, ...group }: GroupProps & { toPanel: string }) {
+  return <FooterGroup {...group} links={(await hasLogin()) ? [{ href: "/dashboard", label: toPanel }] : group.links} />;
+}
 
 export async function SiteFooter() {
   const { lang, t } = await getCopy(siteCopy);
   const company = COMPANY[lang];
-  const groups = [
-    {
-      title: t.website,
-      links: [
-        { href: "/pricing", label: t.pricing },
-        { href: "/docs", label: t.docs },
-      ],
-    },
-    {
-      title: t.account,
-      links: [
-        { href: "/login", label: t.login },
-        { href: "/signup", label: t.signup },
-      ],
-    },
-    {
-      title: t.policies,
-      links: [
-        { href: "/terms", label: t.terms },
-        { href: "/privacy", label: t.privacy },
-        { href: "/refund", label: t.refund },
-      ],
-    },
+  const website = [
+    { href: "/pricing", label: t.pricing },
+    { href: "/docs", label: t.docs },
+  ];
+  const account = {
+    lang,
+    title: t.account,
+    links: [
+      { href: "/login", label: t.login },
+      { href: "/signup", label: t.signup },
+    ],
+  };
+  const policies = [
+    { href: "/terms", label: t.terms },
+    { href: "/privacy", label: t.privacy },
+    { href: "/refund", label: t.refund },
   ];
 
   return (
@@ -47,16 +64,11 @@ export async function SiteFooter() {
             {t.partner}: {company.licensedPartner}
           </p>
         </div>
-        {groups.map((group) => (
-          <div key={group.title} className="stack flex-[1_1_130px]">
-            <strong className="font-semibold">{group.title}</strong>
-            {group.links.map((link) => (
-              <Link key={link.href} href={localHref(lang, link.href)} className="flex min-h-11 items-center py-2 text-muted hover:underline">
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        ))}
+        <FooterGroup lang={lang} title={t.website} links={website} />
+        <Suspense fallback={<FooterGroup {...account} />}>
+          <AccountGroup {...account} toPanel={t.toPanel} />
+        </Suspense>
+        <FooterGroup lang={lang} title={t.policies} links={policies} />
         <div className="stack flex-[1_1_190px] gap-2">
           <strong className="font-semibold">{t.help}</strong>
           <span className="text-muted">

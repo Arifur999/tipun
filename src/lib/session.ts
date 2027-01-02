@@ -1,6 +1,8 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { isSessionCookie } from "@/lib/apiCookies";
 import { ApiError } from "@/lib/httpClient";
 import { getLang } from "@/lib/copy";
 import { localHref } from "@/lib/i18n";
@@ -8,6 +10,9 @@ import { authService } from "@/services/auth.services";
 import type { Me } from "@/types/auth.types";
 
 const goTo = async (path: string) => redirect(localHref(await getLang(), path));
+
+/** Only for what a public page offers: the way to the panel or the login. Whether the login still works, the panel asks the API. */
+export const hasLogin = async () => (await cookies()).getAll().some(({ name }) => isSessionCookie(name));
 
 /** The logged-in person, asked from the API once per page. Everyone else goes to the login page. */
 export const requireLogin = cache(async () => {
