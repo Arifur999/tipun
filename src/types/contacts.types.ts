@@ -12,6 +12,13 @@ export interface SavedList {
   people: number;
 }
 
+/** What came out of adding a file to a list */
+export interface AddedPeople {
+  people: number;
+  /** Left out because they were in the list before */
+  already: number;
+}
+
 export interface Person {
   id: string;
   name: string | null;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { deleteListAction } from "@/app/[lang]/dashboard/contacts/_action";
+import { ListChanges } from "@/components/modules/Contacts/ListChanges";
 import { PeopleTable } from "@/components/modules/Contacts/PeopleTable";
 import { PersonForm } from "@/components/modules/Contacts/PersonForm";
 import { ConfirmButton } from "@/components/shared/ConfirmButton";
@@ -50,6 +51,7 @@ export default async function ListPage({ params, searchParams }: PageProps<"/[la
         </div>
       </div>
       <PersonForm lang={lang} t={t} errors={errorsCopy[lang]} listId={id} />
+      <ListChanges lang={lang} t={t} errors={errorsCopy[lang]} list={list} />
       <PeopleTable listId={id} page={readPage(page)} find={typeof find === "string" ? find.trim().slice(0, 60) : ""} />
     </div>
   );
